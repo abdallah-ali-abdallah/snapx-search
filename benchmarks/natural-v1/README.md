@@ -1,6 +1,6 @@
 # Five-language file-search evaluation
 
-Historical results migrated from the original Snapx repository. No benchmarks were rerun for this archive.
+This archive contains earlier engine, GTK, and migration results from the original Snapx repository. The Linux runs on `2a05c16` include per-language results for EmbeddingGemma vectors alone and both hybrid settings. [Current five-language results](../search-quality.md#five-language-file-search-on-linux)
 
 This evaluation compares the Linux engine installed before the change with the natural-search implementation. English, Arabic, Chinese, German and French each contribute 200 requests to the full suite. For each language there are 178 answerable requests, 12 requests with no eligible answer and 10 underspecified requests. Hit@1 and Hit@5 count answerable requests that contain at least one relevant file at those ranks. A wrong-extension hit counts each returned file that violates the requested format across the result set.
 

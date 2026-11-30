@@ -1,10 +1,14 @@
 # Snapx benchmarks
 
-Historical search results from the original Snapx repository. **Hit@1** and **Hit@5** measure how often a relevant file appears first or within the first five results on queries with an answer.
+**Hit@1** and **Hit@5** measure how often a relevant file appears first or within the first five results on queries with an answer. This page links to the Linux runs on `2a05c16` and the earlier studies from the original Snapx repository.
+
+## Five-language file search on Linux
+
+The full `natural-v1` suite has 890 answerable queries across English, Arabic, Chinese, German, and French. On the same index, EmbeddingGemma 2 vectors alone scored **50.22% Hit@1 / 81.57% Hit@5**. Snapx hybrid search in Balanced, with D3 Lite and Smart Filters off, scored **65.17% / 78.31%**. First Hit with both features enabled scored **69.33% / 79.89%**. [Results by language, setup, and file coverage](search-quality.md#five-language-file-search-on-linux)
 
 ## What D3 Lite and Smart Filters change
 
-Every row uses **EmbeddingGemma 2 Q8 vectors plus keyword search** on the same Snapx build and index. The first row is the baseline, with D3 Lite and Smart Filters both off. The English/Arabic development suite contained 848 queries, and the scores below use its **480 answerable queries**. A score for vectors alone would require a separate run.
+This earlier study uses **EmbeddingGemma 2 Q8 vectors plus keyword search** on the same Snapx build and index. The first row has D3 Lite and Smart Filters off. The English/Arabic development suite contained 848 queries, and the scores below use its **480 answerable queries**.
 
 | D3 Lite decision model | Smart Filters | Hit@1 | Hit@5 |
 | --- | --- | ---: | ---: |
@@ -25,8 +29,9 @@ With D3 Lite and Smart Filters enabled in both builds, the later optimization ra
 
 ## Results on other suites
 
-- **Five-language file search.** Changes to query planning and retrieval raised Hit@1 from **51.12% to 68.54%** and Hit@5 from **67.87% to 80.67%** across 890 answerable queries using hybrid First Hit. [Five-language results](natural-v1/README.md)
+- **Linux English/Arabic multimodal search.** The 480-query synthetic `en-ar-v1` run on `2a05c16` reached **95.89% Hit@1 / 97.72% Hit@5** with D3 Lite and Smart Filters enabled. [Results by language](search-quality.md#english-and-arabic-multimodal-search-on-linux)
 - **macOS Metal.** The 480-query synthetic `en-ar-v1` run reached **90.18% Hit@1** and **93.38% Hit@5** using local embeddings in Balanced with D3 Lite off. Every query without a relevant answer still returned a result. [macOS benchmark details](search-quality.md#separate-macos-run-above-90-retrieval)
+- **Earlier five-language evaluation.** Changes to query planning and retrieval raised Hit@1 from **51.12% to 68.54%** and Hit@5 from **67.87% to 80.67%** across 890 answerable queries using hybrid First Hit. [Archived five-language results](natural-v1/README.md)
 
 ## Browse the archive
 

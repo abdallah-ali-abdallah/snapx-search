@@ -122,7 +122,26 @@ Use `kill:` to find running apps and switch between RAM and CPU rankings. Use `r
 
 ## Search benchmarks
 
-Every row uses **EmbeddingGemma 2 Q8 vectors plus keyword search** on the same build and index. The baseline has both D3 Lite and Smart Filters off. Hit@1 and Hit@5 measure how often a relevant file appears first or in the top five, using the **480 answerable queries** in the 848-query English/Arabic development suite.
+**Hit@1** and **Hit@5** measure how often a relevant file ranks first or in the first five results on queries with an answer.
+
+### Five-language file search on Linux
+
+On Snapx `2a05c16`, all three configurations scored the same 890 answerable queries in the 1,000-query `natural-v1` suite. Each cell shows **Hit@1 / Hit@5**.
+
+| Query language | EmbeddingGemma 2 vectors only | EmbeddingGemma 2 + keywords | Hybrid + D3 Lite + Smart Filters |
+| --- | ---: | ---: | ---: |
+| English | 53.93% / 82.58% | 75.84% / 85.96% | 79.78% / 88.20% |
+| Arabic | 47.19% / 78.09% | 55.06% / 71.35% | 60.11% / 72.47% |
+| Chinese | 54.49% / 82.02% | 71.91% / 82.58% | 75.84% / 84.27% |
+| German | 47.75% / 82.58% | 66.85% / 81.46% | 70.79% / 82.02% |
+| French | 47.75% / 82.58% | 56.18% / 70.22% | 60.11% / 72.47% |
+| **Overall** | **50.22% / 81.57%** | **65.17% / 78.31%** | **69.33% / 79.89%** |
+
+The vectors-only reference ranks files by cosine similarity. The middle column uses Snapx's Balanced hybrid search with D3 Lite and Smart Filters off. The last column enables both in First Hit. All three use the same 675 indexed fixtures, and the scores still include queries targeting the 51 skipped `.eml` files. [Five-language setup and counts](benchmarks/search-quality.md#five-language-file-search-on-linux)
+
+### English and Arabic benchmarks
+
+The earlier 848-query English/Arabic development suite combined media, documents, and hard scenarios. These four rows use **EmbeddingGemma 2 Q8 vectors plus keyword search** and score the same **480 answerable queries** on the same build and index.
 
 | D3 Lite decision model | Smart Filters | Hit@1 | Hit@5 |
 | --- | --- | ---: | ---: |
@@ -135,9 +154,7 @@ Every row uses **EmbeddingGemma 2 Q8 vectors plus keyword search** on the same b
 
 **Later pipeline optimization.** With D3 Lite and Smart Filters enabled in both builds, Hit@1 rose from **61.25% to 62.29%** and Hit@5 from **83.96% to 88.33%**. Both builds returned results for 162 of 168 queries without a relevant answer.
 
-**Separate macOS benchmark:** the 480-query `en-ar-v1` synthetic suite reached **90.18% Hit@1 / 93.38% Hit@5** with local embeddings on Metal, Balanced mode and **decision assistance disabled**. Every no-answer query still returned a result. This is a different suite, so it does not establish a 40% → 90% gain from decision models. These retrieval scores do not measure face-recognition accuracy.
-
-**Five-language file search:** a separate 1,000-query development suite (890 answerable queries) improved from **51.12% to 68.54% Hit@1** and **67.87% to 80.67% Hit@5** after natural-query planning and retrieval changes. The archive includes engine and GTK measurements plus the original JSON summaries.
+The separate **480-query synthetic `en-ar-v1` suite** reached **95.89% Hit@1 / 97.72% Hit@5** on Linux with D3 Lite and Smart Filters. The macOS run reached **90.18% / 93.38%** with local Metal embeddings in Balanced mode and D3 Lite off. [Linux results by language](benchmarks/search-quality.md#english-and-arabic-multimodal-search-on-linux) · [macOS setup](benchmarks/search-quality.md#separate-macos-run-above-90-retrieval)
 
 [Browse the benchmark archive](benchmarks/README.md) · [Settings and source reports](benchmarks/search-quality.md) · [Run a benchmark](benchmarks/running.md)
 

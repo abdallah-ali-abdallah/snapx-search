@@ -159,9 +159,11 @@ flowchart TB
     VQ --> R
     Q -.-> FQ["Recherche de visage"]
     FQ --> FH["Visages correspondants"]
-    H -.-> M["Modèle de décision facultatif"]
+    H -.-> M["Modèle de décision<br/>D3 Lite Q8_0"]
     H --> R["Classer et situer les résultats"]
-    M -.-> R
+    M --> SF["Filtres intelligents<br/>Type de fichier · Date de modification"]
+    SF -.->|"Appliquer ou suggérer"| R
+    M -.->|"Affiner les résultats"| R
     R --> O["Résultat, aperçu ou action"]
     P --> O
     FH --> O
@@ -172,7 +174,9 @@ flowchart TB
 
 **Indexer une fois, chercher à volonté.** Snapx traite les fichiers nouveaux ou modifiés. Déplacer un fichier dont le contenu est intact met à jour son chemin. SQLite FTS5 indexe les noms et les textes, y compris ceux issus de l’OCR. EmbeddingGemma 2 représente les passages, images, trames vidéo et segments audio par des vecteurs comparables à une requête textuelle ou visuelle. Chaque résultat conserve sa page, sa ligne de code ou sa position dans l’enregistrement.
 
-**Un parcours adapté à la requête.** Un calcul va directement à la calculatrice. Pour les fichiers, le moteur applique les filtres, combine correspondances lexicales et vectorielles, et réutilise les vecteurs de requête et les instantanés d’index compatibles. Un modèle de décision facultatif comme D3 Lite peut interpréter l’intention ou affiner les résultats. En mode équilibré, les filtres déduits restent des suggestions afin de préserver les correspondances possibles.
+**Un parcours adapté à la requête.** Un calcul va directement à la calculatrice. Pour les fichiers, le moteur applique les filtres, combine correspondances lexicales et vectorielles, et réutilise les vecteurs de requête et les instantanés d’index compatibles.
+
+**D3 Lite Q8_0** interprète l’intention et peut affiner les résultats. Il propose des **filtres intelligents** à partir de votre formulation. Par exemple, « rapport budgétaire PDF modifié la semaine dernière » précise le type de fichier et une plage de dates. L’option **Appliquer les filtres sémantiques** permet à Snapx d’utiliser ces critères pour cibler la recherche. En mode équilibré, ces critères restent des suggestions et les autres résultats potentiels restent éligibles.
 
 **Retrouver des personnes en local.** Lorsque l’indexation des visages est activée, YuNet les détecte et SFace encode les visages recadrés et alignés. Snapx regroupe les visages similaires dans un index local distinct. Nommez un groupe ou recherchez un visage à partir d’une image pour retrouver des photos, des pages ou des trames vidéo.
 

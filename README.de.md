@@ -159,9 +159,11 @@ flowchart TB
     VQ --> R
     Q -.-> FQ["Gesichtssuche"]
     FQ --> FH["Passende Gesichter"]
-    H -.-> M["Optionales Entscheidungsmodell"]
+    H -.-> M["Entscheidungsmodell<br/>D3 Lite Q8_0"]
     H --> R["Treffer ordnen und Fundstellen ermitteln"]
-    M -.-> R
+    M --> SF["Intelligente Filter<br/>Dateityp · Änderungsdatum"]
+    SF -.->|"Anwenden oder vorschlagen"| R
+    M -.->|"Treffer verfeinern"| R
     R --> O["Ergebnis, Vorschau oder Aktion"]
     P --> O
     FH --> O
@@ -172,7 +174,9 @@ flowchart TB
 
 **Einmal indexieren, mehrfach suchen.** Snapx verarbeitet neue und geänderte Dateien. Beim Verschieben einer unveränderten Datei aktualisiert es den Pfad. SQLite FTS5 indexiert Namen und Text einschließlich OCR. EmbeddingGemma 2 erzeugt Vektoren für Textstellen, Bilder, Videoframes und Audiosegmente, die sich mit Text oder einem Bild finden lassen. Seitenzahl, Codezeile oder Zeitposition bleiben beim Treffer erhalten.
 
-**Der passende Weg für jede Eingabe.** Eine Rechnung geht direkt an den Rechner. Bei der Dateisuche wendet Snapx Filter an, kombiniert Wort- und Vektortreffer und verwendet passende Anfragevektoren und Index-Snapshots erneut. Ist ein Entscheidungsmodell wie D3 Lite aktiviert, kann es Absichten erkennen oder Treffer verfeinern. Im ausgewogenen Modus bleiben abgeleitete Filter Vorschläge, damit mögliche Treffer erhalten bleiben.
+**Der passende Weg für jede Eingabe.** Eine Rechnung geht direkt an den Rechner. Bei der Dateisuche wendet Snapx Filter an, kombiniert Wort- und Vektortreffer und verwendet passende Anfragevektoren und Index-Snapshots erneut.
+
+**D3 Lite Q8_0** interpretiert die Suchabsicht und kann potenzielle Treffer verfeinern. Aus deiner Formulierung schlägt es **intelligente Filter** vor. In „PDF-Budgetbericht, letzte Woche geändert“ erkennt es zum Beispiel Dateityp und Zeitraum. Mit **Semantische Filter anwenden** kann Snapx die Suche anhand dieser Vorgaben eingrenzen. Im ausgewogenen Modus bleiben die abgeleiteten Filter Vorschläge, und andere mögliche Treffer bleiben berücksichtigt.
 
 **Personen lokal finden.** Bei aktivierter Gesichtsindexierung erkennt YuNet Gesichter, SFace erzeugt Merkmalsvektoren aus ausgerichteten Bildausschnitten. Snapx gruppiert ähnliche Gesichter in einem eigenen lokalen Index. Gib einer Gruppe einen Namen oder suche mit einem Gesichtsbild nach Fotos, Dokumentseiten und Videoframes.
 

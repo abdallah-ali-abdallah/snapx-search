@@ -159,9 +159,11 @@ flowchart TB
     VQ --> R
     Q -.-> FQ["Face search"]
     FQ --> FH["Face matches"]
-    H -.-> M["Optional decision model"]
+    H -.-> M["Decision model<br/>D3 Lite Q8_0"]
     H --> R["Rank and locate matches"]
-    M -.-> R
+    M --> SF["Smart Filters<br/>File type · Modified date"]
+    SF -.->|"Apply or suggest"| R
+    M -.->|"Refine candidates"| R
     R --> O["Result, preview or action"]
     P --> O
     FH --> O
@@ -172,7 +174,9 @@ flowchart TB
 
 **Index once, search many times.** Snapx queues new and changed files. Moving an unchanged file updates its path. SQLite FTS5 indexes names and text, including OCR output. EmbeddingGemma 2 gives passages, images, video frames and audio segments vectors that a text or image query can match. Snapx retains the page, code line or media time alongside the result.
 
-**Follow the shortest applicable path.** A calculation goes straight to its provider. For a file query, the engine applies eligible file filters, combines keyword and vector matches, and reuses compatible query embeddings and search snapshots. When enabled, a decision model such as D3 Lite helps interpret intent or refine candidates. Balanced mode treats inferred filters as suggestions so they cannot silently discard matches.
+**Follow the shortest applicable path.** A calculation goes straight to its provider. For a file query, the engine applies eligible file filters, combines keyword and vector matches, and reuses compatible query embeddings and search snapshots.
+
+**D3 Lite Q8_0** interprets search intent and can refine the candidate results. It proposes **Smart Filters** from your wording. For example, “budget report PDF modified last week” supplies a file type and a date range. **Apply semantic filters** lets Snapx use those inferred constraints to focus the search. In Balanced mode, the inferred constraints stay as suggestions and other potential matches remain eligible.
 
 **Find people locally.** With face indexing enabled, YuNet detects faces and SFace encodes aligned crops. Snapx groups similar faces in a separate local index. Name a group yourself or search with a face image to revisit matching photos, document pages or video frames.
 

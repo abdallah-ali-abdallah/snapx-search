@@ -6,22 +6,49 @@
 
 **Retrouvez la page, la photo ou le passage d’un enregistrement à partir de quelques mots.**
 
-[Installer](#install) · [Fonctionnement](#architecture) · [Commandes du lanceur](#commands) · [Comparer les outils](#compare)
+[Essayez une recherche](#search) · [Installer](#install) · [Fonctionnement](#architecture) · [Commandes du lanceur](#commands) · [Comparer les outils](#compare)
 
 Snapx est un outil libre de recherche sur le bureau et un lanceur d’applications au clavier pour Linux et macOS. Décrivez ce dont vous vous souvenez, recherchez une expression exacte ou saisissez un nom de fichier. Snapx explore les dossiers que vous choisissez, y compris le contenu des documents, des numérisations, des captures d’écran, des photos, des fichiers audio et des vidéos.
 
 <p align="center"><img src="assets/brand/document-search.png" width="850" alt="Snapx ouvre la deuxième page d’un manuel fictif de serre et surligne les termes trouvés."></p>
 
-## Essayez une recherche
+<a id="search"></a>
 
-| Saisissez | Ce que Snapx peut trouver |
+## Retrouvez la page, le passage ou la personne
+
+Recherchez par nom de fichier, par mots exacts ou à partir d’une description. Choisissez une catégorie ou filtrez par type de fichier, date et dossier.
+
+| Recherche | À essayer | Résultat |
+| --- | --- | --- |
+| **Documents et numérisations** | `réinitialiser le minuteur de la serre` · `DEMO-014` | Un passage du document ou du texte reconnu dans une numérisation. Ouvrez la page PDF correspondante. |
+| **Photos et captures d’écran** | `un vélo jaune à côté d’un mur de briques`, ou collez une image | Des photos, des pages PDF et des images vidéo visuellement proches. L’OCR permet aussi de rechercher les mots visibles dans une capture. |
+| **Audio** | `du piano suivi d’applaudissements` | Un passage audio correspondant, à écouter près du point trouvé. |
+| **Vidéo** | `un train entre en gare` | Une scène ou un passage sonore correspondant. Lancez la lecture ou déplacez-vous dans l’aperçu. |
+| **Personnes** | Joignez une photo de visage et choisissez **Personnes**, ou recherchez un nom que vous avez attribué | Retrouvez le même visage dans les photos, pages PDF et images vidéo indexées. Activez l’**indexation des visages** dans les paramètres, puis nommez ou fusionnez les groupes dans **Personnes**. |
+| **Lieux et cartes** | `location: Cairo` · `photos in Cairo` | Retrouvez les photos indexées prises près d’un lieu grâce aux métadonnées GPS. Saisissez des coordonnées comme `30.0444, 31.2357` pour ouvrir une carte, la déplacer, zoomer ou l’exporter en image. |
+
+<p align="center"><img src="assets/brand/offline-map.png" width="850" alt="Snapx affiche un lieu public sur sa carte hors ligne intégrée."></p>
+
+**Consultez les cartes hors ligne.** Téléchargez les cartes nationales et les données de lieux dans les paramètres, sous **Cartes hors ligne**. Vous pouvez aussi télécharger une zone plus petite depuis l’aperçu.
+
+Utilisez `code:` pour les dossiers de code sélectionnés et `note:` pour vos sources Obsidian et Joplin. Le lanceur ouvre les applications installées et recherche dans l’historique du presse-papiers. Les agents peuvent explorer les dossiers configurés avec `snapx mcp`. Gérez l’accès dans les paramètres **MCP et agents de codage**.
+
+## De la recherche à l’action
+
+Saisissez une commande dans **Tout**, puis sélectionnez un résultat au clavier.
+
+| Action | À essayer |
 | --- | --- |
-| `comment réinitialiser le minuteur de la serre` | Un passage pertinent du manuel, avec la page du PDF dans l’aperçu |
-| `DEMO-014` | Un identifiant exact dans un document ou dans le texte extrait d’une numérisation |
-| `un vélo jaune à côté d’un mur de briques` | Une photo correspondant à la description de son contenu visuel |
-| `du piano suivi d’applaudissements` | Un passage pertinent d’un enregistrement, avec lecture près du point correspondant |
+| Heure mondiale, minuteur, calendrier | `time: Europe/London` · `timer 5m tea` · `calendar 2026-11` |
+| CPU, mémoire, disque, réseau | `cpu:` · `ram:` · `disk:` · `net:` |
+| Trouver ou arrêter un processus | `kill:` · `kill:cpu` · `kill: example-app` |
+| Inspecter les conteneurs, consulter les journaux ou ouvrir un shell | `docker: web` · `podman: web` · `pd:` |
+| Consulter les actions, indices et métaux | `st: NASDAQ:AAPL 1W` · `stocks: gold` |
+| Calculer, convertir ou tracer une courbe | `2^8 + 64` · `5 km to miles` · `graph x^2 - 4 = 0` |
 
-Recherchez par le sens ou par mots-clés, puis filtrez par type de fichier. Utilisez `code:` pour les dossiers de code source sélectionnés et `note:` pour les sources Obsidian et Joplin configurées. Le lanceur ouvre aussi les applications installées et permet de rechercher dans l’historique du presse-papiers. Les agents peuvent explorer les mêmes dossiers via les entrées et sorties standard locales avec `snapx mcp`. L’accès se règle dans la rubrique **MCP et agents de codage** des paramètres.
+<p align="center"><img src="assets/brand/world-clock.png" width="850" alt="Snapx affiche l’heure locale à Londres."></p>
+
+[Voir toutes les commandes de recherche rapide](#commands)
 
 <a id="install"></a>
 
@@ -116,7 +143,7 @@ Pour les commandes du lanceur, commencez dans **Tout**. Recherchez un nom de fic
 | `tm: Cairo` · `time: Europe/London` · `tm` · `time` | Affiche l’heure d’une ville, d’une région ou d’un fuseau IANA. Entrée copie l’heure affichée. |
 | `2 + 2` · `= 10 / 2` · `calc 10 / 2` · `5 km to miles` · `10 USD to EUR` · `base 255 to hex` · `graph x^2 - 4 = 0` · `z = x^2 + y^2` | Calcule, convertit les unités, les devises et les bases entières, et trace des courbes 2D ou des surfaces 3D. Saisissez l’expression seule, précédée du signe égal ou de `calc` suivi d’une espace. La conversion de devises nécessite des taux disponibles. |
 | `cpu:` · `ram:` · `disk:` · `net:` | Affiche l’activité du processeur, de la mémoire, du disque ou du réseau. macOS affiche les connexions TCP/UDP visibles et les débits. Sous Linux, les débits par processus nécessitent NetHogs et des droits de capture. |
-| `kill` · `kill:ram` · `kill:cpu` · `kill example-app` · `kill 1234` | Recherche un processus par nom ou PID, ou classe les processus par occupation mémoire ou CPU. Après `kill` et une espace ou un deux-points, utilisez `ram`, `--ram`, `-r` ou `cpu`, `--cpu`, `-c`. Activer une ligne de terminaison envoie SIGTERM. |
+| `kill:` · `kill` · `kill:ram` · `kill:cpu` · `kill example-app` · `kill 1234` | Recherche un processus par nom ou PID, ou classe les processus par occupation mémoire ou CPU. Après `kill` et une espace ou un deux-points, utilisez `ram`, `--ram`, `-r` ou `cpu`, `--cpu`, `-c`. Activer une ligne de terminaison envoie SIGTERM. |
 | `docker: web` · `dk:` · `podman: web` · `pd:` | Liste les conteneurs en cours d’exécution, avec un filtre par nom, image ou identifiant. Activez Docker ou Podman séparément dans Réglages → Conteneurs. Rendez leur CLI et leur moteur en cours d’exécution accessibles à Snapx. L’aperçu affiche état, ports et mesures CPU/RAM disponibles. Les actions ouvrent les journaux ou un shell, arrêtent ou redémarrent un conteneur. |
 | `stocks: AAPL` · `stock: US:AAPL` · `st: NASDAQ:AAPL 1W` · `st: gold` | Recherche des actions, indices et métaux au comptant. Utilisez un symbole, `VENUE:TICKER` pour une bourse ou `COUNTRY:TICKER` pour un pays. Le graphique affiche les cours et les variations en pourcentage selon les données disponibles. Les périodes sont `1D` / `day` / `today`, `1W` / `week` / `weekly` et `1M` / `month` / `monthly`. |
 | `:smile` · `emoji heart` · `emoji recent` · `symbol` · `symbols` · `emoticon` · `emoticons` | Recherche et copie emoji, symbole ou émoticône. Faites suivre le caractère initial `:` d’un mot-clé. |
@@ -133,25 +160,45 @@ Snapx demande confirmation avant de restaurer une sauvegarde, de supprimer un é
 
 ## Comparaison
 
-Ce tableau compare des outils de recherche sur ordinateur et des lanceurs au clavier qui offrent des fonctions communes. Les liens renvoient aux documentations des projets, consultées le 30 novembre 2026.
+**✅** documenté, y compris les fonctions facultatives · **—** à confirmer dans les sources liées. **Photos** désigne la recherche par le contenu visuel. **Audio / vidéo** couvre les scènes, le son ou les transcriptions. **Visages** désigne le regroupement et la recherche de visages.
 
-| Outil | Plateformes | Modes de recherche documentés | Résultat ou aperçu | Accès et intégrations |
-| --- | --- | --- | --- | --- |
-| **Snapx** | Linux, macOS | Nom de fichier, mots-clés, recherche sémantique, reconnaissance de texte, contenu visuel et audio | Page, ligne de code ou position temporelle correspondante si disponible | Lanceur clavier, historique du presse-papiers, ligne de commande et MCP local |
-| [DigUp](https://github.com/ARahim3/DigUp) | macOS, Linux et Windows (Linux et Windows en bêta) | Mots-clés et recherche sémantique multimodale dans les documents, images, fichiers audio et vidéos. Reconnaissance du texte des captures sur macOS | Page du PDF, ligne de code ou position temporelle | Raccourci global et ligne de commande |
-| [Kensaku](https://github.com/yjid/kensaku) | Linux, macOS, Windows | Nom de fichier, plein texte, recherche sémantique dans le texte et reconnaissance du texte des captures d’écran | Aperçu des PDF, images et textes. Accès au passage correspondant non documenté | Lanceur, fenêtre de bureau, ligne de commande et MCP local |
-| [Sift](https://github.com/itstheraj/sift-search) | Linux (KDE Plasma 6 pour l’intégration au bureau) | Plein texte, recherche sémantique dans le texte, descriptions d’images, reconnaissance de texte et transcriptions audio et vidéo horodatées | Résultats multimédias horodatés | KRunner, Dolphin et ligne de commande |
-| [FSearch](https://github.com/cboxdoerfer/fsearch) | Linux et autres systèmes de type Unix | Noms et chemins de fichiers, caractères génériques, expressions régulières et attributs | Fichiers et dossiers. Aperçu au point de correspondance non documenté | Fenêtre de recherche sur le bureau |
-| [Recoll](https://recoll.org/usermanual/usermanual.html) | Linux, macOS, Windows | Plein texte, dont courriels et pièces jointes. Reconnaissance de texte facultative pour les PDF et images | Extraits et liens vers les pages pour les visionneuses compatibles | Interface de bureau, ligne de commande et API Python |
-| [DocFetcher](https://docfetcher.sourceforge.io/) | Linux, macOS, Windows | Texte des documents indexés et certaines métadonnées multimédias | Aperçu textuel avec surlignage des correspondances | Fenêtre de recherche sur le bureau |
-| [Ulauncher](https://ulauncher.io/) | Linux | Recherche approximative des noms d’applications et navigation par chemin | Ouvre les applications, fichiers et dossiers. Aperçu au point de correspondance non documenté | Lanceur clavier, raccourcis et extensions |
-| [Albert](https://albertlauncher.github.io/) | Linux, macOS | Recherche d’applications et de fichiers via des modules | Les actions des modules ouvrent les éléments. Aperçu au point de correspondance non documenté | Lanceur clavier, modules C++ et Python |
-| [KRunner](https://userbase.kde.org/Plasma/Krunner) | Linux (KDE Plasma) | Noms d’applications, fichiers et texte indexé via Baloo | Ouvre les fichiers et dossiers. Aperçu au point de correspondance non documenté | Barre de commandes KDE et modules |
-| [Vicinae](https://docs.vicinae.com/file-search) | Linux, macOS (bêta), Windows | Recherche de fichiers via son propre index Linux, Spotlight, Everything ou Windows Search | Aperçu du contenu du fichier | Lanceur clavier, historique du presse-papiers, extensions et ligne de commande |
-| [Flow Launcher](https://www.flowlauncher.com/) | Windows | Applications et fichiers, avec recherche dans le texte selon le moteur | Ouvre les fichiers trouvés. Aperçu au point de correspondance non documenté | Lanceur clavier, modules, Everything ou Windows Search |
-| [Catfish](https://docs.xfce.org/apps/catfish/start) | Linux | Noms, contenu, dates et types de fichiers | Liste de fichiers | Intégration au bureau Xfce |
-| [JustSearch](https://github.com/justsearch-app/justsearch) | Windows, Linux | Recherche par mots et recherche sémantique facultative dans les documents et numérisations | Passages indexés et fichiers sources | Dossiers sélectionnés, interface de bureau et MCP |
-| [LocalSearch](https://github.com/neural-koala/LocalSearch) | Linux, macOS, Windows | Recherche lexicale et sémantique dans les documents | Passages surlignés dans le volet d’aperçu | Filtres de date et de type |
-| [Magpie](https://github.com/newdee/magpie) | Linux, macOS, Windows | Fichiers locaux, images et favoris | Ouverture des fichiers ou éléments enregistrés | Lanceur d’applications et dépôts GitHub favoris |
+### Fonctions de recherche
+
+| Outil | Plateformes | Noms et chemins | Texte des fichiers | Sens | OCR | Photos | Audio / vidéo | Visages | Cartes hors ligne | MCP |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Snapx** | Linux, macOS | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [DigUp](https://github.com/ARahim3/DigUp) | macOS, Linux, Windows | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — |
+| [Kensaku](https://github.com/yjid/kensaku) | Linux, macOS, Windows | ✅ | ✅ | ✅ | ✅ | — | — | — | — | ✅ |
+| [Sift](https://github.com/itstheraj/sift-search) | Linux | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — |
+| [Magpie](https://github.com/newdee/magpie) | Linux, macOS, Windows | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ |
+| [JustSearch](https://github.com/justsearch-app/justsearch) | Windows, Linux | — | ✅ | ✅ | ✅ | — | — | — | — | ✅ |
+| [LocalSearch](https://github.com/neural-koala/LocalSearch) | Linux, macOS, Windows | ✅ | ✅ | ✅ | — | — | — | — | — | — |
+| [Recoll](https://recoll.org/usermanual/usermanual.html) | Linux, macOS, Windows | ✅ | ✅ | — | ✅ | — | ✅ | — | — | — |
+| [DocFetcher](https://docfetcher.sourceforge.io/) | Linux, macOS, Windows | ✅ | ✅ | — | — | — | — | — | — | — |
+| [Catfish](https://docs.xfce.org/apps/catfish/start) | Linux | ✅ | ✅ | — | — | — | — | — | — | — |
+| [FSearch](https://github.com/cboxdoerfer/fsearch) | Linux | ✅ | — | — | — | — | — | — | — | — |
+| [Albert](https://albertlauncher.github.io/) | Linux, macOS | ✅ | — | — | — | — | — | — | — | — |
+| [Ulauncher](https://ulauncher.io/) | Linux | ✅ | — | — | — | — | — | — | — | — |
+| [KRunner](https://userbase.kde.org/Plasma/Krunner) | Linux | ✅ | ✅ | — | — | — | — | — | — | — |
+| [Vicinae](https://docs.vicinae.com/) | Linux, macOS, Windows | ✅ | — | — | — | — | — | — | — | — |
+| [Flow Launcher](https://www.flowlauncher.com/) | Windows | ✅ | ✅ | — | — | — | — | — | — | — |
+
+### Actions du lanceur
+
+| Outil | Ouvrir une appli | Presse-papiers | Calculatrice | Arrêt des processus | Conteneurs |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| **Snapx** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [Magpie](https://github.com/newdee/magpie) | ✅ | ✅ | ✅ | ✅ | — |
+| [Albert](https://albertlauncher.github.io/) | ✅ | ✅ | ✅ | — | — |
+| [KRunner](https://userbase.kde.org/Plasma/Krunner) | ✅ | — | ✅ | ✅ | — |
+| [Vicinae](https://docs.vicinae.com/) | ✅ | ✅ | ✅ | — | — |
+| [Flow Launcher](https://www.flowlauncher.com/) | ✅ | — | ✅ | — | — |
+| [Ulauncher](https://ulauncher.io/) | ✅ | — | — | — | — |
+
+DigUp documente l’OCR sur macOS. Recoll peut rechercher dans l’audio via une transcription facultative. KRunner utilise Baloo pour rechercher dans les fichiers. Flow Launcher dépend du moteur de recherche configuré. Les tableaux couvrent les fonctions documentées et les intégrations officielles.
 
 [Licence MIT](LICENSE) · [Mentions de licences tierces](THIRD_PARTY_NOTICES.md)
+
+## Remerciements
+
+Un merci tout particulier à l’équipe de maintenance et aux contributeurs de **Recall**. Leur projet open source a posé les bases de Snapx et rendu ce travail possible. [Recall sur GitHub](https://github.com/pdstn12/Recall)

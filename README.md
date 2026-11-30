@@ -6,22 +6,49 @@
 
 **Jump from a remembered phrase to the page, photo, or moment it came from.**
 
-[Install](#install) · [Inside the search engine](#architecture) · [Launcher commands](#commands) · [Compare tools](#compare)
+[Try a search](#search) · [Install](#install) · [Inside the search engine](#architecture) · [Launcher commands](#commands) · [Compare tools](#compare)
 
 Snapx is an open-source desktop search tool and keyboard launcher for Linux and macOS. Describe what you remember, search for exact wording, or type a filename. Snapx searches the folders you choose, including the contents of documents, scans, screenshots, photos, audio and video.
 
 <p align="center"><img src="assets/brand/document-search.png" width="850" alt="Snapx opening page two of a fictional greenhouse manual with the matching words highlighted."></p>
 
-## Try a search
+<a id="search"></a>
 
-| Type this | What Snapx can find |
+## Find the page, the moment, or the person
+
+Search by filename, exact words, or a description. Pick a category or narrow by file type, date, and folder.
+
+| Search | Try it | What you get |
+| --- | --- | --- |
+| **Documents & scans** | `reset the greenhouse timer` · `DEMO-014` | A matching passage in a document or OCR text from a scan. Open the matching PDF page. |
+| **Photos & screenshots** | `a yellow bicycle beside a brick wall` or paste an image | Photos, PDF pages, or video frames with similar visuals. Search words visible in screenshots with OCR. |
+| **Audio** | `piano followed by applause` | A matching stretch of audio. Preview and play near the timestamp. |
+| **Video** | `a train pulling into a station` | A matching scene or audio segment. Play and seek from the preview. |
+| **People** | Attach a face photo and select **People**, or search a name you assigned | Find the same face across indexed photos, PDF pages, and video frames. Enable **Settings → Face indexing** and name or merge face groups in **People**. |
+| **Places & maps** | `location: Cairo` · `photos in Cairo` | Find indexed photos taken near a place using GPS metadata. Enter coordinates such as `30.0444, 31.2357` to open a map you can pan, zoom, or export as an image. |
+
+<p align="center"><img src="assets/brand/offline-map.png" width="850" alt="Snapx previews a public place on its built-in offline map."></p>
+
+**Take maps offline.** Open **Settings → Offline maps** to download country maps and place data. Browse the downloaded map without a connection. You can also download a smaller area from the map preview.
+
+Use `code:` for selected source folders and `note:` for Obsidian and Joplin. The launcher opens installed apps and searches clipboard history. Agents can search the configured folders using `snapx mcp`. Manage access under **Settings → MCP & coding agents**.
+
+## From search to action
+
+Type a command in **All** and pick a result with the keyboard.
+
+| Check or do | Try it |
 | --- | --- |
-| `how to reset the greenhouse timer` | A relevant passage in a manual, with the matching PDF page in the preview |
-| `DEMO-014` | An exact identifier in a document or in text extracted from a scan |
-| `a yellow bicycle beside a brick wall` | A matching photo based on its visual content |
-| `piano followed by applause` | A matching section in a recording, with playback near the match |
+| Clock, countdown, calendar | `time: Europe/London` · `timer 5m tea` · `calendar 2026-11` |
+| CPU, memory, disk, network | `cpu:` · `ram:` · `disk:` · `net:` |
+| Find or terminate a process | `kill:` · `kill:cpu` · `kill: example-app` |
+| Inspect containers, view logs, open a shell | `docker: web` · `podman: web` · `pd:` |
+| Look up stocks, indices, and metals | `st: NASDAQ:AAPL 1W` · `stocks: gold` |
+| Calculate, convert, or graph | `2^8 + 64` · `5 km to miles` · `graph x^2 - 4 = 0` |
 
-Search by meaning or keywords, then narrow by file type. Use `code:` for selected source folders or `note:` for configured Obsidian and Joplin sources. The launcher also opens installed apps and provides searchable clipboard history. Agents can search the same configured folders over local stdio with `snapx mcp`. Manage access in **Settings → MCP & coding agents**.
+<p align="center"><img src="assets/brand/world-clock.png" width="850" alt="Snapx answers a world-clock query for London."></p>
+
+[Browse all Quick Search commands](#commands)
 
 <a id="install"></a>
 
@@ -116,7 +143,7 @@ Start in **All** for launcher commands. For files, search by filename or content
 | `tm: Cairo` · `time: Europe/London` · `tm` · `time` | Look up a city, region or IANA time zone. Enter copies the displayed time. |
 | `2 + 2` · `= 10 / 2` · `calc 10 / 2` · `5 km to miles` · `10 USD to EUR` · `base 255 to hex` · `graph x^2 - 4 = 0` · `z = x^2 + y^2` | Calculate, convert units or currencies, change integer base, and plot 2D graphs or 3D surfaces. The calculator takes a bare expression, a leading equals sign or `calc` followed by a space. Currency conversion needs available rates. |
 | `cpu:` · `ram:` · `disk:` · `net:` | Show CPU, memory, disk activity or network usage. macOS exposes visible TCP/UDP connections and live rates. Linux per-process network rates need NetHogs and capture permissions. |
-| `kill` · `kill:ram` · `kill:cpu` · `kill example-app` · `kill 1234` | Find a process by name or PID, or rank by RAM or CPU. `ram`, `--ram`, `-r` and `cpu`, `--cpu`, `-c` work after `kill` with a space or colon. Activating a termination row sends SIGTERM. |
+| `kill:` · `kill` · `kill:ram` · `kill:cpu` · `kill example-app` · `kill 1234` | Find a process by name or PID, or rank by RAM or CPU. `ram`, `--ram`, `-r` and `cpu`, `--cpu`, `-c` work after `kill` with a space or colon. Activating a termination row sends SIGTERM. |
 | `docker: web` · `dk:` · `podman: web` · `pd:` | List running containers, optionally matching name, image or ID. Enable Docker or Podman separately in Settings → Containers, and make its CLI and running engine available to Snapx. The preview shows status, ports and available CPU/RAM samples. Row actions view logs, open a shell, stop or restart the container. |
 | `stocks: AAPL` · `stock: US:AAPL` · `st: NASDAQ:AAPL 1W` · `st: gold` | Look up equities, indices and spot metals. Use a ticker, `VENUE:TICKER` for a specific exchange, or `COUNTRY:TICKER` to scope exchange lookup. The chart shows prices and percentage changes when market data is available. Select `1D` / `day` / `today`, `1W` / `week` / `weekly`, or `1M` / `month` / `monthly`. |
 | `:smile` · `emoji heart` · `emoji recent` · `symbol` · `symbols` · `emoticon` · `emoticons` | Find or copy an emoji, symbol or emoticon. The leading `:` is followed by a keyword. |
@@ -133,25 +160,45 @@ Confirmation is required for backup restore, event or quicklink deletion, deleti
 
 ## How it compares
 
-This comparison covers desktop search tools and keyboard launchers with overlapping features. The project links lead to their own documentation, reviewed on 30 November 2026.
+**✅** documented, including optional features · **—** not confirmed in the linked docs. **Photos** means visual search. **Audio / video** includes searchable scenes, sound, or transcripts. **Faces** means face grouping and search.
 
-| Tool | Platforms | Documented search inputs | Result or preview | Access and integrations |
-| --- | --- | --- | --- | --- |
-| **Snapx** | Linux, macOS | Filename, keywords, semantic content, OCR, visual and audio content | Matching page, code line or media timestamp when available | Keyboard launcher, clipboard history, CLI, local MCP |
-| [DigUp](https://github.com/ARahim3/DigUp) | macOS, Linux and Windows (beta on Linux and Windows) | Keywords and multimodal semantics for documents, images, audio and video. Screenshot OCR on macOS | PDF page, code line or media timestamp | Global shortcut and CLI |
-| [Kensaku](https://github.com/yjid/kensaku) | Linux, macOS, Windows | Filename, full text, semantic text and screenshot OCR | PDF, image and text previews. Match-level navigation undocumented | Launcher, desktop window, CLI, local MCP |
-| [Sift](https://github.com/itstheraj/sift-search) | Linux (KDE Plasma 6 for desktop integration) | Full text, semantic text, image descriptions, OCR, timestamped audio and video transcripts | Timestamped media hits | KRunner, Dolphin and CLI |
-| [FSearch](https://github.com/cboxdoerfer/fsearch) | Linux and other Unix-like systems | Filenames and paths, wildcards, regular expressions and file attributes | File and folder results. Match-level preview undocumented | Desktop search window |
-| [Recoll](https://recoll.org/usermanual/usermanual.html) | Linux, macOS, Windows | Full text including email and attachments. Optional OCR for PDFs and images | Text snippets and page links for compatible viewers | Desktop interface, CLI, Python API |
-| [DocFetcher](https://docfetcher.sourceforge.io/) | Linux, macOS, Windows | Indexed document text and selected media metadata | Highlighted text preview | Desktop search window |
-| [Ulauncher](https://ulauncher.io/) | Linux | Fuzzy app names and directory paths | Opens apps, files and directories. Match-level preview undocumented | Keyboard launcher, shortcuts and extensions |
-| [Albert](https://albertlauncher.github.io/) | Linux, macOS | App and file search through plugins | Plugin actions open items. Match-level preview undocumented | Keyboard launcher, C++ and Python plugins |
-| [KRunner](https://userbase.kde.org/Plasma/Krunner) | Linux (KDE Plasma) | App names, files and indexed text via Baloo | Opens files and folders. Match-level preview undocumented | KDE command bar and plugins |
-| [Vicinae](https://docs.vicinae.com/file-search) | Linux, macOS (beta), Windows | Files via its own Linux index, Spotlight, Everything or Windows Search | File content preview | Keyboard launcher, clipboard history, extensions, CLI |
-| [Flow Launcher](https://www.flowlauncher.com/) | Windows | Apps and files, including text depending on the search backend | Opens file results. Match-level preview undocumented | Keyboard launcher, plugins, Everything or Windows Search |
-| [Catfish](https://docs.xfce.org/apps/catfish/start) | Linux | Filenames, file content, dates and file types | File list | Xfce desktop integration |
-| [JustSearch](https://github.com/justsearch-app/justsearch) | Windows, Linux | Keyword and optional semantic search over documents and scans | Indexed passages and source files | Choice of folders, desktop app and MCP |
-| [LocalSearch](https://github.com/neural-koala/LocalSearch) | Linux, macOS, Windows | Lexical and semantic document content | Highlighted passages in a preview pane | File type and date filters |
-| [Magpie](https://github.com/newdee/magpie) | Linux, macOS, Windows | Search local files, images and bookmarks | Open matching files or saved items | App launcher and GitHub stars |
+### Search features
+
+| Tool | Platforms | Names / paths | File text | Meaning | OCR | Photos | Audio / video | Faces | Offline maps | MCP |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Snapx** | Linux, macOS | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [DigUp](https://github.com/ARahim3/DigUp) | macOS, Linux, Windows | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — |
+| [Kensaku](https://github.com/yjid/kensaku) | Linux, macOS, Windows | ✅ | ✅ | ✅ | ✅ | — | — | — | — | ✅ |
+| [Sift](https://github.com/itstheraj/sift-search) | Linux | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — |
+| [Magpie](https://github.com/newdee/magpie) | Linux, macOS, Windows | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ |
+| [JustSearch](https://github.com/justsearch-app/justsearch) | Windows, Linux | — | ✅ | ✅ | ✅ | — | — | — | — | ✅ |
+| [LocalSearch](https://github.com/neural-koala/LocalSearch) | Linux, macOS, Windows | ✅ | ✅ | ✅ | — | — | — | — | — | — |
+| [Recoll](https://recoll.org/usermanual/usermanual.html) | Linux, macOS, Windows | ✅ | ✅ | — | ✅ | — | ✅ | — | — | — |
+| [DocFetcher](https://docfetcher.sourceforge.io/) | Linux, macOS, Windows | ✅ | ✅ | — | — | — | — | — | — | — |
+| [Catfish](https://docs.xfce.org/apps/catfish/start) | Linux | ✅ | ✅ | — | — | — | — | — | — | — |
+| [FSearch](https://github.com/cboxdoerfer/fsearch) | Linux | ✅ | — | — | — | — | — | — | — | — |
+| [Albert](https://albertlauncher.github.io/) | Linux, macOS | ✅ | — | — | — | — | — | — | — | — |
+| [Ulauncher](https://ulauncher.io/) | Linux | ✅ | — | — | — | — | — | — | — | — |
+| [KRunner](https://userbase.kde.org/Plasma/Krunner) | Linux | ✅ | ✅ | — | — | — | — | — | — | — |
+| [Vicinae](https://docs.vicinae.com/) | Linux, macOS, Windows | ✅ | — | — | — | — | — | — | — | — |
+| [Flow Launcher](https://www.flowlauncher.com/) | Windows | ✅ | ✅ | — | — | — | — | — | — | — |
+
+### Launcher actions
+
+| Tool | Open apps | Clipboard | Calculator | End processes | Containers |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| **Snapx** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [Magpie](https://github.com/newdee/magpie) | ✅ | ✅ | ✅ | ✅ | — |
+| [Albert](https://albertlauncher.github.io/) | ✅ | ✅ | ✅ | — | — |
+| [KRunner](https://userbase.kde.org/Plasma/Krunner) | ✅ | — | ✅ | ✅ | — |
+| [Vicinae](https://docs.vicinae.com/) | ✅ | ✅ | ✅ | — | — |
+| [Flow Launcher](https://www.flowlauncher.com/) | ✅ | — | ✅ | — | — |
+| [Ulauncher](https://ulauncher.io/) | ✅ | — | — | — | — |
+
+DigUp documents OCR on macOS. Recoll’s audio search uses optional speech-to-text. KRunner uses Baloo for file text. Flow Launcher depends on its configured search backend. The tables cover documented features and first-party integrations.
 
 [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+## Special thanks
+
+Special thanks to the **Recall** maintainers and contributors. Their open-source project laid the foundation for Snapx and made this work possible. [Recall on GitHub](https://github.com/pdstn12/Recall)

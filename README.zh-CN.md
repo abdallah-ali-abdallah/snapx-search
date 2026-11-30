@@ -6,22 +6,49 @@
 
 **记得一句话，就能找到它所在的页面、照片或录音片段。**
 
-[安装](#install) · [搜索原理](#architecture) · [启动器命令](#commands) · [工具对比](#compare)
+[试试这样搜](#search) · [安装](#install) · [搜索原理](#architecture) · [启动器命令](#commands) · [工具对比](#compare)
 
 Snapx 是适用于 Linux 和 macOS 的开源桌面搜索工具，也能通过键盘启动应用。描述你记得的内容，输入原文片段，或直接搜索文件名。Snapx 会在你选定的文件夹内搜索文档、扫描件、屏幕截图、照片、音频和视频的内容。
 
 <p align="center"><img src="assets/brand/document-search.png" width="850" alt="Snapx 打开虚构温室手册的第二页，并高亮显示匹配的词语。"></p>
 
-## 试试这样搜
+<a id="search"></a>
 
-| 输入 | Snapx 可以找到 |
+## 找到那一页、那一刻、那个人
+
+按文件名、原文或自然语言描述搜索。可选择类别，也可按文件类型、日期和文件夹缩小范围。
+
+| 搜索对象 | 试试这样搜 | 你会看到 |
+| --- | --- | --- |
+| **文档和扫描件** | `重置温室的定时器` · `DEMO-014` | 匹配的文档段落或 OCR 识别文字，可打开对应的 PDF 页面。 |
+| **照片和截图** | `砖墙旁的一辆黄色自行车`，或直接粘贴图片 | 画面相似的照片、PDF 页面和视频帧。也可通过 OCR 搜索截图里的文字。 |
+| **音频** | `钢琴声之后响起掌声` | 匹配的音频片段，可在时间点附近预听。 |
+| **视频** | `一列火车驶进车站` | 匹配的画面或声音片段，可在预览中播放和跳转。 |
+| **人物** | 附上一张人脸照片并选择 **人物**，或搜索自己添加的人名 | 在已索引的照片、PDF 页面和视频帧中查找同一张脸。先在设置中开启 **人脸索引**，即可在 **人物** 中命名或合并人脸分组。 |
+| **地点和地图** | `location: Cairo` · `photos in Cairo` | 根据 GPS 元数据查找某个地点附近拍摄的已索引照片。输入 `30.0444, 31.2357` 这样的坐标，即可打开地图进行平移、缩放或导出。 |
+
+<p align="center"><img src="assets/brand/offline-map.png" width="850" alt="Snapx 在内置离线地图上预览公共地点。"></p>
+
+**离线看地图。** 在设置的 **离线地图** 中下载所需国家的地图和地名数据，也可在地图预览中下载较小的区域。
+
+用 `code:` 搜索指定的源码文件夹，用 `note:` 搜索 Obsidian 和 Joplin。启动器还能打开已安装的应用，并搜索剪贴板历史。代理可通过 `snapx mcp` 搜索已配置的文件夹。可在设置的 **MCP 与编程代理** 页面管理访问权限。
+
+## 从搜索到操作
+
+在 **全部** 类别中输入命令，再用键盘选择结果。
+
+| 想做什么 | 试试这样输入 |
 | --- | --- |
-| `如何重置温室的定时器` | 手册中的相关段落，并在预览中显示对应的 PDF 页面 |
-| `DEMO-014` | 文档或扫描件识别文本中的确切编号 |
-| `砖墙旁的一辆黄色自行车` | 画面符合描述的照片 |
-| `钢琴声之后响起掌声` | 录音中的相关片段，并从匹配位置附近开始播放 |
+| 世界时间、倒计时、日历 | `time: Europe/London` · `timer 5m tea` · `calendar 2026-11` |
+| CPU、内存、磁盘、网络 | `cpu:` · `ram:` · `disk:` · `net:` |
+| 查找或终止进程 | `kill:` · `kill:cpu` · `kill: example-app` |
+| 查看容器状态、日志或打开 Shell | `docker: web` · `podman: web` · `pd:` |
+| 查看股票、指数和金属行情 | `st: NASDAQ:AAPL 1W` · `stocks: gold` |
+| 计算、换算、绘图 | `2^8 + 64` · `5 km to miles` · `graph x^2 - 4 = 0` |
 
-可以按含义或关键词搜索，再按文件类型筛选。用 `code:` 搜索选定的源代码文件夹，用 `note:` 搜索已配置的 Obsidian 和 Joplin 笔记。启动器还能打开已安装的应用，并搜索剪贴板历史记录。代理可以通过 `snapx mcp`，使用本地标准输入和输出来搜索同一批已配置的文件夹。可在设置的 **MCP & 编码器** 页面管理访问权限。
+<p align="center"><img src="assets/brand/world-clock.png" width="850" alt="Snapx 显示伦敦的当地时间。"></p>
+
+[查看全部快速搜索命令](#commands)
 
 <a id="install"></a>
 
@@ -116,7 +143,7 @@ flowchart TB
 | `tm: Cairo` · `time: Europe/London` · `tm` · `time` | 查询城市、地区或 IANA 时区的当前时间。按 Enter 复制显示的时间。 |
 | `2 + 2` · `= 10 / 2` · `calc 10 / 2` · `5 km to miles` · `10 USD to EUR` · `base 255 to hex` · `graph x^2 - 4 = 0` · `z = x^2 + y^2` | 执行计算，换算单位、货币和整数进制，绘制二维曲线或三维曲面。可以直接输入表达式，也可以在前面加等号或 `calc` 加空格。货币换算需要可用汇率。 |
 | `cpu:` · `ram:` · `disk:` · `net:` | 查看处理器、内存、磁盘或网络用量。macOS 显示可见的 TCP/UDP 连接及实时速率。Linux 的进程网络速率需要 NetHogs 和抓包权限。 |
-| `kill` · `kill:ram` · `kill:cpu` · `kill example-app` · `kill 1234` | 按名称或 PID 查找进程，或按内存或 CPU 用量排序。`kill` 后可用空格或冒号接 `ram`、`--ram`、`-r` 或 `cpu`、`--cpu`、`-c`。激活终止进程的结果会发送 SIGTERM。 |
+| `kill:` · `kill` · `kill:ram` · `kill:cpu` · `kill example-app` · `kill 1234` | 按名称或 PID 查找进程，或按内存或 CPU 用量排序。`kill` 后可用空格或冒号接 `ram`、`--ram`、`-r` 或 `cpu`、`--cpu`、`-c`。激活终止进程的结果会发送 SIGTERM。 |
 | `docker: web` · `dk:` · `podman: web` · `pd:` | 列出运行中的容器，可按名称、镜像或 ID 筛选。在“设置 → 容器”分别启用 Docker 或 Podman，并确保 Snapx 可以调用相应的 CLI 和运行中的引擎。预览显示状态、端口和可用的 CPU／内存数据，并提供查看日志、打开 shell、停止和重启操作。 |
 | `stocks: AAPL` · `stock: US:AAPL` · `st: NASDAQ:AAPL 1W` · `st: gold` | 查询股票、指数和现货金属。直接输入代码，或用 `VENUE:TICKER` 指定交易所、用 `COUNTRY:TICKER` 限定国家。图表在行情数据可用时显示价格和涨跌幅。周期可写为 `1D` / `day` / `today`、`1W` / `week` / `weekly` 或 `1M` / `month` / `monthly`。 |
 | `:smile` · `emoji heart` · `emoji recent` · `symbol` · `symbols` · `emoticon` · `emoticons` | 查找并复制表情、符号或颜文字。在开头的 `:` 后输入关键词。 |
@@ -133,25 +160,45 @@ flowchart TB
 
 ## 同类工具对比
 
-本表对比功能有所重叠的桌面搜索工具与键盘启动器。项目链接指向各自的官方文档，核对日期为 2026 年 11 月 30 日。
+**✅** 文档确认，包含可选功能 · **—** 链接中的文档未确认。**照片**指按画面内容搜索。**音视频**包含场景、声音或转录文本搜索。**人脸**指人脸分组和搜索。
 
-| 工具 | 平台 | 文档列出的搜索方式 | 结果或预览 | 使用方式与集成 |
-| --- | --- | --- | --- | --- |
-| **Snapx** | Linux、macOS | 文件名、关键词、语义、文字识别、视觉和音频内容 | 在支持的情况下定位到匹配页、代码行或媒体时间点 | 键盘启动器、剪贴板历史、命令行、本地 MCP |
-| [DigUp](https://github.com/ARahim3/DigUp) | macOS、Linux 和 Windows（后两者为测试版） | 文档、图像、音频和视频的关键词及多模态语义搜索。macOS 支持截图文字识别 | PDF 页码、代码行或媒体时间点 | 全局快捷键和命令行 |
-| [Kensaku](https://github.com/yjid/kensaku) | Linux、macOS、Windows | 文件名、全文、文本语义及截图文字识别 | 预览 PDF、图像和文本，文档未说明能否定位到具体匹配处 | 启动器、桌面窗口、命令行、本地 MCP |
-| [Sift](https://github.com/itstheraj/sift-search) | Linux（桌面集成需要 KDE Plasma 6） | 全文、文本语义、图片描述、文字识别及带时间戳的音视频转录 | 带时间戳的媒体结果 | KRunner、Dolphin 和命令行 |
-| [FSearch](https://github.com/cboxdoerfer/fsearch) | Linux 和其他类 Unix 系统 | 文件名、路径、通配符、正则表达式及文件属性 | 返回文件和文件夹，文档未说明是否可以预览匹配处 | 桌面搜索窗口 |
-| [Recoll](https://recoll.org/usermanual/usermanual.html) | Linux、macOS、Windows | 全文搜索包括电子邮件和附件。PDF 和图像可选用文字识别 | 文本摘录，兼容的查看器可按链接跳转到对应页面 | 桌面界面、命令行、Python API |
-| [DocFetcher](https://docfetcher.sourceforge.io/) | Linux、macOS、Windows | 已索引的文档文本和部分媒体元数据 | 高亮显示匹配内容的文本预览 | 桌面搜索窗口 |
-| [Ulauncher](https://ulauncher.io/) | Linux | 模糊匹配应用名称，并按路径浏览目录 | 打开应用、文件及目录，文档未说明是否可以预览匹配处 | 键盘启动器、快捷操作和扩展 |
-| [Albert](https://albertlauncher.github.io/) | Linux、macOS | 通过插件搜索应用与文件 | 通过插件操作打开相应项目，文档未说明是否可以预览匹配处 | 键盘启动器、C++ 和 Python 插件 |
-| [KRunner](https://userbase.kde.org/Plasma/Krunner) | Linux（KDE Plasma） | 应用名称、文件及 Baloo 索引的文本内容 | 打开文件和文件夹，文档未说明是否可以预览匹配处 | KDE 命令面板和插件 |
-| [Vicinae](https://docs.vicinae.com/file-search) | Linux、macOS（测试版）、Windows | 通过 Linux 自带索引器、Spotlight、Everything 或 Windows Search 搜索文件 | 文件内容预览 | 键盘启动器、剪贴板历史、扩展、命令行 |
-| [Flow Launcher](https://www.flowlauncher.com/) | Windows | 搜索应用和文件，能否搜索文本取决于后端 | 打开匹配文件，文档未说明是否可以预览匹配处 | 键盘启动器、插件、Everything 或 Windows Search |
-| [Catfish](https://docs.xfce.org/apps/catfish/start) | Linux | 文件名、内容、日期和文件类型 | 文件列表 | 集成 Xfce 桌面 |
-| [JustSearch](https://github.com/justsearch-app/justsearch) | Windows, Linux | 在文档和扫描件中按词搜索，可选语义检索 | 索引段落和源文件 | 选择文件夹、桌面应用和 MCP |
-| [LocalSearch](https://github.com/neural-koala/LocalSearch) | Linux, macOS, Windows | 对文档内容进行词汇和语义检索 | 在预览中高亮匹配段落 | 文件类型和日期筛选 |
-| [Magpie](https://github.com/newdee/magpie) | Linux, macOS, Windows | 本地文件、图像和书签 | 打开匹配的文件或已保存的条目 | 应用启动器和 GitHub 星标 |
+### 搜索功能
+
+| 工具 | 平台 | 名称和路径 | 文件全文 | 语义 | OCR | 照片 | 音视频 | 人脸 | 离线地图 | MCP |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Snapx** | Linux, macOS | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [DigUp](https://github.com/ARahim3/DigUp) | macOS, Linux, Windows | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — |
+| [Kensaku](https://github.com/yjid/kensaku) | Linux, macOS, Windows | ✅ | ✅ | ✅ | ✅ | — | — | — | — | ✅ |
+| [Sift](https://github.com/itstheraj/sift-search) | Linux | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — |
+| [Magpie](https://github.com/newdee/magpie) | Linux, macOS, Windows | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ |
+| [JustSearch](https://github.com/justsearch-app/justsearch) | Windows, Linux | — | ✅ | ✅ | ✅ | — | — | — | — | ✅ |
+| [LocalSearch](https://github.com/neural-koala/LocalSearch) | Linux, macOS, Windows | ✅ | ✅ | ✅ | — | — | — | — | — | — |
+| [Recoll](https://recoll.org/usermanual/usermanual.html) | Linux, macOS, Windows | ✅ | ✅ | — | ✅ | — | ✅ | — | — | — |
+| [DocFetcher](https://docfetcher.sourceforge.io/) | Linux, macOS, Windows | ✅ | ✅ | — | — | — | — | — | — | — |
+| [Catfish](https://docs.xfce.org/apps/catfish/start) | Linux | ✅ | ✅ | — | — | — | — | — | — | — |
+| [FSearch](https://github.com/cboxdoerfer/fsearch) | Linux | ✅ | — | — | — | — | — | — | — | — |
+| [Albert](https://albertlauncher.github.io/) | Linux, macOS | ✅ | — | — | — | — | — | — | — | — |
+| [Ulauncher](https://ulauncher.io/) | Linux | ✅ | — | — | — | — | — | — | — | — |
+| [KRunner](https://userbase.kde.org/Plasma/Krunner) | Linux | ✅ | ✅ | — | — | — | — | — | — | — |
+| [Vicinae](https://docs.vicinae.com/) | Linux, macOS, Windows | ✅ | — | — | — | — | — | — | — | — |
+| [Flow Launcher](https://www.flowlauncher.com/) | Windows | ✅ | ✅ | — | — | — | — | — | — | — |
+
+### 启动器操作
+
+| 工具 | 启动应用 | 剪贴板 | 计算 | 终止进程 | 容器 |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| **Snapx** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [Magpie](https://github.com/newdee/magpie) | ✅ | ✅ | ✅ | ✅ | — |
+| [Albert](https://albertlauncher.github.io/) | ✅ | ✅ | ✅ | — | — |
+| [KRunner](https://userbase.kde.org/Plasma/Krunner) | ✅ | — | ✅ | ✅ | — |
+| [Vicinae](https://docs.vicinae.com/) | ✅ | ✅ | ✅ | — | — |
+| [Flow Launcher](https://www.flowlauncher.com/) | ✅ | — | ✅ | — | — |
+| [Ulauncher](https://ulauncher.io/) | ✅ | — | — | — | — |
+
+DigUp 的文档列出了 macOS 上的 OCR。Recoll 的音频搜索使用可选的语音转文字。KRunner 使用 Baloo 搜索文件内容。Flow Launcher 依赖所配置的搜索后端。表格涵盖文档确认的功能和官方集成。
 
 [MIT 许可证](LICENSE) · [第三方许可声明](THIRD_PARTY_NOTICES.md)
+
+## 特别鸣谢
+
+特别感谢 **Recall** 的维护者和贡献者。他们的开源项目为 Snapx 打下了基础，让这项工作得以开展。[GitHub 上的 Recall](https://github.com/pdstn12/Recall)

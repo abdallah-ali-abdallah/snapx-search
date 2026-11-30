@@ -48,7 +48,7 @@ Snapx 是适用于 Linux 和 macOS 的开源桌面搜索工具，也能通过键
 
 <p align="center"><img src="assets/brand/world-clock.png" width="850" alt="Snapx 显示伦敦的当地时间。"></p>
 
-[查看全部快速搜索命令](#commands)
+[查看全部快速搜索命令](#commands) · [桌面操作示例](#desktop-actions)
 
 <a id="install"></a>
 
@@ -155,6 +155,30 @@ flowchart TB
 | `backup export /tmp/demo.zip` · `backup restore /tmp/demo.zip` | 导出启动器数据，或先检查备份再恢复。请输入绝对路径。 |
 
 恢复备份、删除事件、快捷链接或剪贴板条目、清空剪贴板历史，以及注销、重启系统、关机或关闭窗口时，Snapx 会要求确认。终止进程及停止或重启容器会在激活结果或按钮时执行。
+
+<a id="desktop-actions"></a>
+
+### 查找系统设置、打开应用或执行操作
+
+在 **全部** 中输入 `DNS`，即可找到 macOS 系统设置中的网络面板。用 **应用** 查找并打开已安装的应用。输入 `restart` 可找到重启操作，执行前需要确认。
+
+<p align="center">
+<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="搜索 DNS 显示系统设置中的网络和 DNS"></a>
+<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="应用分类显示虚构的 Alder 应用"></a>
+</p>
+
+<p align="center">
+<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="启动器中的重启操作，需要确认"></a>
+</p>
+
+输入 `kill:` 查找正在运行的应用，并在内存和 CPU 排行间切换。输入 `ram:` 查看各应用的内存用量。
+
+<p align="center">
+<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="kill: 显示虚构应用和 CPU 排序选项"></a>
+<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="ram: 显示虚构应用的示例内存用量"></a>
+</p>
+
+*截图中的应用名称和进程数据均为示例。*
 
 <a id="compare"></a>
 

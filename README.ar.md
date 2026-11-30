@@ -48,7 +48,7 @@ Snapx أداة مفتوحة المصدر للبحث على سطح المكتب �
 
 <p align="center"><img src="assets/brand/world-clock.png" width="850" alt="يعرض Snapx التوقيت الحالي في لندن."></p>
 
-[تصفّح جميع أوامر البحث السريع](#commands)
+[تصفّح جميع أوامر البحث السريع](#commands) · [أمثلة على إجراءات سطح المكتب](#desktop-actions)
 
 <a id="install"></a>
 
@@ -155,6 +155,30 @@ flowchart TB
 | `backup export /tmp/demo.zip` · `backup restore /tmp/demo.zip` | صدّر بيانات المشغّل أو راجع النسخة قبل الاستعادة. اكتب مسارًا مطلقًا. |
 
 تتطلب الاستعادة وحذف حدث أو رابط سريع وحذف عناصر الحافظة أو مسح سجلّها، وكذلك تسجيل الخروج وإعادة تشغيل النظام وإيقافه وإغلاق النافذة، تأكيدًا. ينفّذ Snapx إنهاء العمليات وإيقاف الحاويات أو إعادة تشغيلها عند تفعيل النتيجة أو الزر.
+
+<a id="desktop-actions"></a>
+
+### ابحث عن إعداد أو افتح تطبيقًا أو نفّذ إجراءً
+
+اكتب `DNS` في فئة **الكل** للعثور على قسم الشبكة في إعدادات نظام macOS. استخدم فئة **التطبيقات** للعثور على تطبيق مثبّت وفتحه. اكتب `restart` لإظهار إجراء إعادة التشغيل، الذي يتطلب تأكيدًا.
+
+<p align="center">
+<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="البحث عن DNS يعرض إعدادات النظام ثم الشبكة ثم DNS"></a>
+<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="فئة التطبيقات تعرض تطبيقات Alder الخيالية"></a>
+</p>
+
+<p align="center">
+<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="إجراء إعادة التشغيل في المشغّل مع طلب التأكيد"></a>
+</p>
+
+استخدم `kill:` للعثور على التطبيقات قيد التشغيل والتبديل بين ترتيب الذاكرة والمعالج. واستخدم `ram:` لعرض استهلاك الذاكرة حسب التطبيق.
+
+<p align="center">
+<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="يعرض kill: التطبيقات الخيالية وخيار الترتيب حسب استهلاك المعالج"></a>
+<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="يعرض ram: استهلاكًا تجريبيًا للذاكرة في تطبيقات خيالية"></a>
+</p>
+
+*تعرض لقطات الشاشة تطبيقات خيالية وبيانات عمليات تجريبية.*
 
 <a id="compare"></a>
 

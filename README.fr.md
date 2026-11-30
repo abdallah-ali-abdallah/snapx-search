@@ -48,7 +48,7 @@ Saisissez une commande dans **Tout**, puis sélectionnez un résultat au clavier
 
 <p align="center"><img src="assets/brand/world-clock.png" width="850" alt="Snapx affiche l’heure locale à Londres."></p>
 
-[Voir toutes les commandes de recherche rapide](#commands)
+[Voir toutes les commandes de recherche rapide](#commands) · [Exemples d’actions sur le bureau](#desktop-actions)
 
 <a id="install"></a>
 
@@ -155,6 +155,30 @@ Pour les commandes du lanceur, commencez dans **Tout**. Recherchez un nom de fic
 | `backup export /tmp/demo.zip` · `backup restore /tmp/demo.zip` | Exporte les données du lanceur ou ouvre la vérification d’une sauvegarde avant de la restaurer. Indiquez un chemin absolu. |
 
 Snapx demande confirmation avant de restaurer une sauvegarde, de supprimer un événement, un lien rapide ou un élément du presse-papiers, de vider cet historique, de fermer la session, de redémarrer ou d’arrêter le système, ou de fermer une fenêtre. Terminer un processus, arrêter ou redémarrer un conteneur s’exécute à l’activation du résultat ou du bouton.
+
+<a id="desktop-actions"></a>
+
+### Trouver un réglage, ouvrir une application ou lancer une action
+
+Saisissez `DNS` dans **Tout** pour trouver le panneau Réseau des réglages système de macOS. Ouvrez **Applications** pour retrouver et lancer une application installée. Saisissez `restart` pour trouver l’action de redémarrage, qui demande une confirmation.
+
+<p align="center">
+<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="La recherche DNS affiche les réglages système, puis Réseau et DNS"></a>
+<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="L’onglet Applications affiche les applications fictives Alder"></a>
+</p>
+
+<p align="center">
+<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="Action de redémarrage avec confirmation"></a>
+</p>
+
+Utilisez `kill:` pour retrouver les applications actives et basculer entre le classement par mémoire et par CPU. Utilisez `ram:` pour consulter la mémoire utilisée par chaque application.
+
+<p align="center">
+<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="kill: affiche des applications fictives et le tri par utilisation du CPU"></a>
+<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="ram: affiche un exemple de mémoire utilisée par chaque application"></a>
+</p>
+
+*Les captures montrent des applications fictives et des données de processus d’exemple.*
 
 <a id="compare"></a>
 

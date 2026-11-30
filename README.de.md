@@ -48,7 +48,7 @@ Gib einen Befehl unter **Alle** ein und wähle das Ergebnis mit der Tastatur.
 
 <p align="center"><img src="assets/brand/world-clock.png" width="850" alt="Snapx zeigt die aktuelle Uhrzeit in London."></p>
 
-[Alle Schnellsuchbefehle ansehen](#commands)
+[Alle Schnellsuchbefehle ansehen](#commands) · [Beispiele für Desktop-Aktionen](#desktop-actions)
 
 <a id="install"></a>
 
@@ -155,6 +155,30 @@ Für Launcher-Befehle beginne unter **Alle**. Suche nach Dateinamen oder Inhalt,
 | `backup export /tmp/demo.zip` · `backup restore /tmp/demo.zip` | Exportiert Launcher-Daten oder öffnet die Prüfung einer Sicherung vor der Wiederherstellung. Gib einen absoluten Pfad an. |
 
 Snapx fragt nach Bestätigung beim Wiederherstellen einer Sicherung, Löschen von Terminen, Schnelllinks oder Zwischenablageeinträgen, Leeren des Zwischenablageverlaufs sowie beim Abmelden, Neustart, Herunterfahren und Schließen eines Fensters. Beim Beenden von Prozessen oder beim Stoppen und Neustarten von Containern genügt das Aktivieren des Ergebnisses oder der Schaltfläche.
+
+<a id="desktop-actions"></a>
+
+### Einstellungen finden, Apps öffnen und Aktionen ausführen
+
+Gib unter **Alle** `DNS` ein, um den Bereich Netzwerk in den macOS-Systemeinstellungen zu finden. Über **Apps** findest und öffnest du installierte Programme. Mit `restart` findest du die Aktion zum Neustarten, die eine Bestätigung erfordert.
+
+<p align="center">
+<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="DNS-Suche zeigt den Netzwerkbereich der Systemeinstellungen"></a>
+<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="Der Reiter Apps zeigt fiktive Alder-Apps"></a>
+</p>
+
+<p align="center">
+<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="Neustart-Aktion mit Abfrage zur Bestätigung"></a>
+</p>
+
+Mit `kill:` findest du laufende Apps und wechselst zwischen der Sortierung nach RAM- und CPU-Auslastung. Mit `ram:` siehst du den Speicherverbrauch pro App.
+
+<p align="center">
+<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="kill: zeigt fiktive Apps und die Sortierung nach CPU-Auslastung"></a>
+<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="ram: zeigt beispielhaften Speicherverbrauch fiktiver Apps"></a>
+</p>
+
+*Die Screenshots zeigen fiktive Apps und Beispielwerte für Prozesse.*
 
 <a id="compare"></a>
 

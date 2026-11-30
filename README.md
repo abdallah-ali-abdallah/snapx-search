@@ -48,7 +48,7 @@ Type a command in **All** and pick a result with the keyboard.
 
 <p align="center"><img src="assets/brand/world-clock.png" width="850" alt="Snapx answers a world-clock query for London."></p>
 
-[Browse all Quick Search commands](#commands)
+[Browse all Quick Search commands](#commands) · [Desktop examples](#desktop-actions)
 
 <a id="install"></a>
 
@@ -155,6 +155,30 @@ Start in **All** for launcher commands. For files, search by filename or content
 | `backup export /tmp/demo.zip` · `backup restore /tmp/demo.zip` | Export launcher data or review a backup before restoring. Supply an absolute path. |
 
 Confirmation is required for backup restore, event or quicklink deletion, deleting or clearing clipboard history, and the system actions for logging out, restarting, shutting down or closing a window. Process termination and container Stop/Restart run when you activate their rows or buttons.
+
+<a id="desktop-actions"></a>
+
+### Find a setting, open an app, or run an action
+
+Type `DNS` in **All** to find the Network pane in macOS System Settings. Use **Apps** to find and open an installed app. Type `restart` to find the restart action, which asks for confirmation.
+
+<p align="center">
+<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="DNS search showing System Settings → Network → DNS"></a>
+<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="Apps tab showing fictional Alder apps"></a>
+</p>
+
+<p align="center">
+<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="Restart action showing that confirmation is required"></a>
+</p>
+
+Use `kill:` to find running apps and switch between RAM and CPU rankings. Use `ram:` to inspect memory by app.
+
+<p align="center">
+<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="kill: listing fictional apps and a CPU sort option"></a>
+<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="ram: showing sample memory use for fictional apps"></a>
+</p>
+
+*These screenshots use fictional apps and sample process data.*
 
 <a id="compare"></a>
 

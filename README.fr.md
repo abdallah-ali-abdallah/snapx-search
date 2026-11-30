@@ -4,17 +4,17 @@
 
 [English](README.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
-**Retrouvez la page, la photo ou le passage d’un enregistrement à partir de quelques mots.**
+Snapx est un outil libre de recherche sur le bureau et un lanceur au clavier pour Linux et macOS. Il combine une recherche rapide par mots-clés et des représentations vectorielles précalculées par **EmbeddingGemma 2** pour retrouver des passages, des photos, des extraits audio et des scènes vidéo dès la saisie. Lorsqu’il est activé, **D3 Lite Q8_0**, le modèle de décision par défaut, aide à interpréter la requête et à affiner les résultats. Lorsque l’indexation des visages est activée, **YuNet** les détecte et **SFace** les encode pour les comparer dans un index local distinct pour retrouver la photo, la page ou l’image vidéo où apparaît une personne.
 
-[Essayez une recherche](#search) · [Installer](#install) · [Fonctionnement](#architecture) · [Commandes du lanceur](#commands) · [Comparer les outils](#compare)
+[Exemples d’utilisation](#example-use-cases) · [Installer](#install) · [Fonctionnement](#architecture) · [Commandes du lanceur](#commands) · [Comparer les outils](#compare)
 
-Snapx est un outil libre de recherche sur le bureau et un lanceur d’applications au clavier pour Linux et macOS. Décrivez ce dont vous vous souvenez, recherchez une expression exacte ou saisissez un nom de fichier. Snapx explore les dossiers que vous choisissez, y compris le contenu des documents, des numérisations, des captures d’écran, des photos, des fichiers audio et des vidéos.
+<a id="example-use-cases"></a>
 
-<p align="center"><img src="assets/brand/document-search.png" width="850" alt="Snapx ouvre la deuxième page d’un manuel fictif de serre et surligne les termes trouvés."></p>
+## Exemples d’utilisation
 
 <a id="search"></a>
 
-## Retrouvez la page, le passage ou la personne
+### Retrouvez la page, le passage ou la personne
 
 Recherchez par nom de fichier, par mots exacts ou à partir d’une description. Choisissez une catégorie ou filtrez par type de fichier, date et dossier.
 
@@ -27,13 +27,16 @@ Recherchez par nom de fichier, par mots exacts ou à partir d’une description.
 | **Personnes** | Joignez une photo de visage et choisissez **Personnes**, ou recherchez un nom que vous avez attribué | Retrouvez le même visage dans les photos, pages PDF et images vidéo indexées. Activez l’**indexation des visages** dans les paramètres, puis nommez ou fusionnez les groupes dans **Personnes**. |
 | **Lieux et cartes** | `location: Cairo` · `photos in Cairo` | Retrouvez les photos indexées prises près d’un lieu grâce aux métadonnées GPS. Saisissez des coordonnées comme `30.0444, 31.2357` pour ouvrir une carte, la déplacer, zoomer ou l’exporter en image. |
 
-<p align="center"><img src="assets/brand/offline-map.png" width="850" alt="Snapx affiche un lieu public sur sa carte hors ligne intégrée."></p>
-
 **Consultez les cartes hors ligne.** Téléchargez les cartes nationales et les données de lieux dans les paramètres, sous **Cartes hors ligne**. Vous pouvez aussi télécharger une zone plus petite depuis l’aperçu.
 
 Utilisez `code:` pour les dossiers de code sélectionnés et `note:` pour vos sources Obsidian et Joplin. Le lanceur ouvre les applications installées et recherche dans l’historique du presse-papiers. Les agents peuvent explorer les dossiers configurés avec `snapx mcp`. Gérez l’accès dans les paramètres **MCP et agents de codage**.
 
-## De la recherche à l’action
+<p align="center">
+<a href="assets/brand/document-search.png"><img src="assets/brand/document-search.png" width="48%" alt="Snapx ouvre la deuxième page d’un manuel fictif de serre et surligne les termes trouvés."></a>
+<a href="assets/brand/offline-map.png"><img src="assets/brand/offline-map.png" width="48%" alt="Snapx affiche un lieu public sur sa carte hors ligne intégrée."></a>
+</p>
+
+### De la recherche à l’action
 
 Saisissez une commande dans **Tout**, puis sélectionnez un résultat au clavier.
 
@@ -44,11 +47,49 @@ Saisissez une commande dans **Tout**, puis sélectionnez un résultat au clavier
 | Trouver ou arrêter un processus | `kill:` · `kill:cpu` · `kill: example-app` |
 | Inspecter les conteneurs, consulter les journaux ou ouvrir un shell | `docker: web` · `podman: web` · `pd:` |
 | Consulter les actions, indices et métaux | `st: NASDAQ:AAPL 1W` · `stocks: gold` |
-| Calculer, convertir ou tracer une courbe | `2^8 + 64` · `5 km to miles` · `graph x^2 - 4 = 0` |
+| Calculer, convertir ou tracer une courbe | `2^8 + 64` · `5 km to miles` · `100 USD to EGP` · `graph x^2 - 4 = 0` |
 
-<p align="center"><img src="assets/brand/world-clock.png" width="850" alt="Snapx affiche l’heure locale à Londres."></p>
+<p align="center">
+<a href="assets/brand/world-clock.png"><img src="assets/brand/world-clock.png" width="48%" alt="Snapx affiche l’heure locale à Londres."></a>
+<a href="assets/brand/quick-search.png"><img src="assets/brand/quick-search.png" width="48%" alt="Le lanceur Snapx sous Linux calcule une expression saisie au clavier."></a>
+</p>
 
 [Voir toutes les commandes de recherche rapide](#commands) · [Exemples d’actions sur le bureau](#desktop-actions)
+
+### Conversion de devises et suivi des marchés
+
+Saisissez `100 USD to EGP` pour convertir des dollars américains en livres égyptiennes au taux disponible. Lancez `stocks: gold` pour afficher le graphique de l’or au comptant ou `st: NASDAQ:AAPL 1W` pour consulter le graphique hebdomadaire d’Apple. Passez de **1D** à **1W** ou **1M** pour comparer les variations de cours.
+
+<p align="center">
+<a href="assets/brand/currency-conversion.png"><img src="assets/brand/currency-conversion.png" width="48%" alt="Snapx convertit 100 dollars américains en livres égyptiennes avec un taux d’exemple."></a>
+<a href="assets/brand/market-tracking.png"><img src="assets/brand/market-tracking.png" width="48%" alt="Snapx affiche un graphique de l’or au comptant avec des cours d’exemple."></a>
+</p>
+
+*Le taux de change et les cours affichés dans ces captures sont des données d’exemple.*
+
+<a id="desktop-actions"></a>
+
+### Trouver un réglage, ouvrir une application ou lancer une action
+
+Saisissez `DNS` dans **Tout** pour trouver le panneau Réseau des réglages système de macOS. Ouvrez **Applications** pour retrouver et lancer une application installée. Saisissez `restart` pour trouver l’action de redémarrage, qui demande une confirmation.
+
+<p align="center">
+<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="La recherche DNS affiche les réglages système, puis Réseau et DNS"></a>
+<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="L’onglet Applications affiche les applications fictives Alder"></a>
+</p>
+
+<p align="center">
+<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="Action de redémarrage avec confirmation"></a>
+</p>
+
+Utilisez `kill:` pour retrouver les applications actives et basculer entre le classement par mémoire et par CPU. Utilisez `ram:` pour consulter la mémoire utilisée par chaque application.
+
+<p align="center">
+<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="kill: affiche des applications fictives et le tri par utilisation du CPU"></a>
+<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="ram: affiche un exemple de mémoire utilisée par chaque application"></a>
+</p>
+
+*Les captures montrent des applications fictives et des données de processus d’exemple.*
 
 <a id="install"></a>
 
@@ -134,18 +175,16 @@ Les cours de bourse, les taux de change et les raccourcis web font appel à leur
 
 Pour les commandes du lanceur, commencez dans **Tout**. Recherchez un nom de fichier ou son contenu, collez une image ou parcourez un chemin comme `~/Documents/`. Les catégories et filtres restreignent les résultats par type, extension, dossier, taille ou date. Une expression comme `PDFs modified last week` décrit des filtres de fichiers. Sélectionnez un résultat pour voir son aperçu et ses actions. Entrée ouvre, copie ou exécute l’action sélectionnée.
 
-<p align="center"><img src="assets/brand/quick-search.png" width="780" alt="Le lanceur Snapx sous Linux calcule une expression saisie au clavier."></p>
-
 | À saisir | Fonction |
 | --- | --- |
 | `code: retry` · `note: meeting` · `notes:` · `nt:` | Recherche dans le code indexé ou dans les sources Obsidian et Joplin configurées. Les catégories Notes et Code proposent les mêmes périmètres. |
 | `location: Cairo` · `photos-in:` · `photos in:` · `موقع:` · `الموقع:` · `صور-في:` · `صور في:` | Recherche un lieu ou des photos avec des coordonnées GPS. Indiquez un lieu après le préfixe. Pour les expressions de recherche de photos, un espace peut aussi précéder le lieu. |
 | `tm: Cairo` · `time: Europe/London` · `tm` · `time` | Affiche l’heure d’une ville, d’une région ou d’un fuseau IANA. Entrée copie l’heure affichée. |
-| `2 + 2` · `= 10 / 2` · `calc 10 / 2` · `5 km to miles` · `10 USD to EUR` · `base 255 to hex` · `graph x^2 - 4 = 0` · `z = x^2 + y^2` | Calcule, convertit les unités, les devises et les bases entières, et trace des courbes 2D ou des surfaces 3D. Saisissez l’expression seule, précédée du signe égal ou de `calc` suivi d’une espace. La conversion de devises nécessite des taux disponibles. |
+| `2 + 2` · `= 10 / 2` · `calc 10 / 2` · `5 km to miles` · `100 USD to EGP` · `base 255 to hex` · `graph x^2 - 4 = 0` · `z = x^2 + y^2` | Calcule, convertit les unités, les devises et les bases entières, et trace des courbes 2D ou des surfaces 3D. Saisissez l’expression seule, précédée du signe égal ou de `calc` suivi d’une espace. La conversion de devises nécessite des taux disponibles. |
 | `cpu:` · `ram:` · `disk:` · `net:` | Affiche l’activité du processeur, de la mémoire, du disque ou du réseau. macOS affiche les connexions TCP/UDP visibles et les débits. Sous Linux, les débits par processus nécessitent NetHogs et des droits de capture. |
 | `kill:` · `kill` · `kill:ram` · `kill:cpu` · `kill example-app` · `kill 1234` | Recherche un processus par nom ou PID, ou classe les processus par occupation mémoire ou CPU. Après `kill` et une espace ou un deux-points, utilisez `ram`, `--ram`, `-r` ou `cpu`, `--cpu`, `-c`. Activer une ligne de terminaison envoie SIGTERM. |
 | `docker: web` · `dk:` · `podman: web` · `pd:` | Liste les conteneurs en cours d’exécution, avec un filtre par nom, image ou identifiant. Activez Docker ou Podman séparément dans Réglages → Conteneurs. Rendez leur CLI et leur moteur en cours d’exécution accessibles à Snapx. L’aperçu affiche état, ports et mesures CPU/RAM disponibles. Les actions ouvrent les journaux ou un shell, arrêtent ou redémarrent un conteneur. |
-| `stocks: AAPL` · `stock: US:AAPL` · `st: NASDAQ:AAPL 1W` · `st: gold` | Recherche des actions, indices et métaux au comptant. Utilisez un symbole, `VENUE:TICKER` pour une bourse ou `COUNTRY:TICKER` pour un pays. Le graphique affiche les cours et les variations en pourcentage selon les données disponibles. Les périodes sont `1D` / `day` / `today`, `1W` / `week` / `weekly` et `1M` / `month` / `monthly`. |
+| `stocks: AAPL` · `stock: US:AAPL` · `st: NASDAQ:AAPL 1W` · `stocks: gold` | Recherche des actions, indices et métaux au comptant. Utilisez un symbole, `VENUE:TICKER` pour une bourse ou `COUNTRY:TICKER` pour un pays. Le graphique affiche les cours et les variations en pourcentage selon les données disponibles. Les périodes sont `1D` / `day` / `today`, `1W` / `week` / `weekly` et `1M` / `month` / `monthly`. |
 | `:smile` · `emoji heart` · `emoji recent` · `symbol` · `symbols` · `emoticon` · `emoticons` | Recherche et copie emoji, symbole ou émoticône. Faites suivre le caractère initial `:` d’un mot-clé. |
 | `cb` · `clipboard` · `cb recent` · `cb pause` · `cb resume` · `cb status` | Parcourt ou recherche l’historique local du presse-papiers et contrôle son enregistrement lorsqu’il est activé. Les formes longue et courte acceptent les mêmes mots. |
 | `notes` · `notes meeting` · `note new Check the greenhouse` · `snip` · `snippet` · `snippets edit` · `links` · `links edit` · `buffer` | Recherche ou crée des notes locales Snapx, filtre les extraits et liens rapides en ajoutant des mots, les modifie ou ouvre la sélection de fichiers. `Ctrl+B` ajoute ou retire le fichier sélectionné. |
@@ -155,30 +194,6 @@ Pour les commandes du lanceur, commencez dans **Tout**. Recherchez un nom de fic
 | `backup export /tmp/demo.zip` · `backup restore /tmp/demo.zip` | Exporte les données du lanceur ou ouvre la vérification d’une sauvegarde avant de la restaurer. Indiquez un chemin absolu. |
 
 Snapx demande confirmation avant de restaurer une sauvegarde, de supprimer un événement, un lien rapide ou un élément du presse-papiers, de vider cet historique, de fermer la session, de redémarrer ou d’arrêter le système, ou de fermer une fenêtre. Terminer un processus, arrêter ou redémarrer un conteneur s’exécute à l’activation du résultat ou du bouton.
-
-<a id="desktop-actions"></a>
-
-### Trouver un réglage, ouvrir une application ou lancer une action
-
-Saisissez `DNS` dans **Tout** pour trouver le panneau Réseau des réglages système de macOS. Ouvrez **Applications** pour retrouver et lancer une application installée. Saisissez `restart` pour trouver l’action de redémarrage, qui demande une confirmation.
-
-<p align="center">
-<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="La recherche DNS affiche les réglages système, puis Réseau et DNS"></a>
-<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="L’onglet Applications affiche les applications fictives Alder"></a>
-</p>
-
-<p align="center">
-<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="Action de redémarrage avec confirmation"></a>
-</p>
-
-Utilisez `kill:` pour retrouver les applications actives et basculer entre le classement par mémoire et par CPU. Utilisez `ram:` pour consulter la mémoire utilisée par chaque application.
-
-<p align="center">
-<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="kill: affiche des applications fictives et le tri par utilisation du CPU"></a>
-<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="ram: affiche un exemple de mémoire utilisée par chaque application"></a>
-</p>
-
-*Les captures montrent des applications fictives et des données de processus d’exemple.*
 
 <a id="compare"></a>
 

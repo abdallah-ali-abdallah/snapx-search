@@ -4,17 +4,17 @@
 
 [English](README.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
-**记得一句话，就能找到它所在的页面、照片或录音片段。**
+Snapx 是适用于 Linux 和 macOS 的开源桌面搜索工具和键盘启动器。它将快速关键词检索与预先计算的 **EmbeddingGemma 2** 向量结合，让你在输入时就能找到相关段落、照片、音频片段和视频场景。启用后，默认决策模型 **D3 Lite Q8_0** 会帮助理解搜索意图并细化候选结果。开启人脸索引后，**YuNet** 检测人脸，**SFace** 对人脸进行编码，供独立的本地索引匹配，让你直接跳到某人出现的照片、页面或视频帧。
 
-[试试这样搜](#search) · [安装](#install) · [搜索原理](#architecture) · [启动器命令](#commands) · [工具对比](#compare)
+[使用示例](#example-use-cases) · [安装](#install) · [搜索原理](#architecture) · [启动器命令](#commands) · [工具对比](#compare)
 
-Snapx 是适用于 Linux 和 macOS 的开源桌面搜索工具，也能通过键盘启动应用。描述你记得的内容，输入原文片段，或直接搜索文件名。Snapx 会在你选定的文件夹内搜索文档、扫描件、屏幕截图、照片、音频和视频的内容。
+<a id="example-use-cases"></a>
 
-<p align="center"><img src="assets/brand/document-search.png" width="850" alt="Snapx 打开虚构温室手册的第二页，并高亮显示匹配的词语。"></p>
+## 使用示例
 
 <a id="search"></a>
 
-## 找到那一页、那一刻、那个人
+### 找到那一页、那一刻、那个人
 
 按文件名、原文或自然语言描述搜索。可选择类别，也可按文件类型、日期和文件夹缩小范围。
 
@@ -27,13 +27,16 @@ Snapx 是适用于 Linux 和 macOS 的开源桌面搜索工具，也能通过键
 | **人物** | 附上一张人脸照片并选择 **人物**，或搜索自己添加的人名 | 在已索引的照片、PDF 页面和视频帧中查找同一张脸。先在设置中开启 **人脸索引**，即可在 **人物** 中命名或合并人脸分组。 |
 | **地点和地图** | `location: Cairo` · `photos in Cairo` | 根据 GPS 元数据查找某个地点附近拍摄的已索引照片。输入 `30.0444, 31.2357` 这样的坐标，即可打开地图进行平移、缩放或导出。 |
 
-<p align="center"><img src="assets/brand/offline-map.png" width="850" alt="Snapx 在内置离线地图上预览公共地点。"></p>
-
 **离线看地图。** 在设置的 **离线地图** 中下载所需国家的地图和地名数据，也可在地图预览中下载较小的区域。
 
 用 `code:` 搜索指定的源码文件夹，用 `note:` 搜索 Obsidian 和 Joplin。启动器还能打开已安装的应用，并搜索剪贴板历史。代理可通过 `snapx mcp` 搜索已配置的文件夹。可在设置的 **MCP 与编程代理** 页面管理访问权限。
 
-## 从搜索到操作
+<p align="center">
+<a href="assets/brand/document-search.png"><img src="assets/brand/document-search.png" width="48%" alt="Snapx 打开虚构温室手册的第二页，并高亮显示匹配的词语。"></a>
+<a href="assets/brand/offline-map.png"><img src="assets/brand/offline-map.png" width="48%" alt="Snapx 在内置离线地图上预览公共地点。"></a>
+</p>
+
+### 从搜索到操作
 
 在 **全部** 类别中输入命令，再用键盘选择结果。
 
@@ -44,11 +47,49 @@ Snapx 是适用于 Linux 和 macOS 的开源桌面搜索工具，也能通过键
 | 查找或终止进程 | `kill:` · `kill:cpu` · `kill: example-app` |
 | 查看容器状态、日志或打开 Shell | `docker: web` · `podman: web` · `pd:` |
 | 查看股票、指数和金属行情 | `st: NASDAQ:AAPL 1W` · `stocks: gold` |
-| 计算、换算、绘图 | `2^8 + 64` · `5 km to miles` · `graph x^2 - 4 = 0` |
+| 计算、换算、绘图 | `2^8 + 64` · `5 km to miles` · `100 USD to EGP` · `graph x^2 - 4 = 0` |
 
-<p align="center"><img src="assets/brand/world-clock.png" width="850" alt="Snapx 显示伦敦的当地时间。"></p>
+<p align="center">
+<a href="assets/brand/world-clock.png"><img src="assets/brand/world-clock.png" width="48%" alt="Snapx 显示伦敦的当地时间。"></a>
+<a href="assets/brand/quick-search.png"><img src="assets/brand/quick-search.png" width="48%" alt="Linux 上的 Snapx 启动器正在计算通过键盘输入的表达式。"></a>
+</p>
 
 [查看全部快速搜索命令](#commands) · [桌面操作示例](#desktop-actions)
+
+### 货币换算和行情跟踪
+
+输入 `100 USD to EGP`，按可用汇率将美元换算成埃及镑。输入 `stocks: gold` 查看现货黄金图表，或输入 `st: NASDAQ:AAPL 1W` 查看苹果股票的一周走势。可切换 **1D**、**1W** 和 **1M** 比较价格变化。
+
+<p align="center">
+<a href="assets/brand/currency-conversion.png"><img src="assets/brand/currency-conversion.png" width="48%" alt="Snapx 使用示例汇率将 100 美元换算为埃及镑。"></a>
+<a href="assets/brand/market-tracking.png"><img src="assets/brand/market-tracking.png" width="48%" alt="Snapx 使用示例价格绘制现货黄金图表。"></a>
+</p>
+
+*截图中的汇率和市场价格均为示例数据。*
+
+<a id="desktop-actions"></a>
+
+### 查找系统设置、打开应用或执行操作
+
+在 **全部** 中输入 `DNS`，即可找到 macOS 系统设置中的网络面板。用 **应用** 查找并打开已安装的应用。输入 `restart` 可找到重启操作，执行前需要确认。
+
+<p align="center">
+<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="搜索 DNS 显示系统设置中的网络和 DNS"></a>
+<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="应用分类显示虚构的 Alder 应用"></a>
+</p>
+
+<p align="center">
+<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="启动器中的重启操作，需要确认"></a>
+</p>
+
+输入 `kill:` 查找正在运行的应用，并在内存和 CPU 排行间切换。输入 `ram:` 查看各应用的内存用量。
+
+<p align="center">
+<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="kill: 显示虚构应用和 CPU 排序选项"></a>
+<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="ram: 显示虚构应用的示例内存用量"></a>
+</p>
+
+*截图中的应用名称和进程数据均为示例。*
 
 <a id="install"></a>
 
@@ -134,18 +175,16 @@ flowchart TB
 
 使用启动器命令时，先选择 **全部**。搜索文件时，可以输入文件名或内容、粘贴图片，或浏览 `~/Documents/` 等路径。分类和文件筛选器可以按类型、扩展名、文件夹、大小或日期缩小范围。像 `PDFs modified last week` 这样的语句描述的是文件筛选条件。选择结果可查看预览和可用操作，按 Enter 打开、复制或执行所选操作。
 
-<p align="center"><img src="assets/brand/quick-search.png" width="780" alt="Linux 上的 Snapx 启动器正在计算通过键盘输入的表达式。"></p>
-
 | 输入 | 用途 |
 | --- | --- |
 | `code: retry` · `note: meeting` · `notes:` · `nt:` | 搜索已索引的代码，或已配置的 Obsidian 和 Joplin 来源。“笔记”和“代码”分类也提供相同的搜索范围。 |
 | `location: Cairo` · `photos-in:` · `photos in:` · `موقع:` · `الموقع:` · `صور-في:` · `صور في:` | 查找地点或搜索带 GPS 坐标的照片。在前缀后输入地点。照片搜索短语也可以用空格连接地点。 |
 | `tm: Cairo` · `time: Europe/London` · `tm` · `time` | 查询城市、地区或 IANA 时区的当前时间。按 Enter 复制显示的时间。 |
-| `2 + 2` · `= 10 / 2` · `calc 10 / 2` · `5 km to miles` · `10 USD to EUR` · `base 255 to hex` · `graph x^2 - 4 = 0` · `z = x^2 + y^2` | 执行计算，换算单位、货币和整数进制，绘制二维曲线或三维曲面。可以直接输入表达式，也可以在前面加等号或 `calc` 加空格。货币换算需要可用汇率。 |
+| `2 + 2` · `= 10 / 2` · `calc 10 / 2` · `5 km to miles` · `100 USD to EGP` · `base 255 to hex` · `graph x^2 - 4 = 0` · `z = x^2 + y^2` | 执行计算，换算单位、货币和整数进制，绘制二维曲线或三维曲面。可以直接输入表达式，也可以在前面加等号或 `calc` 加空格。货币换算需要可用汇率。 |
 | `cpu:` · `ram:` · `disk:` · `net:` | 查看处理器、内存、磁盘或网络用量。macOS 显示可见的 TCP/UDP 连接及实时速率。Linux 的进程网络速率需要 NetHogs 和抓包权限。 |
 | `kill:` · `kill` · `kill:ram` · `kill:cpu` · `kill example-app` · `kill 1234` | 按名称或 PID 查找进程，或按内存或 CPU 用量排序。`kill` 后可用空格或冒号接 `ram`、`--ram`、`-r` 或 `cpu`、`--cpu`、`-c`。激活终止进程的结果会发送 SIGTERM。 |
 | `docker: web` · `dk:` · `podman: web` · `pd:` | 列出运行中的容器，可按名称、镜像或 ID 筛选。在“设置 → 容器”分别启用 Docker 或 Podman，并确保 Snapx 可以调用相应的 CLI 和运行中的引擎。预览显示状态、端口和可用的 CPU／内存数据，并提供查看日志、打开 shell、停止和重启操作。 |
-| `stocks: AAPL` · `stock: US:AAPL` · `st: NASDAQ:AAPL 1W` · `st: gold` | 查询股票、指数和现货金属。直接输入代码，或用 `VENUE:TICKER` 指定交易所、用 `COUNTRY:TICKER` 限定国家。图表在行情数据可用时显示价格和涨跌幅。周期可写为 `1D` / `day` / `today`、`1W` / `week` / `weekly` 或 `1M` / `month` / `monthly`。 |
+| `stocks: AAPL` · `stock: US:AAPL` · `st: NASDAQ:AAPL 1W` · `stocks: gold` | 查询股票、指数和现货金属。直接输入代码，或用 `VENUE:TICKER` 指定交易所、用 `COUNTRY:TICKER` 限定国家。图表在行情数据可用时显示价格和涨跌幅。周期可写为 `1D` / `day` / `today`、`1W` / `week` / `weekly` 或 `1M` / `month` / `monthly`。 |
 | `:smile` · `emoji heart` · `emoji recent` · `symbol` · `symbols` · `emoticon` · `emoticons` | 查找并复制表情、符号或颜文字。在开头的 `:` 后输入关键词。 |
 | `cb` · `clipboard` · `cb recent` · `cb pause` · `cb resume` · `cb status` | 启用剪贴板历史后，可以浏览、搜索和控制本地记录。长短两种写法接受相同的参数。 |
 | `notes` · `notes meeting` · `note new Check the greenhouse` · `snip` · `snippet` · `snippets edit` · `links` · `links edit` · `buffer` | 搜索或创建 Snapx 本地笔记，在代码片段或快捷链接命令后加关键词进行搜索，或打开编辑器、查看暂存的文件。按 `Ctrl+B` 添加或移除选中的文件。 |
@@ -155,30 +194,6 @@ flowchart TB
 | `backup export /tmp/demo.zip` · `backup restore /tmp/demo.zip` | 导出启动器数据，或先检查备份再恢复。请输入绝对路径。 |
 
 恢复备份、删除事件、快捷链接或剪贴板条目、清空剪贴板历史，以及注销、重启系统、关机或关闭窗口时，Snapx 会要求确认。终止进程及停止或重启容器会在激活结果或按钮时执行。
-
-<a id="desktop-actions"></a>
-
-### 查找系统设置、打开应用或执行操作
-
-在 **全部** 中输入 `DNS`，即可找到 macOS 系统设置中的网络面板。用 **应用** 查找并打开已安装的应用。输入 `restart` 可找到重启操作，执行前需要确认。
-
-<p align="center">
-<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="搜索 DNS 显示系统设置中的网络和 DNS"></a>
-<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="应用分类显示虚构的 Alder 应用"></a>
-</p>
-
-<p align="center">
-<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="启动器中的重启操作，需要确认"></a>
-</p>
-
-输入 `kill:` 查找正在运行的应用，并在内存和 CPU 排行间切换。输入 `ram:` 查看各应用的内存用量。
-
-<p align="center">
-<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="kill: 显示虚构应用和 CPU 排序选项"></a>
-<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="ram: 显示虚构应用的示例内存用量"></a>
-</p>
-
-*截图中的应用名称和进程数据均为示例。*
 
 <a id="compare"></a>
 

@@ -4,17 +4,17 @@
 
 [English](README.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
-**Jump from a remembered phrase to the page, photo, or moment it came from.**
+Snapx is an open-source desktop search tool and keyboard launcher for Linux and macOS. It combines fast keyword lookup with precomputed **EmbeddingGemma 2** embeddings to find relevant passages, photos, audio clips, and video scenes as you type. When enabled, **D3 Lite Q8_0**, the default decision model, helps interpret your request and refine candidate results. With face indexing enabled, **YuNet** detects faces and **SFace** encodes them for matching in a separate local index, so you can jump to the photo, page, or frame where someone appears.
 
-[Try a search](#search) · [Install](#install) · [Inside the search engine](#architecture) · [Launcher commands](#commands) · [Compare tools](#compare)
+[Example Use Cases](#example-use-cases) · [Install](#install) · [Inside the search engine](#architecture) · [Launcher commands](#commands) · [Compare tools](#compare)
 
-Snapx is an open-source desktop search tool and keyboard launcher for Linux and macOS. Describe what you remember, search for exact wording, or type a filename. Snapx searches the folders you choose, including the contents of documents, scans, screenshots, photos, audio and video.
+<a id="example-use-cases"></a>
 
-<p align="center"><img src="assets/brand/document-search.png" width="850" alt="Snapx opening page two of a fictional greenhouse manual with the matching words highlighted."></p>
+## Example Use Cases
 
 <a id="search"></a>
 
-## Find the page, the moment, or the person
+### Find the page, the moment, or the person
 
 Search by filename, exact words, or a description. Pick a category or narrow by file type, date, and folder.
 
@@ -27,13 +27,16 @@ Search by filename, exact words, or a description. Pick a category or narrow by 
 | **People** | Attach a face photo and select **People**, or search a name you assigned | Find the same face across indexed photos, PDF pages, and video frames. Enable **Settings → Face indexing** and name or merge face groups in **People**. |
 | **Places & maps** | `location: Cairo` · `photos in Cairo` | Find indexed photos taken near a place using GPS metadata. Enter coordinates such as `30.0444, 31.2357` to open a map you can pan, zoom, or export as an image. |
 
-<p align="center"><img src="assets/brand/offline-map.png" width="850" alt="Snapx previews a public place on its built-in offline map."></p>
-
 **Take maps offline.** Open **Settings → Offline maps** to download country maps and place data. Browse the downloaded map without a connection. You can also download a smaller area from the map preview.
 
 Use `code:` for selected source folders and `note:` for Obsidian and Joplin. The launcher opens installed apps and searches clipboard history. Agents can search the configured folders using `snapx mcp`. Manage access under **Settings → MCP & coding agents**.
 
-## From search to action
+<p align="center">
+<a href="assets/brand/document-search.png"><img src="assets/brand/document-search.png" width="48%" alt="Snapx opening page two of a fictional greenhouse manual with the matching words highlighted."></a>
+<a href="assets/brand/offline-map.png"><img src="assets/brand/offline-map.png" width="48%" alt="Snapx previews a public place on its built-in offline map."></a>
+</p>
+
+### From search to action
 
 Type a command in **All** and pick a result with the keyboard.
 
@@ -44,11 +47,49 @@ Type a command in **All** and pick a result with the keyboard.
 | Find or terminate a process | `kill:` · `kill:cpu` · `kill: example-app` |
 | Inspect containers, view logs, open a shell | `docker: web` · `podman: web` · `pd:` |
 | Look up stocks, indices, and metals | `st: NASDAQ:AAPL 1W` · `stocks: gold` |
-| Calculate, convert, or graph | `2^8 + 64` · `5 km to miles` · `graph x^2 - 4 = 0` |
+| Calculate, convert, or graph | `2^8 + 64` · `5 km to miles` · `100 USD to EGP` · `graph x^2 - 4 = 0` |
 
-<p align="center"><img src="assets/brand/world-clock.png" width="850" alt="Snapx answers a world-clock query for London."></p>
+<p align="center">
+<a href="assets/brand/world-clock.png"><img src="assets/brand/world-clock.png" width="48%" alt="Snapx answers a world-clock query for London."></a>
+<a href="assets/brand/quick-search.png"><img src="assets/brand/quick-search.png" width="48%" alt="The real Snapx launcher evaluating a keyboard expression on Linux."></a>
+</p>
 
 [Browse all Quick Search commands](#commands) · [Desktop examples](#desktop-actions)
+
+### Currency conversion and market tracking
+
+Type `100 USD to EGP` to convert US dollars to Egyptian pounds with the available exchange rate. Type `stocks: gold` for the spot gold chart or `st: NASDAQ:AAPL 1W` to open Apple’s weekly chart. Switch between **1D**, **1W**, and **1M** to compare price moves.
+
+<p align="center">
+<a href="assets/brand/currency-conversion.png"><img src="assets/brand/currency-conversion.png" width="48%" alt="Snapx converts 100 US dollars to Egyptian pounds with a sample rate."></a>
+<a href="assets/brand/market-tracking.png"><img src="assets/brand/market-tracking.png" width="48%" alt="Snapx shows a Gold Spot chart with sample prices."></a>
+</p>
+
+*The exchange rate and market prices shown here are sample data.*
+
+<a id="desktop-actions"></a>
+
+### Find a setting, open an app, or run an action
+
+Type `DNS` in **All** to find the Network pane in macOS System Settings. Use **Apps** to find and open an installed app. Type `restart` to find the restart action, which asks for confirmation.
+
+<p align="center">
+<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="DNS search showing System Settings → Network → DNS"></a>
+<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="Apps tab showing fictional Alder apps"></a>
+</p>
+
+<p align="center">
+<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="Restart action showing that confirmation is required"></a>
+</p>
+
+Use `kill:` to find running apps and switch between RAM and CPU rankings. Use `ram:` to inspect memory by app.
+
+<p align="center">
+<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="kill: listing fictional apps and a CPU sort option"></a>
+<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="ram: showing sample memory use for fictional apps"></a>
+</p>
+
+*These screenshots use fictional apps and sample process data.*
 
 <a id="install"></a>
 
@@ -134,18 +175,16 @@ Stock quotes, exchange rates and web shortcuts use their respective online servi
 
 Start in **All** for launcher commands. For files, search by filename or content, paste an image, or browse a path such as `~/Documents/`. Category chips and the file-filter controls narrow results by type, extension, folder, size or dates. A phrase like `PDFs modified last week` describes file filters. Select a result to see its preview and actions. Enter opens, copies or runs the selected action.
 
-<p align="center"><img src="assets/brand/quick-search.png" width="780" alt="The real Snapx launcher evaluating a keyboard expression on Linux."></p>
-
 | Type this | What it does |
 | --- | --- |
 | `code: retry` · `note: meeting` · `notes:` · `nt:` | Search indexed code or configured Obsidian and Joplin sources. The Notes and Code categories offer the same scopes. |
 | `location: Cairo` · `photos-in:` · `photos in:` · `موقع:` · `الموقع:` · `صور-في:` · `صور في:` | Find a place or search photos with GPS metadata. Add a place after the prefix, or use the photo phrases with a space before the place. |
 | `tm: Cairo` · `time: Europe/London` · `tm` · `time` | Look up a city, region or IANA time zone. Enter copies the displayed time. |
-| `2 + 2` · `= 10 / 2` · `calc 10 / 2` · `5 km to miles` · `10 USD to EUR` · `base 255 to hex` · `graph x^2 - 4 = 0` · `z = x^2 + y^2` | Calculate, convert units or currencies, change integer base, and plot 2D graphs or 3D surfaces. The calculator takes a bare expression, a leading equals sign or `calc` followed by a space. Currency conversion needs available rates. |
+| `2 + 2` · `= 10 / 2` · `calc 10 / 2` · `5 km to miles` · `100 USD to EGP` · `base 255 to hex` · `graph x^2 - 4 = 0` · `z = x^2 + y^2` | Calculate, convert units or currencies, change integer base, and plot 2D graphs or 3D surfaces. The calculator takes a bare expression, a leading equals sign or `calc` followed by a space. Currency conversion needs available rates. |
 | `cpu:` · `ram:` · `disk:` · `net:` | Show CPU, memory, disk activity or network usage. macOS exposes visible TCP/UDP connections and live rates. Linux per-process network rates need NetHogs and capture permissions. |
 | `kill:` · `kill` · `kill:ram` · `kill:cpu` · `kill example-app` · `kill 1234` | Find a process by name or PID, or rank by RAM or CPU. `ram`, `--ram`, `-r` and `cpu`, `--cpu`, `-c` work after `kill` with a space or colon. Activating a termination row sends SIGTERM. |
 | `docker: web` · `dk:` · `podman: web` · `pd:` | List running containers, optionally matching name, image or ID. Enable Docker or Podman separately in Settings → Containers, and make its CLI and running engine available to Snapx. The preview shows status, ports and available CPU/RAM samples. Row actions view logs, open a shell, stop or restart the container. |
-| `stocks: AAPL` · `stock: US:AAPL` · `st: NASDAQ:AAPL 1W` · `st: gold` | Look up equities, indices and spot metals. Use a ticker, `VENUE:TICKER` for a specific exchange, or `COUNTRY:TICKER` to scope exchange lookup. The chart shows prices and percentage changes when market data is available. Select `1D` / `day` / `today`, `1W` / `week` / `weekly`, or `1M` / `month` / `monthly`. |
+| `stocks: AAPL` · `stock: US:AAPL` · `st: NASDAQ:AAPL 1W` · `stocks: gold` | Look up equities, indices and spot metals. Use a ticker, `VENUE:TICKER` for a specific exchange, or `COUNTRY:TICKER` to scope exchange lookup. The chart shows prices and percentage changes when market data is available. Select `1D` / `day` / `today`, `1W` / `week` / `weekly`, or `1M` / `month` / `monthly`. |
 | `:smile` · `emoji heart` · `emoji recent` · `symbol` · `symbols` · `emoticon` · `emoticons` | Find or copy an emoji, symbol or emoticon. The leading `:` is followed by a keyword. |
 | `cb` · `clipboard` · `cb recent` · `cb pause` · `cb resume` · `cb status` | Search, browse or control local clipboard history when enabled. The long and short forms take the same words. |
 | `notes` · `notes meeting` · `note new Check the greenhouse` · `snip` · `snippet` · `snippets edit` · `links` · `links edit` · `buffer` | Search or create local Snapx notes, search snippets or quicklinks by adding words, edit them, or open the current file buffer. `Ctrl+B` adds or removes a selected file. |
@@ -155,30 +194,6 @@ Start in **All** for launcher commands. For files, search by filename or content
 | `backup export /tmp/demo.zip` · `backup restore /tmp/demo.zip` | Export launcher data or review a backup before restoring. Supply an absolute path. |
 
 Confirmation is required for backup restore, event or quicklink deletion, deleting or clearing clipboard history, and the system actions for logging out, restarting, shutting down or closing a window. Process termination and container Stop/Restart run when you activate their rows or buttons.
-
-<a id="desktop-actions"></a>
-
-### Find a setting, open an app, or run an action
-
-Type `DNS` in **All** to find the Network pane in macOS System Settings. Use **Apps** to find and open an installed app. Type `restart` to find the restart action, which asks for confirmation.
-
-<p align="center">
-<a href="assets/brand/system-settings.png"><img src="assets/brand/system-settings.png" width="48%" alt="DNS search showing System Settings → Network → DNS"></a>
-<a href="assets/brand/app-search.png"><img src="assets/brand/app-search.png" width="48%" alt="Apps tab showing fictional Alder apps"></a>
-</p>
-
-<p align="center">
-<a href="assets/brand/system-actions.png"><img src="assets/brand/system-actions.png" width="48%" alt="Restart action showing that confirmation is required"></a>
-</p>
-
-Use `kill:` to find running apps and switch between RAM and CPU rankings. Use `ram:` to inspect memory by app.
-
-<p align="center">
-<a href="assets/brand/process-search.png"><img src="assets/brand/process-search.png" width="48%" alt="kill: listing fictional apps and a CPU sort option"></a>
-<a href="assets/brand/memory-monitor.png"><img src="assets/brand/memory-monitor.png" width="48%" alt="ram: showing sample memory use for fictional apps"></a>
-</p>
-
-*These screenshots use fictional apps and sample process data.*
 
 <a id="compare"></a>
 

@@ -56,6 +56,19 @@ Saisissez une commande dans **Tout**, puis sélectionnez un résultat au clavier
 
 [Voir toutes les commandes de recherche rapide](#commands) · [Exemples d’actions sur le bureau](#desktop-actions)
 
+<a id="graphing"></a>
+
+### Tracer des courbes et des surfaces 3D
+
+Saisissez `graph x^2 - 4 = 0` pour tracer la courbe et trouver ses racines numériques près de −2 et 2. Faites glisser pour déplacer le graphique et utilisez la molette pour zoomer.
+
+Saisissez `z = x^2 + y^2` pour tracer une surface 3D. Faites glisser pour la faire pivoter. **Copier le graphique** et **Enregistrer le graphique** permettent d’exporter chaque tracé en PNG.
+
+<p align="center">
+<a href="assets/brand/graph-2d.png"><img src="assets/brand/graph-2d.png" width="48%" alt="Snapx trace la courbe x² − 4 et indique les racines −2 et 2."></a>
+<a href="assets/brand/graph-3d.png"><img src="assets/brand/graph-3d.png" width="48%" alt="Snapx affiche une surface 3D orientable pour z = x² + y²."></a>
+</p>
+
 ### Conversion de devises et suivi des marchés
 
 Saisissez `100 USD to EGP` pour convertir des dollars américains en livres égyptiennes au taux disponible. Lancez `stocks: gold` pour afficher le graphique de l’or au comptant ou `st: NASDAQ:AAPL 1W` pour consulter le graphique hebdomadaire d’Apple. Passez de **1D** à **1W** ou **1M** pour comparer les variations de cours.

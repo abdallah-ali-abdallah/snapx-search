@@ -56,6 +56,19 @@ Snapx 是适用于 Linux 和 macOS 的开源桌面搜索工具和键盘启动器
 
 [查看全部快速搜索命令](#commands) · [桌面操作示例](#desktop-actions)
 
+<a id="graphing"></a>
+
+### 绘制方程曲线和三维曲面
+
+输入 `graph x^2 - 4 = 0` 绘制曲线，可在 −2 和 2 附近看到数值求得的根。拖动可平移，滚动可缩放。
+
+输入 `z = x^2 + y^2` 绘制三维曲面，拖动即可旋转。使用 **复制图形** 或 **保存图形**，可将任一图形导出为 PNG。
+
+<p align="center">
+<a href="assets/brand/graph-2d.png"><img src="assets/brand/graph-2d.png" width="48%" alt="Snapx 绘制 x² − 4 的曲线，并标出 −2 和 2 两个根。"></a>
+<a href="assets/brand/graph-3d.png"><img src="assets/brand/graph-3d.png" width="48%" alt="Snapx 显示可旋转的 z = x² + y² 三维曲面。"></a>
+</p>
+
 ### 货币换算和行情跟踪
 
 输入 `100 USD to EGP`，按可用汇率将美元换算成埃及镑。输入 `stocks: gold` 查看现货黄金图表，或输入 `st: NASDAQ:AAPL 1W` 查看苹果股票的一周走势。可切换 **1D**、**1W** 和 **1M** 比较价格变化。

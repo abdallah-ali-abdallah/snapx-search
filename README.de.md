@@ -56,6 +56,19 @@ Gib einen Befehl unter **Alle** ein und wähle das Ergebnis mit der Tastatur.
 
 [Alle Schnellsuchbefehle ansehen](#commands) · [Beispiele für Desktop-Aktionen](#desktop-actions)
 
+<a id="graphing"></a>
+
+### Kurven und 3D-Flächen zeichnen
+
+Gib `graph x^2 - 4 = 0` ein, um die Kurve zu zeichnen und die numerisch bestimmten Nullstellen bei etwa −2 und 2 zu sehen. Ziehe zum Verschieben und scrolle zum Zoomen.
+
+Gib `z = x^2 + y^2` ein, um eine 3D-Fläche zu zeichnen. Ziehe, um sie zu drehen. Über **Graph kopieren** oder **Graph speichern** exportierst du beide Darstellungen als PNG.
+
+<p align="center">
+<a href="assets/brand/graph-2d.png"><img src="assets/brand/graph-2d.png" width="48%" alt="Snapx zeichnet die Kurve x² − 4 und markiert die Nullstellen bei −2 und 2."></a>
+<a href="assets/brand/graph-3d.png"><img src="assets/brand/graph-3d.png" width="48%" alt="Snapx zeigt die drehbare 3D-Fläche z = x² + y²."></a>
+</p>
+
 ### Währungen umrechnen und Märkte verfolgen
 
 Gib `100 USD to EGP` ein, um US-Dollar zum verfügbaren Kurs in ägyptische Pfund umzurechnen. Mit `stocks: gold` siehst du den Gold-Spotpreis im Diagramm. `st: NASDAQ:AAPL 1W` öffnet den Wochenchart für die Apple-Aktie. Wechsle zwischen **1D**, **1W** und **1M**, um Kursbewegungen zu vergleichen.

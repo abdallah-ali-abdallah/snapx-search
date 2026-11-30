@@ -56,6 +56,19 @@ Type a command in **All** and pick a result with the keyboard.
 
 [Browse all Quick Search commands](#commands) · [Desktop examples](#desktop-actions)
 
+<a id="graphing"></a>
+
+### Graph equations and 3D surfaces
+
+Type `graph x^2 - 4 = 0` to plot the curve and find its numerical roots near −2 and 2. Drag to pan and scroll to zoom.
+
+Type `z = x^2 + y^2` to plot a 3D surface. Drag to rotate it. Use **Copy graph** or **Save graph** to export either plot as a PNG.
+
+<p align="center">
+<a href="assets/brand/graph-2d.png"><img src="assets/brand/graph-2d.png" width="48%" alt="Snapx plots x squared minus four and marks the roots at minus two and two."></a>
+<a href="assets/brand/graph-3d.png"><img src="assets/brand/graph-3d.png" width="48%" alt="Snapx shows a rotatable three-dimensional surface for z equals x squared plus y squared."></a>
+</p>
+
 ### Currency conversion and market tracking
 
 Type `100 USD to EGP` to convert US dollars to Egyptian pounds with the available exchange rate. Type `stocks: gold` for the spot gold chart or `st: NASDAQ:AAPL 1W` to open Apple’s weekly chart. Switch between **1D**, **1W**, and **1M** to compare price moves.

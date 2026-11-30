@@ -1,0 +1,117 @@
+#cloud-config
+# OPTIONAL lane: Arch cloud image + Hyprland on Wayland.
+#
+# The authoritative Arch/Hyprland lane is the host session (see README, "Host
+# lane"); this VM only exists so the same harness can run without touching the
+# workstation. It is created with security.secureboot=false because the Arch
+# cloud image is not signed for Secure Boot.
+#
+# TODO(validate): this file is deliberately best-effort and is the least verified
+# part of the matrix. Confirm before trusting the lane:
+#   pacman -S --print hyprland xdg-desktop-portal-hyprland wtype ydotool grim
+#   greetd --version; man 5 greetd-config  # [initial_session] autologin keys
+#   ls /usr/share/wayland-sessions/        # Hyprland.desktop
+# If GVTs/hardware decoding are unavailable in the VM, Hyprland may need
+#   WLR_RENDERER=pixman  (exported in the greetd command) for software rendering.
+# If the guest has no /dev/dri, the VM lane must be recorded as unsupported and
+# the host lane used instead; do not silently skip it.
+hostname: snapx-arch-hyprland
+preserve_hostname: false
+manage_etc_hosts: true
+timezone: UTC
+
+users:
+  - name: test
+    gecos: Snapx validation user
+    groups: [wheel, input, video, render]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: snapx
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: false
+package_upgrade: false
+
+# Base packages that exist in the Arch cloud image's configured repos.
+packages:
+  - python
+  - jq
+  - curl
+  - dbus
+
+write_files:
+  - path: /etc/modules-load.d/60-snapx-uinput.conf
+    permissions: '0644'
+    content: |
+      uinput
+
+  - path: /etc/udev/rules.d/60-snapx-uinput.rules
+    permissions: '0644'
+    content: |
+      KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", TAG+="uaccess"
+
+  # greetd autologin straight into Hyprland (no display manager UI).
+  - path: /etc/greetd/config.toml
+    permissions: '0644'
+    content: |
+      [terminal]
+      vt = 1
+
+      [default_session]
+      command = "agreety --cmd /bin/sh"
+      user = "greeter"
+
+      [initial_session]
+      command = "Hyprland"
+      user = "test"
+
+  - path: /usr/local/bin/snapx-session-watch
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      i=0
+      while [ "$i" -lt 1440 ]; do
+          if [ -x /var/lib/snapx-test/session-test.sh ]; then
+              exec /var/lib/snapx-test/session-test.sh
+          fi
+          i=$((i + 1))
+          sleep 5
+      done
+      echo "snapx-session-watch: harness never appeared under /var/lib/snapx-test" >&2
+      exit 1
+
+  - path: /home/test/.config/systemd/user/snapx-session-watch.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=Snapx real-session validation watcher
+      After=graphical-session.target
+      PartOf=graphical-session.target
+
+      [Service]
+      Type=simple
+      ExecStart=/usr/local/bin/snapx-session-watch
+      TimeoutStartSec=infinity
+      Restart=no
+
+      [Install]
+      WantedBy=default.target
+
+runcmd:
+  - [sh, -c, 'echo "snapx cloud-init start $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /var/log/snapx-cloud-init.log']
+  - [pacman, -Sy, --noconfirm]
+  - [sh, -c, 'pacman -S --needed --noconfirm greetd hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk wtype ydotool grim wl-clipboard polkit seatd >>/var/log/snapx-cloud-init.log 2>&1 || echo "TODO(validate): Arch package set failed" >>/var/log/snapx-cloud-init.log']
+  - [systemctl, mask, --now, sleep.target, suspend.target, hibernate.target, hybrid-sleep.target]
+  - [systemctl, set-default, graphical.target]
+  - [modprobe, uinput]
+  - [udevadm, control, --reload-rules]
+  - [udevadm, trigger, --name-match=uinput]
+  - [systemctl, enable, seatd]
+  - [systemctl, enable, greetd]
+  - [sh, -c, 'install -d -m 0777 /var/lib/snapx-test /var/lib/snapx-test/screenshots']
+  - [sh, -c, 'install -d -o test -g test /home/test/.config/systemd/user/default.target.wants && ln -sf ../snapx-session-watch.service /home/test/.config/systemd/user/default.target.wants/snapx-session-watch.service && chown -R test:test /home/test/.config']
+  - [sh, -c, 'ls -l /dev/dri >> /var/log/snapx-cloud-init.log 2>&1 || echo "TODO(validate): no /dev/dri; Hyprland VM lane unsupported" >> /var/log/snapx-cloud-init.log']
+  - [sh, -c, 'echo "snapx cloud-init done $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /var/log/snapx-cloud-init.log']

@@ -1,0 +1,40 @@
+#!/usr/bin/make -f
+# Debian packaging for Snapx. `scripts/package/build.sh debian` assembles a source tree with this
+# directory as debian/ and runs dpkg-buildpackage there; the tree builds its own llama.cpp runtime.
+export DH_VERBOSE = 1
+CARGO_HOME ?= $(CURDIR)/debian/cargo-home
+export CARGO_HOME
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	rustc --version
+	cargo --version
+
+# Separate invocations keep the two ThinLTO package links deterministic; concurrent links of the
+# shared ring/libsqlite3 static archives have failed intermittently with the release profile.
+override_dh_auto_build:
+	./scripts/build-llama.sh
+	bash ./scripts/build-decision-runtime.sh
+	cargo build --locked --release -p snapx-app
+	cargo build --locked --release -p snapx-gtk
+
+override_dh_auto_test:
+	cargo test --locked --no-default-features -p snapx --lib -- --test-threads=4
+	cargo test --locked --no-default-features -p snapx-app --lib --bins -- --test-threads=4
+
+override_dh_auto_install:
+	./scripts/package/stage.sh --destdir debian/tmp --prefix /usr
+
+# The llama.cpp libraries are private to Snapx and not separately packaged; shlibdeps must not look
+# for a Debian package that provides them.
+override_dh_shlibdeps:
+	dh_shlibdeps -- --ignore-missing-info
+
+# Do not register the private libraries under /usr/lib/snapx as public shlibs.
+override_dh_makeshlibs:
+	dh_makeshlibs -Xusr/lib/snapx
+
+override_dh_auto_clean:
+	cargo clean

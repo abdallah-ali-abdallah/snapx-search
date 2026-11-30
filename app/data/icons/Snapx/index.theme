@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=Snapx
+Comment=Bundled symbolic icons used by the Snapx panel
+Inherits=hicolor
+Directories=scalable
+
+[scalable]
+Size=16
+Type=Scalable
+MinSize=8
+MaxSize=512

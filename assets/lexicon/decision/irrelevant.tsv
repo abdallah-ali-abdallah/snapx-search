@@ -1,0 +1,32 @@
+# lang	id	phrase	mode
+# Phrases meaning "the modification date does not matter". A modified word must
+# follow within the guard window for the rule to fire.
+en	irrelevant	regardless of when
+en	irrelevant	irrespective of
+en	irrelevant	doesn't matter when
+en	irrelevant	does not matter when
+en	irrelevant	no matter when
+ar	irrelevant	بغض النظر عن
+ar	irrelevant	لا يهم
+ar	irrelevant	مهما كان
+ar	irrelevant	مش مهم
+zh	irrelevant	无论何时
+zh	irrelevant	不管什么时候
+zh	irrelevant	不论何时
+es	irrelevant	sin importar cuándo
+es	irrelevant	no importa cuándo
+es	irrelevant	independientemente de
+fr	irrelevant	peu importe quand
+fr	irrelevant	quel que soit
+fr	irrelevant	indépendamment de
+pt	irrelevant	não importa quando
+pt	irrelevant	independentemente de
+de	irrelevant	unabhängig davon
+de	irrelevant	egal wann
+de	irrelevant	unabhängig von
+ru	irrelevant	независимо от
+ru	irrelevant	неважно когда
+hi	irrelevant	चाहे जब भी
+hi	irrelevant	कोई फर्क नहीं
+bn	irrelevant	যখনই হোক
+bn	irrelevant	কোনো ব্যাপার না

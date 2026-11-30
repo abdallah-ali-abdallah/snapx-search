@@ -1,0 +1,11 @@
+[package]
+name = "snapx-name-lane-bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+snapx-app = { path = "../../../../apps/snapx-app", default-features = false }
+serde_json = "1"

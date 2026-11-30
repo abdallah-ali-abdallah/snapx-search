@@ -1,0 +1,9 @@
+# The workspace MSRV (Cargo.toml `rust-version`) is enforced by cargo at build
+# time. Pinning the same release here makes every plain `cargo` invocation in
+# this checkout use it, so `make install`, the packaging scripts and the test
+# targets cannot silently fall back to an older default toolchain. rustup
+# downloads this toolchain on first use.
+[toolchain]
+channel = "1.97.1"
+profile = "minimal"
+components = ["rustfmt"]

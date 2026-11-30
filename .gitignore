@@ -1,0 +1,25 @@
+# Build output
+target/
+/Vendor/
+
+# macOS Finder metadata
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Local development credentials
+.env
+.env.local
+
+# Evals that name your own files
+evals/*.local.json
+
+# Local face benchmark data
+/face_dataset/
+
+# Local search benchmark runs
+/benchmark-output/

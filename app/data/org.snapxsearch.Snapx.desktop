@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Snapx
+GenericName=File Search
+Comment=Search your files by what's in them
+Exec="@EXEC@"
+Icon=org.snapxsearch.Snapx
+Terminal=false
+Categories=Utility;FileTools;
+Keywords=search;find;files;photos;screenshots;pdf;video;audio;code;
+StartupNotify=false
+SingleMainWindow=true
+DBusActivatable=false

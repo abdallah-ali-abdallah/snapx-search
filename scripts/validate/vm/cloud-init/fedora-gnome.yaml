@@ -1,0 +1,141 @@
+#cloud-config
+# Snapx validation VM: current Fedora Cloud Base + GNOME on Wayland.
+#
+# The Fedora cloud image has no desktop, so this file installs the Workstation
+# product group, turns on GDM autologin for the `test` user and drops the
+# session harness watcher into that user's systemd instance.
+#
+# TODO(validate): the group id `workstation-product-environment` needs the
+# `fedora-release-workstation` package first. Verify on the image with:
+#   dnf group list --hidden -v | grep -i -E 'workstation|gnome'
+# and adjust the fallback group in runcmd if Fedora renames it again.
+#
+# TODO(validate): package names are installed one by one in runcmd so a rename
+# cannot fail the whole first boot. Verify each with `dnf info <name>`; missing
+# ones are logged to /var/log/snapx-cloud-init.log and reported by
+# snapshot-vms.sh.
+hostname: snapx-fedora-gnome
+preserve_hostname: false
+manage_etc_hosts: true
+timezone: UTC
+
+users:
+  - name: test
+    gecos: Snapx validation user
+    groups: [wheel, input, video, render]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: snapx
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: false
+package_upgrade: false
+
+# Base tools that must exist on every Fedora image; the Wayland/desktop extras
+# are installed in runcmd with per-package logging.
+packages:
+  - python3
+  - jq
+  - curl
+  - dbus-tools
+  - dbus-daemon
+  - polkit
+
+write_files:
+  # GDM: Wayland on, passwordless autologin for the test user.
+  - path: /etc/gdm/custom.conf
+    permissions: '0644'
+    content: |
+      [daemon]
+      WaylandEnable=true
+      AutomaticLoginEnable=True
+      AutomaticLogin=test
+
+  # Also written for images that ship the Debian-style path.
+  - path: /etc/gdm3/custom.conf
+    permissions: '0644'
+    content: |
+      [daemon]
+      WaylandEnable=true
+      AutomaticLoginEnable=True
+      AutomaticLogin=test
+
+  # uinput is what ydotool writes to; uaccess lets the logged-in user open it.
+  - path: /etc/modules-load.d/60-snapx-uinput.conf
+    permissions: '0644'
+    content: |
+      uinput
+
+  - path: /etc/udev/rules.d/60-snapx-uinput.rules
+    permissions: '0644'
+    content: |
+      KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", TAG+="uaccess"
+
+  # Watcher: waits for the host-pushed harness, then execs it in this session.
+  - path: /usr/local/bin/snapx-session-watch
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      # Wait for the host orchestrator to push the harness, then run it.
+      i=0
+      while [ "$i" -lt 1440 ]; do
+          if [ -x /var/lib/snapx-test/session-test.sh ]; then
+              exec /var/lib/snapx-test/session-test.sh
+          fi
+          i=$((i + 1))
+          sleep 5
+      done
+      echo "snapx-session-watch: harness never appeared under /var/lib/snapx-test" >&2
+      exit 1
+
+  - path: /home/test/.config/systemd/user/snapx-session-watch.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=Snapx real-session validation watcher
+      After=graphical-session.target
+      PartOf=graphical-session.target
+
+      [Service]
+      Type=simple
+      ExecStart=/usr/local/bin/snapx-session-watch
+      # The harness owns its own timeouts; do not kill it early.
+      TimeoutStartSec=infinity
+      Restart=no
+
+      [Install]
+      WantedBy=default.target
+
+  - path: /home/test/.config/gnome-initial-setup-done
+    permissions: '0644'
+    content: |
+      yes
+
+runcmd:
+  - [sh, -c, 'echo "snapx cloud-init start $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /var/log/snapx-cloud-init.log']
+  # No suspend/hibernate inside a validation VM.
+  - [systemctl, mask, --now, sleep.target, suspend.target, hibernate.target, hybrid-sleep.target]
+  - [systemctl, set-default, graphical.target]
+  - [modprobe, uinput]
+  - [udevadm, control, --reload-rules]
+  - [udevadm, trigger, --name-match=uinput]
+  # Desktop stack. fedora-release-workstation unlocks the Workstation comps group.
+  - [sh, -c, 'dnf install -y fedora-release-workstation >>/var/log/snapx-cloud-init.log 2>&1 || echo "TODO(validate): fedora-release-workstation failed" >>/var/log/snapx-cloud-init.log']
+  - [sh, -c, 'dnf -y group install workstation-product-environment >>/var/log/snapx-cloud-init.log 2>&1 || dnf -y group install gnome-desktop >>/var/log/snapx-cloud-init.log 2>&1 || echo "TODO(validate): GNOME group install failed" >>/var/log/snapx-cloud-init.log']
+  # Wayland input/screenshot tooling, one package at a time so a rename is visible.
+  - [sh, -c, 'for pkg in wtype ydotool grim wl-clipboard gnome-screenshot; do dnf install -y "$pkg" >>/var/log/snapx-cloud-init.log 2>&1 || echo "TODO(validate): Fedora package missing: $pkg" >>/var/log/snapx-cloud-init.log; done']
+  - [systemctl, enable, gdm]
+  # SDDM is not installed on the GNOME image; disable it only if present so a
+  # missing unit cannot fail the whole cloud-init run.
+  - [sh, -c, 'systemctl disable sddm >/dev/null 2>&1 || true']
+  # Shared evidence directory: the host pushes here and pulls result.json back.
+  - [sh, -c, 'install -d -m 0777 /var/lib/snapx-test /var/lib/snapx-test/screenshots']
+  # Autostart the watcher on the next login without needing systemctl --user
+  # while cloud-init runs (the graphical session may already be up).
+  - [sh, -c, 'install -d -o test -g test /home/test/.config/systemd/user/default.target.wants && ln -sf ../snapx-session-watch.service /home/test/.config/systemd/user/default.target.wants/snapx-session-watch.service && chown -R test:test /home/test/.config']
+  # Confirm the desktop session is Wayland-capable for the runner's log.
+  - [sh, -c, 'ls -l /usr/share/wayland-sessions/ >> /var/log/snapx-cloud-init.log 2>&1 || true']
+  - [sh, -c, 'echo "snapx cloud-init done $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /var/log/snapx-cloud-init.log']

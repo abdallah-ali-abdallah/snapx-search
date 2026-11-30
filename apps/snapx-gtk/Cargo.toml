@@ -1,0 +1,59 @@
+[package]
+name = "snapx-gtk"
+version = "0.1.0"
+edition = "2021"
+autobins = false
+description = "The Snapx GTK4 desktop shell: the quick launcher, settings, and previews."
+license = "MIT"
+
+[features]
+default = ["native", "maps"]
+# The model linked into the process; off uses `SNAPX_EMBED_URL` only.
+native = ["snapx/native", "snapx-app/native"]
+# The offline map preview needs libshumate >= 1.2. Build `--no-default-features`
+# on distributions that only ship an older libshumate; the rest of the launcher
+# still builds.
+maps = ["dep:libshumate"]
+# Opt-in native UI runner: AppKit requires GTK initialization on the main thread.
+macos-ui-tests = []
+
+[[bin]]
+name = "snapx-quick"
+path = "src/bin/snapx-quick.rs"
+
+[[test]]
+name = "macos-file-actions"
+path = "src/bin/macos-ui-runner.rs"
+harness = false
+required-features = ["macos-ui-tests"]
+
+[dependencies]
+snapx = { path = "../..", default-features = false }
+snapx-app = { path = "../snapx-app", default-features = false, features = ["desktop"] }
+snapx-platform-api = { path = "../../crates/snapx-platform-api" }
+gtk4 = { version = "0.11", features = ["v4_6"] }
+libshumate = { version = "0.8.1", features = ["v1_2"], optional = true }
+futures-channel = "0.3"
+anyhow = "1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "pnm", "gif", "webp", "bmp", "tiff"] }
+kamadak-exif = "0.6.2"
+libc = "0.2"
+regex = "1"
+rusqlite = { version = "0.35", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+toml = "1"
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+ureq = { version = "2", default-features = false, features = ["json", "tls"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[build-dependencies]
+cc = "1"

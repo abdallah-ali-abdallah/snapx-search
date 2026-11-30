@@ -1,0 +1,53 @@
+# shellcheck disable=SC2034,SC2154  # makepkg reads these variables from its environment
+# Maintainer: Snapx maintainers
+# Local Arch packaging: this PKGBUILD builds the checkout it lives in.
+# Build with: scripts/package/build.sh arch   (or: cd packaging/arch && makepkg -f)
+# It is not an official Arch package; the pinned llama.cpp libraries are built into the checkout
+# by scripts/build-llama.sh and installed as private libraries under /usr/lib/snapx.
+pkgname=snapx
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Search your files by what's in them (GTK4 launcher and CLI)"
+arch=('x86_64')
+url="https://github.com/topics/snapx-search"
+license=('MIT')
+# makepkg's global lto option adds -flto=auto to CFLAGS. The C static libraries (ring,
+# libsqlite3) then become GCC LTO objects that the final Rust link does not consume, and the
+# binaries fail with undefined symbols. Cargo's release profile already applies ThinLTO to Rust.
+options=('!debug' '!lto')
+depends=('gtk4' 'libshumate' 'gcc-libs')
+makedepends=('rust' 'cargo' 'cmake' 'ninja' 'pkgconf' 'patchelf' 'git'
+             'desktop-file-utils' 'libarchive' 'binutils')
+optdepends=(
+  'ffmpeg: audio and video previews'
+  'poppler: PDF text and page extraction'
+  'libheif: HEIC/HEIF photo previews'
+  'tesseract: OCR for screenshots and images'
+  'tesseract-data-ara: Arabic OCR'
+  'gst-plugins-good: MP4 demuxing in video previews'
+  'gst-libav: H.264/AAC decoding in video previews'
+  'nethogs: net: process traffic'
+  'uv: face indexing runtime setup'
+)
+source=()
+sha256sums=()
+_repo="$(cd "$startdir/../.." && pwd)"
+
+build() {
+  cd "$_repo" || exit 1
+  ./scripts/build-llama.sh
+  bash ./scripts/build-decision-runtime.sh
+  # A package-local target keeps stale checkout artifacts out of the package. Keep the two
+  # package links in separate cargo invocations: two concurrent ThinLTO links of the shared
+  # ring/libsqlite3 static archives are not reliable with the Arch toolchain.
+  local target="$srcdir/target"
+  export CARGO_TARGET_DIR="$target"
+  cargo build --locked --release -p snapx-app
+  cargo build --locked --release -p snapx-gtk
+}
+
+package() {
+  cd "$_repo" || return 1
+  local target="$srcdir/target"
+  ./scripts/package/stage.sh --destdir "$pkgdir" --prefix /usr --bindir "$target/release"
+}

@@ -1,0 +1,153 @@
+# lang	id	phrase
+# Status words. Arabic carries Modern Standard and Egyptian forms.
+en	approved	approved
+en	rejected	rejected
+en	pending	pending
+en	draft	draft
+en	final	final
+en	cancelled	cancelled
+en	cancelled	canceled
+en	open	open
+en	closed	closed
+
+ar	approved	معتمد
+ar	approved	موافق عليه
+ar	approved	مقبول
+ar	rejected	مرفوض
+ar	pending	معلق
+ar	pending	قيد المراجعة
+ar	pending	مستني
+ar	draft	مسودة
+ar	final	نهائي
+ar	final	نهائى
+ar	cancelled	ملغي
+ar	cancelled	ملغى
+ar	cancelled	ملغية
+ar	open	مفتوح
+ar	closed	مغلق
+ar	closed	مقفول
+
+zh	approved	已批准
+zh	approved	批准
+zh	rejected	已拒绝
+zh	rejected	拒绝
+zh	pending	待处理
+zh	pending	待审核
+zh	draft	草稿
+zh	final	最终
+zh	final	终稿
+zh	cancelled	已取消
+zh	cancelled	取消
+zh	open	打开
+zh	open	进行中
+zh	closed	已关闭
+zh	closed	关闭
+
+es	approved	aprobado
+es	approved	aprobada
+es	approved	aprobados
+es	approved	aprobadas
+es	rejected	rechazado
+es	rejected	rechazada
+es	pending	pendiente
+es	draft	borrador
+es	final	final
+es	cancelled	cancelado
+es	cancelled	cancelada
+es	open	abierto
+es	open	abierta
+es	closed	cerrado
+es	closed	cerrada
+
+fr	approved	approuvé
+fr	approved	approuvée
+fr	approved	approuvés
+fr	approved	approuvées
+fr	rejected	rejeté
+fr	rejected	rejetée
+fr	pending	en attente
+fr	pending	en cours
+fr	draft	brouillon
+fr	final	final
+fr	final	finale
+fr	cancelled	annulé
+fr	cancelled	annulée
+fr	open	ouvert
+fr	open	ouverte
+fr	closed	fermé
+fr	closed	fermée
+
+pt	approved	aprovado
+pt	approved	aprovada
+pt	approved	aprovados
+pt	approved	aprovadas
+pt	rejected	rejeitado
+pt	rejected	rejeitada
+pt	pending	pendente
+pt	draft	rascunho
+pt	final	final
+pt	cancelled	cancelado
+pt	cancelled	cancelada
+pt	open	aberto
+pt	open	aberta
+pt	closed	fechado
+pt	closed	fechada
+
+de	approved	genehmigt
+de	approved	zugelassen
+de	rejected	abgelehnt
+de	pending	ausstehend
+de	pending	wartend
+de	draft	entwurf
+de	final	final
+de	final	endgültig
+de	cancelled	storniert
+de	cancelled	abgesagt
+de	open	offen
+de	open	geöffnet
+de	closed	geschlossen
+
+ru	approved	утверждён
+ru	approved	утвержден
+ru	approved	утверждена
+ru	approved	утверждены
+ru	rejected	отклонён
+ru	rejected	отклонен
+ru	rejected	отклонена
+ru	pending	в ожидании
+ru	pending	ожидает
+ru	draft	черновик
+ru	final	итоговый
+ru	final	финальный
+ru	cancelled	отменён
+ru	cancelled	отменен
+ru	open	открыт
+ru	open	открыта
+ru	open	открыто
+ru	open	открыты
+ru	closed	закрыт
+ru	closed	закрыта
+ru	closed	закрыто
+ru	closed	закрыты
+
+hi	approved	स्वीकृत
+hi	approved	अनुमोदित
+hi	rejected	अस्वीकृत
+hi	pending	लंबित
+hi	draft	ड्राफ़्ट
+hi	draft	प्रारूप
+hi	final	अंतिम
+hi	cancelled	रद्द
+hi	open	खुला
+hi	open	खुली
+hi	closed	बंद
+
+bn	approved	অনুমোদিত
+bn	approved	স্বীকৃত
+bn	rejected	প্রত্যাখ্যাত
+bn	pending	অপেক্ষমাণ
+bn	draft	খসড়া
+bn	final	চূড়ান্ত
+bn	cancelled	বাতিল
+bn	open	খোলা
+bn	closed	বন্ধ

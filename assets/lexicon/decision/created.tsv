@@ -1,0 +1,74 @@
+# lang	id	phrase	mode
+# Creation, capture and recording words. A period filter is refused when one is present.
+en	created	created
+en	created	creation
+en	created	made
+en	created	taken
+en	created	captured
+en	created	recorded
+ar	created	تم إنشاء
+ar	created	إنشاء
+ar	created	انشاء
+ar	created	أنشئ
+ar	created	تم الالتقاط
+ar	created	التقطت
+ar	created	تم تسجيل
+ar	created	اتعمل
+ar	created	اتعملت
+ar	created	اتصور
+ar	created	اتصورت
+ar	created	اتسجل
+ar	created	اتسجلت
+ar	created	تصوير
+zh	created	创建
+zh	created	已创建
+zh	created	拍摄
+zh	created	已拍摄
+zh	created	录制
+zh	created	已录制
+es	created	creado
+es	created	creada
+es	created	tomado
+es	created	tomada
+es	created	capturado
+es	created	capturada
+es	created	grabado
+es	created	grabada
+fr	created	créé
+fr	created	créée
+fr	created	pris
+fr	created	prise
+fr	created	capturé
+fr	created	capturée
+fr	created	enregistré
+fr	created	enregistrée
+pt	created	criado
+pt	created	criada
+pt	created	tirado
+pt	created	tirada
+pt	created	capturado
+pt	created	capturada
+pt	created	gravado
+pt	created	gravada
+de	created	erstellt
+de	created	gemacht
+de	created	aufgenommen
+de	created	aufgezeichnet
+ru	created	создан
+ru	created	создана
+ru	created	создано
+ru	created	созданы
+ru	created	снят
+ru	created	снята
+ru	created	записан
+ru	created	записана
+hi	created	बनाया
+hi	created	बनाई
+hi	created	लिया
+hi	created	कैप्चर किया
+hi	created	रिकॉर्ड किया
+bn	created	তৈরি
+bn	created	তৈরি করা
+bn	created	তোলা
+bn	created	ক্যাপচার করা
+bn	created	রেকর্ড করা

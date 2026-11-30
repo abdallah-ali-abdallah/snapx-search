@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Snapx.app bundle identity and permissions.
+
+  One identity is used everywhere: the bundle, Launch Services, notifications,
+  login item registration (SMAppService) and code signing all use
+  org.snapxsearch.Snapx. Do not add a second identifier.
+
+  @VERSION@ and @BUILD_NUMBER@ are substituted by scripts/package/macos/build-app.sh.
+  Usage descriptions are only present for the protected folders the engine reads.
+  Snapx has no microphone or Apple Events provider today, so NSMicrophoneUsageDescription
+  and NSAppleEventsUsageDescription are deliberately absent. Add each one only together
+  with a provider that actually asks for that permission.
+-->
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleExecutable</key>
+  <string>snapx-quick</string>
+  <key>CFBundleIconFile</key>
+  <string>Snapx.icns</string>
+  <key>CFBundleIdentifier</key>
+  <string>org.snapxsearch.Snapx</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>Snapx</string>
+  <key>CFBundleDisplayName</key>
+  <string>Snapx</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>@VERSION@</string>
+  <key>CFBundleVersion</key>
+  <string>@BUILD_NUMBER@</string>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.utilities</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>13.0</string>
+  <key>NSPrincipalClass</key>
+  <string>NSApplication</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSHumanReadableCopyright</key>
+  <string>Copyright © 2026 The Snapx authors. MIT licensed.</string>
+  <key>LSUIElement</key>
+  <true/>
+
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>Snapx indexes files in your Desktop folder so you can search their contents.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>Snapx indexes files in your Documents folder so you can search their contents.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>Snapx indexes files in your Downloads folder so you can search their contents.</string>
+  <key>NSFileProviderDomainUsageDescription</key>
+  <string>Snapx searches the OneDrive folders you enable and indexes the contents of downloaded files.</string>
+</dict>
+</plist>

@@ -1,0 +1,87 @@
+# lang	id	phrase	mode
+# Past participles and adjectives for a file modification.
+en	modified	modified
+en	modified	updated
+en	modified	edited
+en	modified	changed
+ar	modified	معدل
+ar	modified	معدلة
+ar	modified	تم تعديل
+ar	modified	تم تحديث
+ar	modified	محدث
+ar	modified	اتعدل
+ar	modified	اتعدلت
+ar	modified	اتعدلته
+ar	modified	اتعدلتها
+ar	modified	عدلت
+ar	modified	عدلته
+ar	modified	عدلتها
+ar	modified	اتحدث
+ar	modified	اتحدثت
+ar	modified	اتغير
+ar	modified	اتغيرت
+zh	modified	修改
+zh	modified	已修改
+zh	modified	更新
+zh	modified	已更新
+zh	modified	编辑
+zh	modified	已编辑
+zh	modified	更改
+zh	modified	已更改
+zh	modified	改过的
+zh	modified	改過的
+zh	modified	修改过的
+zh	modified	修改過的
+zh	modified	編輯過的
+es	modified	modificado
+es	modified	modificada
+es	modified	modificados
+es	modified	modificadas
+es	modified	actualizado
+es	modified	actualizada
+es	modified	editado
+es	modified	editada
+es	modified	cambiado
+es	modified	cambiada
+fr	modified	modifié
+fr	modified	modifiée
+fr	modified	modifiés
+fr	modified	modifiées
+fr	modified	mis à jour
+fr	modified	mise à jour
+fr	modified	édité
+fr	modified	éditée
+fr	modified	changé
+fr	modified	changée
+pt	modified	modificado
+pt	modified	modificada
+pt	modified	modificados
+pt	modified	modificadas
+pt	modified	atualizado
+pt	modified	atualizada
+pt	modified	editado
+pt	modified	editada
+pt	modified	alterado
+pt	modified	alterada
+de	modified	geändert
+de	modified	aktualisiert
+de	modified	bearbeitet
+de	modified	verändert
+ru	modified	изменён
+ru	modified	изменен
+ru	modified	изменена
+ru	modified	изменены
+ru	modified	обновлён
+ru	modified	обновлен
+ru	modified	отредактирован
+hi	modified	संशोधित
+hi	modified	बदला
+hi	modified	बदली
+hi	modified	अद्यतन
+hi	modified	अपडेट किया
+hi	modified	अपडेट की
+bn	modified	পরিবর্তিত
+bn	modified	সংশোধিত
+bn	modified	আপডেট করা
+bn	modified	আপডেট হয়েছে
+bn	modified	বদলানো

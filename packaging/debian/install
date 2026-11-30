@@ -1,0 +1,7 @@
+usr/bin/snapx
+usr/bin/snapx-quick
+usr/lib/snapx/*
+usr/share/applications/org.snapxsearch.Snapx.desktop
+usr/share/icons/hicolor/scalable/apps/org.snapxsearch.Snapx.svg
+usr/share/licenses/snapx/LICENSE
+usr/share/snapx/resources/*

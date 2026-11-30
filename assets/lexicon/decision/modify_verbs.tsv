@@ -1,0 +1,40 @@
+# lang	id	phrase	mode
+# Infinitives and action nouns for an edit/update.
+en	modify	modify
+en	modify	update
+en	modify	edit
+en	modify	change
+ar	modify	تعديل
+ar	modify	تحديث
+ar	modify	تغيير
+ar	modify	اتعديل
+zh	modify	修改
+zh	modify	更新
+zh	modify	编辑
+zh	modify	更改
+es	modify	modificar
+es	modify	actualizar
+es	modify	editar
+es	modify	cambiar
+fr	modify	modifier
+fr	modify	mettre à jour
+fr	modify	éditer
+fr	modify	changer
+pt	modify	modificar
+pt	modify	atualizar
+pt	modify	editar
+pt	modify	alterar
+de	modify	ändern
+de	modify	aktualisieren
+de	modify	bearbeiten
+de	modify	verändern
+ru	modify	изменить
+ru	modify	обновить
+ru	modify	редактировать
+ru	modify	менять
+hi	modify	संशोधित करना
+hi	modify	बदलना
+hi	modify	अपडेट करना
+bn	modify	পরিবর্তন করা
+bn	modify	সংশোধন করা
+bn	modify	আপডেট করা

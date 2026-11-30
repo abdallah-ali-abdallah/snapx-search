@@ -1,0 +1,118 @@
+#cloud-config
+# Snapx validation VM: current Fedora Cloud Base + KDE Plasma on Wayland.
+#
+# TODO(validate): Fedora's KDE comps group has been renamed across releases
+# (`kde-desktop-environment` is the current guess). Verify inside the guest:
+#   dnf group list --hidden -v | grep -i kde
+# The runcmd falls back to explicit plasma packages when the group is absent.
+#
+# TODO(validate): SDDM's Wayland switch is `DisplayServer=wayland` under
+# [General] on SDDM >= 0.20 and is ignored on older builds. Verify with:
+#   sddm --version; ls /usr/share/wayland-sessions/
+# If the session name differs from `plasma`, adjust the [Autologin] Session key.
+hostname: snapx-fedora-kde
+preserve_hostname: false
+manage_etc_hosts: true
+timezone: UTC
+
+users:
+  - name: test
+    gecos: Snapx validation user
+    groups: [wheel, input, video, render]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: snapx
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: false
+package_upgrade: false
+
+packages:
+  - python3
+  - jq
+  - curl
+  - dbus-tools
+  - dbus-daemon
+  - polkit
+
+write_files:
+  # SDDM: Plasma Wayland session, passwordless autologin.
+  - path: /etc/sddm.conf.d/10-snapx-autologin.conf
+    permissions: '0644'
+    content: |
+      [Autologin]
+      User=test
+      Relogin=false
+      Session=plasma
+
+      [General]
+      DisplayServer=wayland
+
+  # Keep the panel visible for the whole run.
+  - path: /home/test/.config/kscreenlockerrc
+    permissions: '0644'
+    content: |
+      [Daemon]
+      Autolock=false
+      Timeout=0
+
+  - path: /etc/modules-load.d/60-snapx-uinput.conf
+    permissions: '0644'
+    content: |
+      uinput
+
+  - path: /etc/udev/rules.d/60-snapx-uinput.rules
+    permissions: '0644'
+    content: |
+      KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", TAG+="uaccess"
+
+  - path: /usr/local/bin/snapx-session-watch
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      i=0
+      while [ "$i" -lt 1440 ]; do
+          if [ -x /var/lib/snapx-test/session-test.sh ]; then
+              exec /var/lib/snapx-test/session-test.sh
+          fi
+          i=$((i + 1))
+          sleep 5
+      done
+      echo "snapx-session-watch: harness never appeared under /var/lib/snapx-test" >&2
+      exit 1
+
+  - path: /home/test/.config/systemd/user/snapx-session-watch.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=Snapx real-session validation watcher
+      After=graphical-session.target
+      PartOf=graphical-session.target
+
+      [Service]
+      Type=simple
+      ExecStart=/usr/local/bin/snapx-session-watch
+      TimeoutStartSec=infinity
+      Restart=no
+
+      [Install]
+      WantedBy=default.target
+
+runcmd:
+  - [sh, -c, 'echo "snapx cloud-init start $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /var/log/snapx-cloud-init.log']
+  - [systemctl, mask, --now, sleep.target, suspend.target, hibernate.target, hybrid-sleep.target]
+  - [systemctl, set-default, graphical.target]
+  - [modprobe, uinput]
+  - [udevadm, control, --reload-rules]
+  - [udevadm, trigger, --name-match=uinput]
+  - [sh, -c, 'dnf install -y fedora-release-kde >>/var/log/snapx-cloud-init.log 2>&1 || echo "TODO(validate): fedora-release-kde failed" >>/var/log/snapx-cloud-init.log']
+  - [sh, -c, 'dnf -y group install kde-desktop-environment >>/var/log/snapx-cloud-init.log 2>&1 || dnf -y install plasma-workspace plasma-desktop sddm dolphin konsole kwin >>/var/log/snapx-cloud-init.log 2>&1 || echo "TODO(validate): Plasma install failed" >>/var/log/snapx-cloud-init.log']
+  - [sh, -c, 'for pkg in wtype ydotool grim wl-clipboard spectacle; do dnf install -y "$pkg" >>/var/log/snapx-cloud-init.log 2>&1 || echo "TODO(validate): Fedora package missing: $pkg" >>/var/log/snapx-cloud-init.log; done']
+  - [sh, -c, 'systemctl disable gdm >/dev/null 2>&1 || true; systemctl enable sddm']
+  - [sh, -c, 'install -d -m 0777 /var/lib/snapx-test /var/lib/snapx-test/screenshots']
+  - [sh, -c, 'install -d -o test -g test /home/test/.config/systemd/user/default.target.wants && ln -sf ../snapx-session-watch.service /home/test/.config/systemd/user/default.target.wants/snapx-session-watch.service && chown -R test:test /home/test/.config']
+  - [sh, -c, 'ls -l /usr/share/wayland-sessions/ >> /var/log/snapx-cloud-init.log 2>&1 || true; sddm --version >> /var/log/snapx-cloud-init.log 2>&1 || true']
+  - [sh, -c, 'echo "snapx cloud-init done $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /var/log/snapx-cloud-init.log']

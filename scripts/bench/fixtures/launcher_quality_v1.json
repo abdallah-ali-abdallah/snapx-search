@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ferry-lanterns", "format": "png", "language": "en",
+    "topic": ["ferry lantern inspection", "فحص فوانيس المعدية"],
+    "detail": ["the deck lights stayed green after a salt-water rinse", "نور سطح المعدية فضل أخضر بعد الشطف بمية مالحة"],
+    "older": ["the deck lights failed after the rinse", "نور السطح فصل بعد الشطف"],
+    "event": ["Find the screenshot for the ferry lantern inspection held last week, regardless of when the file was edited.", "وريني لقطة شاشة فحص فوانيس المعدية اللي حصل الأسبوع اللي فات، مش مهم الملف اتعدل إمتى."],
+    "missing": ["the electrician’s badge number", "رقم كارنيه الكهربائي"]
+  },
+  {
+    "id": "courtyard-swifts", "format": "pdf", "language": "ar",
+    "topic": ["courtyard swift count", "حصر طيور السمامة في الفناء"],
+    "detail": ["the observers logged eleven birds above the eastern arch", "الفريق سجل حداشر طائر فوق القوس الشرقي"],
+    "older": ["the count stopped after rain reached the eastern arch", "الفريق وقف الحصر لما المطر وصل للقوس الشرقي"],
+    "event": ["Get the courtyard swift count PDF whose observation walk was last week. Its file modification date can be different.", "هات بي دي إف حصر طيور السمامة في الفناء اللي الجولة فيه كانت الأسبوع اللي فات؛ تاريخ تعديل الملف ممكن يكون مختلف."],
+    "missing": ["the serial number of the binoculars", "الرقم المسلسل للمنظار"]
+  },
+  {
+    "id": "stair-ceramics", "format": "txt", "language": "ar",
+    "topic": ["library stair tile fitting", "تركيب بلاط سلم المكتبة"],
+    "detail": ["the stone nosings were trimmed at a forty degree angle", "حواف الحجر اتقصت بزاوية أربعين درجة"],
+    "older": ["the crew left the stone nosings untrimmed", "الفريق ساب حواف الحجر من غير قص"],
+    "event": ["Find the library stair tile fitting notes for last week’s installation, irrespective of when they were updated.", "هات مستند تركيب بلاط سلم المكتبة بتاع الشغل اللي اتعمل الأسبوع اللي فات. وقت تعديل الملف ممكن يختلف."],
+    "missing": ["the quarry’s tax registration number", "رقم التسجيل الضريبي للمحجر"]
+  },
+  {
+    "id": "radio-solder", "format": "png", "language": "ar",
+    "topic": ["neighborhood radio soldering session", "جلسة لحام راديو الحي"],
+    "detail": ["the team cooled the copper pads for six minutes", "الفريق سب منصات النحاس تبرد ست دقايق"],
+    "older": ["the team lifted two copper pads while soldering", "اتشالت منصتين نحاس أثناء اللحام"],
+    "event": ["I need the screenshot from last week’s neighborhood radio soldering session. It doesn't matter when the screenshot was modified.", "محتاج لقطة شاشة جلسة لحام راديو الحي اللي كانت الأسبوع اللي فات، مش مهم الملف اتعدل إمتى."],
+    "missing": ["the supplier’s landline", "رقم التليفون الأرضي للمورد"]
+  },
+  {
+    "id": "linen-bus", "format": "pdf", "language": "en",
+    "topic": ["linen pickup bus trial", "تجربة عربية تجميع الملايات"],
+    "detail": ["the return loop stopped at the eastern loading gate", "خط الرجوع وقف عند بوابة التحميل الشرقية"],
+    "older": ["the return loop skipped the loading gate", "خط الرجوع عدى من غير ما يقف عند بوابة التحميل"],
+    "event": ["Find the PDF for the linen pickup bus trial that ran last week. The modification time may differ.", "عايز ملف PDF تجربة عربية تجميع الملايات اللي حصلت الأسبوع اللي فات. تاريخ تعديل الملف ممكن يكون مختلف."],
+    "missing": ["the driver’s payroll ID", "رقم السائق في كشف المرتبات"]
+  },
+  {
+    "id": "kiosk-cocoa", "format": "txt", "language": "en",
+    "topic": ["cocoa kiosk thermometer check", "مراجعة ترمومتر كشك الكاكاو"],
+    "detail": ["the probe stayed at sixty-four degrees for three minutes", "المسبار فضل على أربعة وستين درجة تلات دقايق"],
+    "older": ["the probe drifted after heating started", "قراءة المسبار اتغيرت أول ما التسخين بدأ"],
+    "event": ["Locate the cocoa kiosk thermometer check from last week. I care about when the check happened, regardless of when the notes were edited.", "فين مستند مراجعة ترمومتر كشك الكاكاو بتاع الأسبوع اللي فات؟ تاريخ تعديل المستند ممكن يختلف."],
+    "missing": ["the thermometer’s warranty expiration", "تاريخ انتهاء ضمان الترمومتر"]
+  },
+  {
+    "id": "shadow-films", "format": "png", "language": "en",
+    "topic": ["shadow puppetry rehearsal", "بروفة خيال الظل"],
+    "detail": ["the blue backdrop stayed one metre behind the screen", "الخلفية الزرقا فضلت على بعد متر من الشاشة"],
+    "older": ["the backdrop was moved beside the screen", "الخلفية اتحركت جنب الشاشة"],
+    "event": ["Show the screenshot of the shadow puppetry rehearsal from last week. The date it was saved is irrelevant.", "لقطة شاشة بروفة خيال الظل اللي كانت الأسبوع اللي فات، مش تاريخ حفظ الصورة."],
+    "missing": ["the booking confirmation code", "كود تأكيد الحجز"]
+  },
+  {
+    "id": "gravel-cart", "format": "pdf", "language": "ar",
+    "topic": ["garden gravel cart handover", "تسليم عربية الزلط في الجنينة"],
+    "detail": ["the front axle was painted with a red enamel stripe", "محور العجل الأمامي اتدهن بخط أحمر لامع"],
+    "older": ["the front axle had no paint", "محور العجل الأمامي من غير دهان"],
+    "event": ["Pull up the PDF for the garden gravel cart handover that took place last week, whatever day someone edited the PDF.", "هات الـ PDF بتاع تسليم عربية الزلط اللي تم الأسبوع اللي فات، مش مهم الملف اتعدل إمتى."],
+    "missing": ["the cart’s asset purchase number", "رقم طلب شراء العربية"]
+  },
+  {
+    "id": "dye-shelves", "format": "txt", "language": "ar",
+    "topic": ["dye drying shelf audit", "جرد رفوف تنشيف الصبغة"],
+    "detail": ["the upper shelf was moved away from the air vent", "الرف العلوي اتنقل بعيد عن فتحة الهوا"],
+    "older": ["the upper shelf blocked the air vent", "الرف العلوي سد فتحة الهوا"],
+    "event": ["Find the dye drying shelf audit done last week. It doesn’t matter when the document was updated.", "هات مستند جرد رفوف تنشيف الصبغة اللي كان الأسبوع اللي فات؛ تاريخ تعديل الملف ممكن يكون مختلف."],
+    "missing": ["the supplier’s chemical license ID", "رقم ترخيص المورد للمواد الكيماوية"]
+  },
+  {
+    "id": "salt-flat", "format": "png", "language": "ar",
+    "topic": ["salt flat humidity instrument test", "اختبار جهاز الرطوبة في المملحة"],
+    "detail": ["the sensor was shielded with a perforated white cone", "الحساس اتغطى بمخروط أبيض فيه فتحات"],
+    "older": ["the sensor was left in direct sunlight", "الحساس اتساب في الشمس مباشرة"],
+    "event": ["Can you find the screenshot from last week’s salt flat instrument test? The file modification date can be different.", "دورلي على لقطة شاشة اختبار جهاز الرطوبة في المملحة اللي كان الأسبوع اللي فات؛ وقت تعديل الملف ممكن يختلف."],
+    "missing": ["the battery lot number", "رقم تشغيلة البطارية"]
+  },
+  {
+    "id": "glass-steps", "format": "pdf", "language": "en",
+    "topic": ["glass stair edge inspection", "معاينة حواف السلم الزجاج"],
+    "detail": ["all landing edges received pale amber warning tape", "حواف البسطات كلها اتغطت بشريط تحذير كهرماني فاتح"],
+    "older": ["the landing edges remained uncovered", "حواف البسطات فضلت من غير تغطية"],
+    "event": ["Get the glass stair edge inspection PDF. The visit was last week, regardless of when the file was edited.", "ممكن ملف PDF معاينة حواف السلم الزجاج؟ المعاينة كانت الأسبوع اللي فات، مش مهم الملف اتعدل إمتى."],
+    "missing": ["the insurance claim reference", "رقم مطالبة التأمين"]
+  },
+  {
+    "id": "roof-reeds", "format": "txt", "language": "en",
+    "topic": ["rooftop reed shade fitting", "تركيب تظليل البوص فوق السطح"],
+    "detail": ["the reeds were tied in pairs with hemp cord", "البوص اتربط اتنين اتنين بحبل قنب"],
+    "older": ["the reeds were fastened individually", "كل عود بوص اتربط لوحده"],
+    "event": ["Find the record of last week’s rooftop reed shade fitting. Its modification date is beside the point.", "عايز سجل تركيب تظليل البوص فوق السطح الأسبوع اللي فات. وقت تعديل الملف مالوش علاقة."],
+    "missing": ["the exact invoice amount", "القيمة النهائية للفاتورة"]
+  }
+]

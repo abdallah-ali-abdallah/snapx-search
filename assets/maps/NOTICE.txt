@@ -1,0 +1,11 @@
+The bundled world overview contains OpenStreetMap data, copyright OpenStreetMap contributors,
+licensed under the Open Database License (ODbL): https://www.openstreetmap.org/copyright.
+
+The Shortbread vector tiles were obtained from the VersaTiles OpenStreetMap vector release
+https://download.versatiles.org/osm-vector/osm-vector.20261027.versatiles.
+The bundled world.mbtiles.b64 contains zoom levels 0–4 of that dated release.
+SHA-256 of the base64 file: 5a5a412b7b5cf76a1d2813d53d4319f729880d7564ee0cd14898ed459e4143fe
+
+Optional country map downloads use a pinned dated release from https://download.versatiles.org/;
+the installed MBTiles record the source and version. The Shortbread schema is documented at
+https://shortbread-tiles.org/schema/1.1/. Rendering is local and shows OpenStreetMap attribution.

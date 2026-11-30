@@ -1,0 +1,43 @@
+# Local file playback, demuxing, codecs, conversion, subtitles and macOS output.
+# Keep startup scanning bounded; capture, streaming servers and debug plugins
+# are not part of the file preview runtime.
+coreelements
+gio
+playback
+typefindfunctions
+isomp4
+matroska
+avi
+ogg
+wavparse
+aiff
+flv
+mpegtsdemux
+mpegpsdemux
+libav
+videoconvertscale
+audioconvert
+audioresample
+audiofx
+volume
+autodetect
+osxaudio
+osxvideo
+opengl
+applemedia
+vpx
+vorbis
+opus
+mpg123
+audioparsers
+videoparsersbad
+jpeg
+png
+subparse
+pango
+id3demux
+apetag
+auparse
+rawparse
+videofilter
+pbtypes

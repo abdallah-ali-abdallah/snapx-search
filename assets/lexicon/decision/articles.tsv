@@ -1,0 +1,24 @@
+# lang	id	phrase	mode
+# Articles stripped after a leading command wrapper.
+en	article	the
+en	article	a
+en	article	an
+ar	article	ال	substring
+fr	article	le
+fr	article	la
+fr	article	les
+fr	article	l'
+es	article	el
+es	article	la
+es	article	los
+es	article	las
+pt	article	o
+pt	article	a
+pt	article	os
+pt	article	as
+de	article	der
+de	article	die
+de	article	das
+de	article	den
+de	article	dem
+de	article	des

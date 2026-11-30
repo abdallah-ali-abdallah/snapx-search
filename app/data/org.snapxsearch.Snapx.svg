@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="32" y="32" width="448" height="448" rx="106" fill="#10120D"/>
+  <g fill="#E9FF59">
+    <path d="M149 162h-62v188h62v-23h-36V185h36z M363 162h62v188h-62v-23h36V185h-36z"/>
+    <!-- Keep the cut and trail clear when the icon is downscaled. -->
+    <path d="M236 184h79c31 0 44 14 38 42l-3 13h-49l1-7c1-5-2-7-8-7h-46c-6 0-9 3-10 8-1 5 1 7 7 8l56 9c30 5 39 16 33 41l-2 8H181l4-17h49l-2 8h41c6 0 9-3 10-7 1-5-1-7-7-8l-53-8c-30-5-40-18-34-43l3-12c5-19 22-29 44-28z M178 308h152c-7 14-21 21-38 21h-85c-17 0-28-5-33-15l-40-4z"/>
+  </g>
+</svg>

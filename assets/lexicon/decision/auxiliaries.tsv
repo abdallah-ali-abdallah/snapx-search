@@ -1,0 +1,58 @@
+# lang	id	phrase	mode
+# Auxiliaries used to read negated modification. Optional coverage.
+en	auxiliary	was
+en	auxiliary	were
+en	auxiliary	been
+en	auxiliary	being
+en	auxiliary	has
+en	auxiliary	have
+en	auxiliary	had
+en	auxiliary	did
+en	auxiliary	does
+en	auxiliary	do
+ar	auxiliary	كان	word
+ar	auxiliary	كانت	word
+ar	auxiliary	تم	word
+ar	auxiliary	يتم	word
+ar	auxiliary	بيتم	word
+zh	auxiliary	是
+zh	auxiliary	被
+zh	auxiliary	已
+zh	auxiliary	已经
+es	auxiliary	fue
+es	auxiliary	fueron
+es	auxiliary	ha
+es	auxiliary	han
+es	auxiliary	está
+es	auxiliary	están
+fr	auxiliary	a
+fr	auxiliary	ont
+fr	auxiliary	est
+fr	auxiliary	sont
+fr	auxiliary	été
+pt	auxiliary	foi
+pt	auxiliary	foram
+pt	auxiliary	está
+pt	auxiliary	estão
+de	auxiliary	wurde
+de	auxiliary	wurden
+de	auxiliary	ist
+de	auxiliary	sind
+de	auxiliary	hat
+de	auxiliary	haben
+ru	auxiliary	был
+ru	auxiliary	была
+ru	auxiliary	было
+ru	auxiliary	были
+ru	auxiliary	есть
+hi	auxiliary	था
+hi	auxiliary	थी
+hi	auxiliary	थे
+hi	auxiliary	है
+hi	auxiliary	हैं
+hi	auxiliary	गया
+hi	auxiliary	गई
+bn	auxiliary	ছিল
+bn	auxiliary	ছিলেন
+bn	auxiliary	হয়েছে
+bn	auxiliary	হয়

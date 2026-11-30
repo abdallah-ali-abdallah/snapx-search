@@ -1,0 +1,52 @@
+# lang	id	phrase	mode
+# Leading command verbs. Longest match wins, so "search for" beats "search".
+en	wrapper	find
+en	wrapper	show
+en	wrapper	search for
+en	wrapper	search
+en	wrapper	look for
+en	wrapper	get
+en	wrapper	display
+en	wrapper	list
+ar	wrapper	ابحث
+ar	wrapper	اعرض
+ar	wrapper	هات
+ar	wrapper	وريني
+ar	wrapper	دور على
+ar	wrapper	دورلي على
+ar	wrapper	اعثر على
+ar	wrapper	عرض
+ar	wrapper	أظهر
+zh	wrapper	查找
+zh	wrapper	显示
+zh	wrapper	搜索
+zh	wrapper	找
+zh	wrapper	列出
+es	wrapper	buscar
+es	wrapper	mostrar
+es	wrapper	encontrar
+es	wrapper	listar
+fr	wrapper	chercher
+fr	wrapper	montrer
+fr	wrapper	trouver
+fr	wrapper	afficher
+pt	wrapper	buscar
+pt	wrapper	mostrar
+pt	wrapper	encontrar
+pt	wrapper	listar
+de	wrapper	finden
+de	wrapper	zeigen
+de	wrapper	suchen
+de	wrapper	liste
+ru	wrapper	найти
+ru	wrapper	показать
+ru	wrapper	искать
+ru	wrapper	список
+hi	wrapper	खोजें
+hi	wrapper	दिखाएं
+hi	wrapper	ढूंढें
+hi	wrapper	सूची
+bn	wrapper	খুঁজুন
+bn	wrapper	দেখান
+bn	wrapper	খোঁজ
+bn	wrapper	তালিকা

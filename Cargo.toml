@@ -1,0 +1,86 @@
+[workspace]
+members = ["crates/snapx-ipc", "crates/snapx-config", "crates/snapx-platform-api", "apps/snapx-app", "apps/snapx-gtk"]
+default-members = [".", "apps/snapx-app"]
+resolver = "2"
+
+[package]
+name = "snapx"
+version = "0.1.0"
+edition = "2021"
+autobins = false
+description = "Search your files by what's in them: the engine (indexing, the embedding model, search)."
+license = "MIT"
+rust-version = "1.97.1"
+
+[features]
+# The model linked into this process (llama.cpp). Off: embeddings come from `SNAPX_EMBED_URL` only, and the engine
+# needs neither the Vendor/llama build nor the GGUF files.
+default = ["native"]
+native = ["snapx-config/native"]
+native_ocr = ["dep:ort", "dep:ndarray"]
+# Compatibility spelling for older build commands; EPUB extraction is always native now.
+native_epub = []
+
+[lib]
+name = "snapx"
+path = "src/lib.rs"
+
+[[bin]]
+name = "snapx-ocr-line-experimental"
+path = "src/bin/snapx-ocr-line-experimental.rs"
+required-features = ["native_ocr"]
+
+[dependencies]
+snapx-ipc = { path = "crates/snapx-ipc" }
+snapx-config = { path = "crates/snapx-config" }
+snapx-platform-api = { path = "crates/snapx-platform-api" }
+anyhow = "1"
+ort = { version = "=2.0.0-rc.9", default-features = false, features = ["load-dynamic", "ndarray"], optional = true }
+ndarray = { version = "0.16", optional = true }
+base64 = "0.22"
+half = "2"
+libc = "0.2"
+regex = "1"
+rusqlite = { version = "0.35", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+sha2 = "0.10"
+unicode-general-category = "1"
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+ureq = { version = "2", default-features = false, features = ["json", "tls"] }
+tungstenite = { version = "0.29", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+webpki-roots = "0.26"
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+emojis = "0.7"
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "pnm", "gif", "webp", "bmp", "tiff"] }
+kamadak-exif = "0.6.2"
+osmpbfreader = "0.19.1"
+flate2 = "1"
+protobuf = "3.7.2"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+quick-xml = { version = "0.41", features = ["encoding"] }
+html5ever = "0.40"
+percent-encoding = "2"
+roots = "0.0.8"
+
+# FSEvents bindings for the macOS index watcher. Linux keeps inotify; other
+# platforms keep the bounded rescan fallback.
+[target.'cfg(target_os = "macos")'.dependencies]
+fsevent-sys = "4.1.0"
+
+[build-dependencies]
+cc = "1"
+
+[dev-dependencies]
+rusqlite = { version = "0.35", features = ["trace"] }
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

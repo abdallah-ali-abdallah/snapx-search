@@ -1,0 +1,59 @@
+# lang	id	phrase	mode
+# Content-date markers, used to refuse a file-modification filter when a date
+# describes what the document says rather than when it changed.
+en	content	about
+en	content	mentioning
+en	content	mentions
+en	content	describes
+en	content	describing
+en	content	events
+en	content	dated
+en	content	reporting
+ar	content	عن	word
+ar	content	يتحدث	word
+ar	content	تتحدث	word
+ar	content	بيتكلم	word
+ar	content	بتتكلم	word
+ar	content	أحداث	word
+ar	content	بتاريخ	word
+ar	content	بخصوص	word
+zh	content	关于
+zh	content	描述
+zh	content	事件
+zh	content	日期
+es	content	sobre
+es	content	menciona
+es	content	describe
+es	content	eventos
+es	content	fechado
+fr	content	à propos
+fr	content	mentionne
+fr	content	décrit
+fr	content	événements
+fr	content	daté
+pt	content	sobre
+pt	content	menciona
+pt	content	descreve
+pt	content	eventos
+pt	content	datado
+de	content	über
+de	content	erwähnt
+de	content	beschreibt
+de	content	ereignisse
+de	content	datiert
+ru	content	о
+ru	content	про
+ru	content	упоминает
+ru	content	описывает
+ru	content	события
+ru	content	датирован
+hi	content	के बारे में
+hi	content	उल्लेख
+hi	content	वर्णन
+hi	content	घटनाएं
+hi	content	दिनांकित
+bn	content	সম্পর্কে
+bn	content	উল্লেখ
+bn	content	বর্ণনা
+bn	content	ঘটনা
+bn	content	তারিখযুক্ত

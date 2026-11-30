@@ -1,0 +1,130 @@
+#cloud-config
+# Snapx validation VM: Ubuntu 24.04 LTS cloud image + GNOME on Wayland.
+#
+# TODO(validate): the Ubuntu cloud image has main+restricted+universe enabled by
+# default on current releases, but if `apt-cache policy wtype` shows no candidate
+# the runcmd below adds `universe` to the deb822 sources. Verify with:
+#   apt-cache policy wtype ydotool grim wl-clipboard gnome-screenshot
+#
+# TODO(validate): GNOME's display manager is `gdm3` and its config path is
+# /etc/gdm3/custom.conf on Ubuntu (the Fedora-style /etc/gdm path is also
+# written for safety). Verify with: dpkg -L gdm3 | grep custom.conf
+#
+# TODO(validate): `ubuntu-desktop-minimal` is the smallest GNOME metapackage; if
+# it changes, `ubuntu-desktop` is the fallback. The lane deliberately does not
+# preinstall Snap apps; the Stage 7 check is that Snap-installed apps appear in
+# the catalog only when their .desktop files exist.
+hostname: snapx-ubuntu-gnome
+preserve_hostname: false
+manage_etc_hosts: true
+timezone: UTC
+
+users:
+  - name: test
+    gecos: Snapx validation user
+    groups: [sudo, input, video, render]
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: snapx
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: false
+package_upgrade: false
+
+packages:
+  - python3
+  - jq
+  - curl
+  - dbus
+  - dbus-user-session
+
+write_files:
+  - path: /etc/gdm3/custom.conf
+    permissions: '0644'
+    content: |
+      [daemon]
+      WaylandEnable=true
+      AutomaticLoginEnable=True
+      AutomaticLogin=test
+
+  - path: /etc/gdm/custom.conf
+    permissions: '0644'
+    content: |
+      [daemon]
+      WaylandEnable=true
+      AutomaticLoginEnable=True
+      AutomaticLogin=test
+
+  - path: /etc/modules-load.d/60-snapx-uinput.conf
+    permissions: '0644'
+    content: |
+      uinput
+
+  - path: /etc/udev/rules.d/60-snapx-uinput.rules
+    permissions: '0644'
+    content: |
+      KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", TAG+="uaccess"
+
+  - path: /usr/local/bin/snapx-session-watch
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      i=0
+      while [ "$i" -lt 1440 ]; do
+          if [ -x /var/lib/snapx-test/session-test.sh ]; then
+              exec /var/lib/snapx-test/session-test.sh
+          fi
+          i=$((i + 1))
+          sleep 5
+      done
+      echo "snapx-session-watch: harness never appeared under /var/lib/snapx-test" >&2
+      exit 1
+
+  - path: /home/test/.config/systemd/user/snapx-session-watch.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=Snapx real-session validation watcher
+      After=graphical-session.target
+      PartOf=graphical-session.target
+
+      [Service]
+      Type=simple
+      ExecStart=/usr/local/bin/snapx-session-watch
+      TimeoutStartSec=infinity
+      Restart=no
+
+      [Install]
+      WantedBy=default.target
+
+  - path: /home/test/.config/gnome-initial-setup-done
+    permissions: '0644'
+    content: |
+      yes
+
+  - path: /var/lib/gdm3/.config/gnome-initial-setup-done
+    permissions: '0644'
+    content: |
+      yes
+
+runcmd:
+  - [sh, -c, 'echo "snapx cloud-init start $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /var/log/snapx-cloud-init.log']
+  - [systemctl, mask, --now, sleep.target, suspend.target, hibernate.target, hybrid-sleep.target]
+  - [systemctl, set-default, graphical.target]
+  - [modprobe, uinput]
+  - [udevadm, control, --reload-rules]
+  - [udevadm, trigger, --name-match=uinput]
+  # universe carries wtype/ydotool/grim on Ubuntu 24.04.
+  - [sh, -c, 'if ! grep -qs "universe" /etc/apt/sources.list.d/ubuntu.sources; then sed -i -E "/^Components:/s/$/ universe/" /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true; fi']
+  - [sh, -c, 'export DEBIAN_FRONTEND=noninteractive; apt-get update >>/var/log/snapx-cloud-init.log 2>&1']
+  - [sh, -c, 'echo "gdm3 shared/default-x-display-manager select gdm3" | debconf-set-selections; echo "sddm shared/default-x-display-manager select gdm3" | debconf-set-selections']
+  - [sh, -c, 'export DEBIAN_FRONTEND=noninteractive; apt-get install -y ubuntu-desktop-minimal >>/var/log/snapx-cloud-init.log 2>&1 || apt-get install -y ubuntu-desktop >>/var/log/snapx-cloud-init.log 2>&1 || echo "TODO(validate): GNOME metapackage install failed" >>/var/log/snapx-cloud-init.log']
+  - [sh, -c, 'export DEBIAN_FRONTEND=noninteractive; for pkg in wtype ydotool grim wl-clipboard gnome-screenshot; do apt-get install -y "$pkg" >>/var/log/snapx-cloud-init.log 2>&1 || echo "TODO(validate): Ubuntu package missing: $pkg" >>/var/log/snapx-cloud-init.log; done']
+  - [sh, -c, 'systemctl disable sddm >/dev/null 2>&1 || true; systemctl enable gdm3']
+  - [sh, -c, 'install -d -m 0777 /var/lib/snapx-test /var/lib/snapx-test/screenshots']
+  - [sh, -c, 'install -d -o test -g test /home/test/.config/systemd/user/default.target.wants && ln -sf ../snapx-session-watch.service /home/test/.config/systemd/user/default.target.wants/snapx-session-watch.service && chown -R test:test /home/test/.config']
+  - [sh, -c, 'ls -l /usr/share/wayland-sessions/ >> /var/log/snapx-cloud-init.log 2>&1 || true; dpkg -l gdm3 >> /var/log/snapx-cloud-init.log 2>&1 || true']
+  - [sh, -c, 'echo "snapx cloud-init done $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /var/log/snapx-cloud-init.log']

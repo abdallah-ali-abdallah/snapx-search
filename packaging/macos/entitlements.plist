@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Hardened-runtime entitlements for Snapx.app.
+
+  This list is intentionally empty. The engine, GTK shell and llama.cpp are
+  native code; none of them needs JIT, unsigned executable memory, DYLD
+  environment overrides, library validation bypass, or an automation/device
+  entitlement.
+
+  In particular do not add com.apple.security.cs.disable-library-validation.
+  Every nested dylib and helper is re-signed with the same Developer ID in
+  scripts/package/macos/sign.sh, so library validation is satisfied without
+  weakening the process. If a future provider genuinely needs an entitlement,
+  add it here with a comment naming the provider, the API that requires it,
+  and the test that proves the need.
+-->
+<plist version="1.0">
+<dict/>
+</plist>

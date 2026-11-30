@@ -1,0 +1,130 @@
+# lang	id	phrase
+# Canonical period phrases. Arabic carries Modern Standard and Egyptian forms.
+en	today	today
+en	yesterday	yesterday
+en	rolling_7_days	last 7 days
+en	rolling_7_days	past 7 days
+en	rolling_7_days	last seven days
+en	rolling_7_days	past seven days
+en	previous_calendar_week	last week
+en	previous_calendar_week	previous week
+en	previous_calendar_month	last month
+en	previous_calendar_month	previous month
+en	previous_calendar_year	last year
+en	previous_calendar_year	previous year
+
+ar	today	اليوم
+ar	today	النهارده
+ar	today	النهاردة
+ar	yesterday	أمس
+ar	yesterday	امس
+ar	yesterday	امبارح
+ar	yesterday	إمبارح
+ar	yesterday	البارحة
+ar	rolling_7_days	آخر ٧ أيام
+ar	rolling_7_days	اخر ٧ ايام
+ar	rolling_7_days	آخر 7 أيام
+ar	rolling_7_days	اخر 7 ايام
+ar	rolling_7_days	آخر سبعة أيام
+ar	rolling_7_days	اخر سبع ايام
+ar	previous_calendar_week	الأسبوع الماضي
+ar	previous_calendar_week	الاسبوع الماضي
+ar	previous_calendar_week	الأسبوع اللي فات
+ar	previous_calendar_week	الاسبوع اللي فات
+ar	previous_calendar_month	الشهر الماضي
+ar	previous_calendar_month	الشهر اللي فات
+ar	previous_calendar_year	السنة الماضية
+ar	previous_calendar_year	السنة اللي فاتت
+ar	previous_calendar_year	السنه اللي فاتت
+ar	previous_calendar_year	العام الماضي
+
+zh	today	今天
+zh	yesterday	昨天
+zh	rolling_7_days	最近7天
+zh	rolling_7_days	过去7天
+zh	rolling_7_days	最近七天
+zh	previous_calendar_week	上周
+zh	previous_calendar_week	上个星期
+zh	previous_calendar_month	上个月
+zh	previous_calendar_month	上月
+zh	previous_calendar_year	去年
+zh	previous_calendar_year	上一年
+
+es	today	hoy
+es	yesterday	ayer
+es	rolling_7_days	últimos 7 días
+es	rolling_7_days	últimos siete días
+es	previous_calendar_week	la semana pasada
+es	previous_calendar_week	semana pasada
+es	previous_calendar_month	el mes pasado
+es	previous_calendar_month	mes pasado
+es	previous_calendar_year	el año pasado
+es	previous_calendar_year	año pasado
+
+fr	today	aujourd'hui
+fr	yesterday	hier
+fr	rolling_7_days	ces 7 derniers jours
+fr	rolling_7_days	les 7 derniers jours
+fr	rolling_7_days	sept derniers jours
+fr	previous_calendar_week	la semaine dernière
+fr	previous_calendar_week	semaine dernière
+fr	previous_calendar_week	semaine passée
+fr	previous_calendar_month	le mois dernier
+fr	previous_calendar_month	mois dernier
+fr	previous_calendar_year	l'année dernière
+fr	previous_calendar_year	année dernière
+
+pt	today	hoje
+pt	yesterday	ontem
+pt	rolling_7_days	últimos 7 dias
+pt	rolling_7_days	últimos sete dias
+pt	previous_calendar_week	semana passada
+pt	previous_calendar_week	última semana
+pt	previous_calendar_month	mês passado
+pt	previous_calendar_month	último mês
+pt	previous_calendar_year	ano passado
+pt	previous_calendar_year	último ano
+
+de	today	heute
+de	yesterday	gestern
+de	rolling_7_days	letzte 7 tage
+de	rolling_7_days	vergangene 7 tage
+de	rolling_7_days	letzten sieben tage
+de	previous_calendar_week	letzte woche
+de	previous_calendar_week	vergangene woche
+de	previous_calendar_month	letzten monat
+de	previous_calendar_month	vergangener monat
+de	previous_calendar_year	letztes jahr
+de	previous_calendar_year	vergangenes jahr
+
+ru	today	сегодня
+ru	yesterday	вчера
+ru	rolling_7_days	последние 7 дней
+ru	rolling_7_days	за последние семь дней
+ru	previous_calendar_week	на прошлой неделе
+ru	previous_calendar_week	прошлая неделя
+ru	previous_calendar_month	в прошлом месяце
+ru	previous_calendar_month	прошлый месяц
+ru	previous_calendar_year	в прошлом году
+ru	previous_calendar_year	прошлый год
+
+hi	today	आज
+hi	yesterday	बीता कल
+hi	yesterday	गुज़रा कल
+hi	yesterday	कल
+hi	rolling_7_days	पिछले 7 दिन
+hi	rolling_7_days	पिछले सात दिन
+hi	previous_calendar_week	पिछले सप्ताह
+hi	previous_calendar_week	पिछले हफ्ते
+hi	previous_calendar_month	पिछले महीने
+hi	previous_calendar_year	पिछले साल
+
+bn	today	আজ
+bn	yesterday	গতকাল
+bn	rolling_7_days	গত ৭ দিন
+bn	rolling_7_days	গত সাত দিন
+bn	previous_calendar_week	গত সপ্তাহে
+bn	previous_calendar_week	গত সপ্তাহ
+bn	previous_calendar_month	গত মাসে
+bn	previous_calendar_year	গত বছরে
+bn	previous_calendar_year	গত বছর

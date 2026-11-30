@@ -1,0 +1,33 @@
+/* The native launcher and the GTK panel share one outline. GTK's Linux
+ * shadow margin would leave an extra strip of native material around it. */
+window.quick-window,
+window.quick-window.background {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+window.quick-window .panel {
+    margin: 0;
+    box-shadow: none;
+}
+
+/* Let the window's glass show through preview cards. Actual image/video
+ * content keeps its own colors; only the surrounding surface is tinted. */
+window.quick-window .preview-media,
+window.quick-window .network-summary {
+    background: alpha(@sx_ink, 0.035);
+}
+
+/* GDK's macOS IOSurface backing retessellates opaque and transparent tiles
+ * as scrolling/content changes. Reused tiles can retain an old texture crop
+ * when they fall outside the current damage region. Keep a transparent root
+ * render node so that layout stays stable instead. This near-unit opacity
+ * does not visibly dim controls or media at 8-bit color precision. */
+window.quick-window .panel,
+window.snapx-settings-dialog .snapx-settings-window,
+window.snapx-settings-dialog .snapx-settings-header,
+window#snapx-setup-wizard .snapx-setup-content {
+    opacity: 0.9999;
+}

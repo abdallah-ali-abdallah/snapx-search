@@ -1,0 +1,21 @@
+{
+  "version": 8,
+  "name": "Snapx offline Shortbread",
+  "sources": {
+    "offline": { "type": "vector", "tiles": ["file:///nonexistent/{z}/{x}/{y}.pbf"], "minzoom": 0, "maxzoom": 14 }
+  },
+  "layers": [
+    { "id": "background", "type": "background", "paint": { "background-color": "@background@" } },
+    { "id": "land", "type": "fill", "source": "offline", "source-layer": "land", "paint": { "fill-color": "@land@" } },
+    { "id": "landuse", "type": "fill", "source": "offline", "source-layer": "landuse", "paint": { "fill-color": "@landuse@", "fill-opacity": 0.65 } },
+    { "id": "ocean", "type": "fill", "source": "offline", "source-layer": "ocean", "paint": { "fill-color": "@water@" } },
+    { "id": "water", "type": "fill", "source": "offline", "source-layer": "water_polygons", "paint": { "fill-color": "@water@" } },
+    { "id": "waterways", "type": "line", "source": "offline", "source-layer": "water_lines", "paint": { "line-color": "@water@", "line-width": 1.4 } },
+    { "id": "boundaries", "type": "line", "source": "offline", "source-layer": "boundaries", "paint": { "line-color": "@boundary@", "line-width": 0.8 } },
+    { "id": "buildings", "type": "fill", "source": "offline", "source-layer": "buildings", "minzoom": 13, "paint": { "fill-color": "@building@" } },
+    { "id": "roads", "type": "line", "source": "offline", "source-layer": "streets", "paint": { "line-color": "@road@", "line-width": 1.3 } },
+    { "id": "country-labels", "type": "symbol", "source": "offline", "source-layer": "boundary_labels", "layout": { "text-field": ["get", "name"], "text-font": ["Noto Sans", "Noto Sans Arabic", "sans-serif"], "text-size": 13 }, "paint": { "text-color": "@text@" } },
+    { "id": "place-labels", "type": "symbol", "source": "offline", "source-layer": "place_labels", "layout": { "text-field": ["get", "name"], "text-font": ["Noto Sans", "Noto Sans Arabic", "sans-serif"], "text-size": 12 }, "paint": { "text-color": "@text@" } },
+    { "id": "road-labels", "type": "symbol", "source": "offline", "source-layer": "street_labels", "minzoom": 12, "layout": { "text-field": ["get", "name"], "text-font": ["Noto Sans", "Noto Sans Arabic", "sans-serif"], "text-size": 10 }, "paint": { "text-color": "@text@" } }
+  ]
+}

@@ -1,0 +1,11 @@
+# Outputs of building the package recipes in place.
+arch/src/
+arch/pkg/
+arch/*.pkg.tar.*
+debian/.debhelper/
+debian/cargo-home/
+debian/debhelper-build-stamp
+debian/files
+debian/snapx/
+debian/tmp/
+debian/*.substvars

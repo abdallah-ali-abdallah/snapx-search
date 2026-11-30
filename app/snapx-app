@@ -1,0 +1,5 @@
+#!/bin/sh
+# Compatibility entry point for the retired Python desktop. All UI now runs in Rust.
+set -eu
+here=$(dirname "$(readlink -f "$0")")
+exec "$here/snapx-quick" "$@"

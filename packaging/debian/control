@@ -1,0 +1,36 @@
+Source: snapx
+Section: utils
+Priority: optional
+Maintainer: Snapx maintainers <snapx@example.invalid>
+Build-Depends: debhelper-compat (= 13),
+ cargo,
+ rustc,
+ cmake,
+ ninja-build,
+ pkg-config,
+ libgtk-4-dev,
+ libshumate-dev,
+ patchelf,
+ git,
+ rsync,
+ desktop-file-utils,
+ binutils,
+ unzip,
+ zip,
+ libarchive-tools,
+ libvips-tools,
+ libheif-plugin-libde265,
+ ffmpeg,
+ poppler-utils
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/topics/snapx-search
+
+Package: snapx
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: ffmpeg, poppler-utils, libheif-plugin-libde265, libvips-tools, hicolor-icon-theme
+Description: search your files by what's in them
+ Snapx searches indexed files by their contents: documents, scans, screenshots, photos,
+ recordings, and code. This package builds the GTK4 launcher, the snapx CLI and the pinned
+ llama.cpp embedding runtime. Index and settings live per user; the package installs under /usr.

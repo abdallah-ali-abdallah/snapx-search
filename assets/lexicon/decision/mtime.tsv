@@ -1,0 +1,30 @@
+# lang	id	phrase	mode
+# Names of the file-modification timestamp itself. Paired with a "different"
+# phrase, these mean the user explicitly allows a different file date.
+en	mtime	modification date
+en	mtime	modification time
+en	mtime	file modification date
+en	mtime	file modification time
+en	mtime	date modified
+en	mtime	time modified
+ar	mtime	تاريخ تعديل الملف
+ar	mtime	وقت تعديل الملف
+ar	mtime	تاريخ التعديل
+ar	mtime	وقت التعديل
+zh	mtime	修改日期
+zh	mtime	修改时间
+es	mtime	fecha de modificación
+es	mtime	hora de modificación
+fr	mtime	date de modification
+fr	mtime	heure de modification
+pt	mtime	data de modificação
+pt	mtime	hora de modificação
+de	mtime	änderungsdatum
+de	mtime	änderungszeit
+de	mtime	dateiänderungsdatum
+ru	mtime	дата изменения
+ru	mtime	время изменения
+hi	mtime	संशोधन तिथि
+hi	mtime	संशोधन समय
+bn	mtime	পরিবর্তনের তারিখ
+bn	mtime	পরিবর্তনের সময়

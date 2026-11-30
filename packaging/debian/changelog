@@ -1,0 +1,5 @@
+snapx (0.1.0) unstable; urgency=medium
+
+  * Initial Debian packaging: GTK4 launcher, CLI, and pinned llama.cpp runtime.
+
+ -- Snapx maintainers <snapx@example.invalid>  Sun, 22 Nov 2026 00:00:00 +0000

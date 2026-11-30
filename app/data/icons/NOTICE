@@ -1,0 +1,21 @@
+Snapx bundled symbolic icons
+================================
+
+Most files in Snapx/scalable are derived from the GNOME Adwaita icon theme
+(adwaita-icon-theme 51.0), used under the GNU Lesser General Public License
+version 3 or the Creative Commons Attribution-ShareAlike 3.0 license. The
+license texts are COPYING_LGPL and COPYING_CCBYSA3 in this directory.
+
+The following files are original Snapx artwork released under the same
+license as the rest of Snapx (MIT):
+  application-pdf-symbolic.svg
+  dialog-question-symbolic.svg
+  emblem-symbolic-link-symbolic.svg
+  network-server-symbolic.svg
+  network-workgroup-symbolic.svg
+  preferences-system-performance-symbolic.svg
+  text-x-script-symbolic.svg
+  utilities-system-monitor-symbolic.svg
+
+These icons are only the subset the launcher references. They are bundled so a
+clean Mac does not need a system icon theme installed.

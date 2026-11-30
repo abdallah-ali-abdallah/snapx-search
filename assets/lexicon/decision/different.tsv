@@ -1,0 +1,27 @@
+# lang	id	phrase	mode
+# Phrases meaning the file-modification timestamp may differ from the event date.
+en	different	can be different
+en	different	may be different
+en	different	could be different
+en	different	does not matter
+en	different	doesn't matter
+ar	different	ممكن يكون مختلف
+ar	different	ممكن يختلف
+ar	different	مش مهم
+ar	different	لا يهم
+zh	different	可能不同
+zh	different	不一样也可以
+es	different	puede ser diferente
+es	different	no importa
+fr	different	peut être différent
+fr	different	peu importe
+pt	different	pode ser diferente
+pt	different	não importa
+de	different	kann anders sein
+de	different	egal
+ru	different	может отличаться
+ru	different	неважно
+hi	different	अलग हो सकता है
+hi	different	कोई फर्क नहीं
+bn	different	ভিন্ন হতে পারে
+bn	different	কোনো ব্যাপার না

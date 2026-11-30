@@ -1,0 +1,157 @@
+# Snapx — im Handumdrehen finden
+
+<img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+
+[English](README.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+
+**Von einem Satz, an den du dich erinnerst, direkt zur passenden Seite, zum Foto oder zur Stelle in einer Aufnahme.**
+
+[Installieren](#install) · [So funktioniert die Suche](#architecture) · [Launcher-Befehle](#commands) · [Werkzeuge vergleichen](#compare)
+
+Snapx ist eine quelloffene Desktop-Suche mit tastaturgesteuertem App-Starter für Linux und macOS. Beschreibe, woran du dich erinnerst, suche nach einem genauen Wortlaut oder gib einen Dateinamen ein. Snapx durchsucht die von dir ausgewählten Ordner, einschließlich der Inhalte von Dokumenten, Scans, Screenshots, Fotos, Audio- und Videodateien.
+
+<p align="center"><img src="assets/brand/document-search.png" width="850" alt="Snapx öffnet Seite zwei eines fiktiven Gewächshaushandbuchs und markiert die gefundenen Wörter."></p>
+
+## Suche ausprobieren
+
+| Eingabe | Was Snapx finden kann |
+| --- | --- |
+| `wie man die Zeitschaltuhr im Gewächshaus zurücksetzt` | Eine passende Stelle im Handbuch mit der zugehörigen PDF-Seite in der Vorschau |
+| `DEMO-014` | Eine genaue Kennung in einem Dokument oder im erkannten Text eines Scans |
+| `ein gelbes Fahrrad neben einer Ziegelmauer` | Ein passendes Foto anhand seines Bildinhalts |
+| `Klaviermusik gefolgt von Applaus` | Einen passenden Abschnitt in einer Aufnahme, mit Wiedergabe nahe der Fundstelle |
+
+Suche nach Bedeutung oder Stichwörtern und filtere nach Dateityp. Verwende `code:` für ausgewählte Quellcodeordner und `note:` für eingerichtete Obsidian- und Joplin-Quellen. Der App-Starter öffnet installierte Anwendungen und bietet einen durchsuchbaren Zwischenablageverlauf. Agenten können mit `snapx mcp` dieselben konfigurierten Ordner über lokale Standardein- und -ausgabe durchsuchen. Den Zugriff verwaltest du in den Einstellungen unter **MCP & Codierung Agenten**.
+
+<a id="install"></a>
+
+## Aus dem Quellcode installieren
+
+Lade den Quellcode über **Code → Download ZIP** herunter. Entpacke das Archiv und öffne ein Terminal im Ordner mit dem Makefile. Alternativ kannst du die HTTPS-Adresse im Menü **Code** kopieren und das Repository klonen.
+
+Führe die Befehle im Hauptverzeichnis deiner Arbeitskopie aus. Installiere Rust über rustup, damit die in [rust-toolchain.toml](rust-toolchain.toml) festgelegte Version ausgewählt wird.
+
+### Linux
+
+Installiere unter Debian und Ubuntu die folgenden Build-Werkzeuge und Desktop-Abhängigkeiten. Verwende unter anderen Distributionen die entsprechenden Pakete.
+
+```sh
+sudo apt install build-essential git cmake ninja-build pkg-config libgtk-4-dev libshumate-dev \
+  ffmpeg poppler-utils unzip catdoc libvips-tools libarchive-tools
+scripts/build-llama.sh
+make install
+```
+
+### macOS 13+ mit Apple Silicon
+
+Installiere die Xcode Command Line Tools, CMake, Ninja, pkg-config und conda (Miniconda oder Anaconda). Führe dann folgende Befehle aus.
+
+```sh
+make macos-gtk
+scripts/build-llama.sh
+make install
+```
+
+Wähle beim ersten Start im Einrichtungsassistenten die gewünschten Ordner und Funktionen aus und lass Snapx deine Dateien indizieren. Bei der Einrichtung können Modelle und Hilfsprogramme heruntergeladen werden. Öffne **Snapx** unter Linux über das Anwendungsmenü. Unter macOS wird **Snapx.app** in `~/Applications` installiert. Mit `make uninstall` entfernst du die Anwendung und behältst Einstellungen und Index.
+
+Installiere für OCR und Gesichtsindexierung zuerst [uv](https://docs.astral.sh/uv/getting-started/installation/) und aktiviere die Funktionen im Einrichtungsassistenten. Unter Debian und Ubuntu ermöglichen `libgtk-4-media-gstreamer` und `gstreamer1.0-libav` die Medienwiedergabe in der App.
+
+<a id="architecture"></a>
+
+## So funktioniert die Suche
+
+```mermaid
+flowchart TB
+  subgraph indexing["Ausgewählte Ordner indexieren"]
+    F["Geänderte Dateien lesen"] --> E["Text, OCR, Seiten und Mediensegmente"]
+    E --> V["EmbeddingGemma 2 über llama.cpp"]
+    E --> I[("SQLite-Volltext und Vektoren")]
+    V --> I
+    E -.-> D["YuNet und SFace"]
+    D --> G[("Lokale Gesichtsgruppen")]
+  end
+  subgraph search["Während der Eingabe"]
+    Q["Launcher oder CLI"] --> P["Befehlsanbieter"]
+    Q --> H["Dateianfrage und Filter"]
+    API["MCP"] --> H
+    H -.-> VQ["Anfragevektor berechnen oder wiederverwenden"]
+    VQ --> R
+    Q -.-> FQ["Gesichtssuche"]
+    FQ --> FH["Passende Gesichter"]
+    H -.-> M["Optionales Entscheidungsmodell"]
+    H --> R["Treffer ordnen und Fundstellen ermitteln"]
+    M -.-> R
+    R --> O["Ergebnis, Vorschau oder Aktion"]
+    P --> O
+    FH --> O
+  end
+  I --> R
+  G --> FH
+```
+
+**Einmal indexieren, mehrfach suchen.** Snapx verarbeitet neue und geänderte Dateien. Beim Verschieben einer unveränderten Datei aktualisiert es den Pfad. SQLite FTS5 indexiert Namen und Text einschließlich OCR. EmbeddingGemma 2 erzeugt Vektoren für Textstellen, Bilder, Videoframes und Audiosegmente, die sich mit Text oder einem Bild finden lassen. Seitenzahl, Codezeile oder Zeitposition bleiben beim Treffer erhalten.
+
+**Der passende Weg für jede Eingabe.** Eine Rechnung geht direkt an den Rechner. Bei der Dateisuche wendet Snapx Filter an, kombiniert Wort- und Vektortreffer und verwendet passende Anfragevektoren und Index-Snapshots erneut. Ist ein Entscheidungsmodell wie D3 Lite aktiviert, kann es Absichten erkennen oder Treffer verfeinern. Im ausgewogenen Modus bleiben abgeleitete Filter Vorschläge, damit mögliche Treffer erhalten bleiben.
+
+**Personen lokal finden.** Bei aktivierter Gesichtsindexierung erkennt YuNet Gesichter, SFace erzeugt Merkmalsvektoren aus ausgerichteten Bildausschnitten. Snapx gruppiert ähnliche Gesichter in einem eigenen lokalen Index. Gib einer Gruppe einen Namen oder suche mit einem Gesichtsbild nach Fotos, Dokumentseiten und Videoframes.
+
+## Datenschutz
+
+Mit lokalen Modellen laufen Indizierung und Suche auf deinem Gerät. Snapx erfordert kein Konto und erfasst keine Telemetriedaten. Ein Embedding-Server in deinem privaten Netzwerk empfängt die Suchanfragen und Dateiinhalte, die er verarbeitet. Ein entsprechend konfiguriertes externes Entscheidungsmodell kann Suchanfragen und Auszüge aus dem Index erhalten. Verbundene MCP-Clients können Ergebnisse an ihre eigenen Anbieter senden.
+
+Börsenkurse, Wechselkurse und Webkürzel greifen bei einer entsprechenden Anfrage auf ihre Onlinedienste zu.
+
+<a id="commands"></a>
+
+## Schnellsuche und Befehle
+
+Für Launcher-Befehle beginne unter **Alle**. Suche nach Dateinamen oder Inhalt, füge ein Bild ein oder öffne einen Pfad wie `~/Documents/`. Kategorien und Dateifilter grenzen nach Typ, Endung, Ordner, Größe oder Datum ein. Ein Ausdruck wie `PDFs modified last week` beschreibt Dateifilter. Wähle ein Ergebnis für Vorschau und Aktionen. Die Eingabetaste öffnet oder kopiert das Ergebnis beziehungsweise führt die Aktion aus.
+
+<p align="center"><img src="assets/brand/quick-search.png" width="780" alt="Der Snapx-Launcher berechnet unter Linux einen per Tastatur eingegebenen Ausdruck."></p>
+
+| Eingabe | Funktion |
+| --- | --- |
+| `code: retry` · `note: meeting` · `notes:` · `nt:` | Durchsucht indizierten Quellcode oder eingerichtete Obsidian- und Joplin-Quellen. Die Kategorien Notizen und Code bieten dieselben Suchbereiche. |
+| `location: Cairo` · `photos-in:` · `photos in:` · `موقع:` · `الموقع:` · `صور-في:` · `صور في:` | Findet Orte oder Fotos mit GPS-Daten. Gib nach dem Präfix einen Ort an. Foto-Suchphrasen akzeptieren auch ein Leerzeichen vor dem Ort. |
+| `tm: Cairo` · `time: Europe/London` · `tm` · `time` | Zeigt die aktuelle Uhrzeit für eine Stadt, Region oder IANA-Zeitzone. Die Eingabetaste kopiert sie. |
+| `2 + 2` · `= 10 / 2` · `calc 10 / 2` · `5 km to miles` · `10 USD to EUR` · `base 255 to hex` · `graph x^2 - 4 = 0` · `z = x^2 + y^2` | Rechnet, konvertiert Einheiten, Währungen und Ganzzahlbasen und zeichnet 2D-Kurven oder 3D-Flächen. Gib den Ausdruck direkt, mit einem Gleichheitszeichen oder mit `calc` und Leerzeichen ein. Währungsumrechnung benötigt verfügbare Kurse. |
+| `cpu:` · `ram:` · `disk:` · `net:` | Zeigt CPU-, Speicher-, Datenträger- und Netzwerknutzung. macOS zeigt sichtbare TCP-/UDP-Verbindungen und aktuelle Datenraten. Unter Linux erfordern Datenraten pro Prozess NetHogs und Mitschnittberechtigungen. |
+| `kill` · `kill:ram` · `kill:cpu` · `kill example-app` · `kill 1234` | Sucht Prozesse nach Name oder PID oder sortiert nach RAM oder CPU. Nach `kill` und einem Leerzeichen oder Doppelpunkt funktionieren `ram`, `--ram`, `-r` beziehungsweise `cpu`, `--cpu`, `-c`. Das Aktivieren einer Beenden-Zeile sendet SIGTERM. |
+| `docker: web` · `dk:` · `podman: web` · `pd:` | Listet laufende Container und filtert bei Bedarf nach Name, Image oder ID. Aktiviere Docker oder Podman getrennt unter Einstellungen → Container. Snapx benötigt das jeweilige CLI und die laufende Engine. Die Vorschau zeigt Status, Ports und verfügbare CPU-/RAM-Werte. Die Aktionen zeigen Logs, öffnen eine Shell, stoppen den Container oder starten ihn neu. |
+| `stocks: AAPL` · `stock: US:AAPL` · `st: NASDAQ:AAPL 1W` · `st: gold` | Sucht Aktien, Indizes und Spotmetalle. Verwende ein Kürzel, `VENUE:TICKER` für einen Handelsplatz oder `COUNTRY:TICKER` zur Eingrenzung nach Land. Der Chart zeigt Kurse und prozentuale Änderungen, soweit Marktdaten verfügbar sind. Zeiträume sind `1D` / `day` / `today`, `1W` / `week` / `weekly` und `1M` / `month` / `monthly`. |
+| `:smile` · `emoji heart` · `emoji recent` · `symbol` · `symbols` · `emoticon` · `emoticons` | Sucht und kopiert Emoji, Symbole und Emoticons. Auf das einleitende `:` folgt ein Suchwort. |
+| `cb` · `clipboard` · `cb recent` · `cb pause` · `cb resume` · `cb status` | Durchsucht den lokalen Zwischenablageverlauf oder steuert die Aufzeichnung, wenn sie aktiviert ist. Lang- und Kurzform akzeptieren dieselben Wörter. |
+| `notes` · `notes meeting` · `note new Check the greenhouse` · `snip` · `snippet` · `snippets edit` · `links` · `links edit` · `buffer` | Durchsucht oder erstellt lokale Snapx-Notizen, sucht Textbausteine und Schnelllinks mit zusätzlichen Suchwörtern, bearbeitet sie oder öffnet den Dateipuffer. `Ctrl+B` fügt die markierte Datei hinzu oder entfernt sie. |
+| `timer 5m tea` · `timer status` · `timer cancel tea` · `calendar 2026-11` · `date in 2 days` · `events` · `event add 2026-11-30 Demo` · `reminders` | Startet, prüft oder beendet einen Sitzungstimer. Zeigt einen Kalender, berechnet ein Datum, listet oder erstellt Termine und zeigt Erinnerungen. Erinnerungen lassen sich in einem Termin anlegen. |
+| `g` · `ddg` · `yt` · `gh` · `wiki` · `maps` · `define` | Setze ein Leerzeichen und Suchbegriffe hinter das Webkürzel, etwa `wiki greenhouse`. Weitere Kürzel lassen sich konfigurieren. |
+| `sh: echo hello` · `ag: Explain this example` · `agent: Explain this example` | Führt einen Shell-Befehl im Terminal aus oder übergibt eine Anfrage an den Standardagenten von Omarchy, wenn die Integration verfügbar ist. Diese Anfragen stehen im lokalen Verlauf. |
+| `backup export /tmp/demo.zip` · `backup restore /tmp/demo.zip` | Exportiert Launcher-Daten oder öffnet die Prüfung einer Sicherung vor der Wiederherstellung. Gib einen absoluten Pfad an. |
+
+Snapx fragt nach Bestätigung beim Wiederherstellen einer Sicherung, Löschen von Terminen, Schnelllinks oder Zwischenablageeinträgen, Leeren des Zwischenablageverlaufs sowie beim Abmelden, Neustart, Herunterfahren und Schließen eines Fensters. Beim Beenden von Prozessen oder beim Stoppen und Neustarten von Containern genügt das Aktivieren des Ergebnisses oder der Schaltfläche.
+
+<a id="compare"></a>
+
+## Vergleich
+
+Die Tabelle vergleicht Desktop-Suchwerkzeuge und Tastaturstarter mit ähnlichen Funktionen. Die Links führen zur jeweiligen Projektdokumentation, geprüft am 30. November 2026.
+
+| Werkzeug | Plattformen | Dokumentierte Suche | Ergebnis oder Vorschau | Zugriff und Integration |
+| --- | --- | --- | --- | --- |
+| **Snapx** | Linux, macOS | Dateinamen, Stichwörter, semantische Inhalte, Texterkennung, Bild- und Audioinhalte | Passende Seite, Codezeile oder Zeitmarke, sofern verfügbar | Tastaturstarter, Zwischenablageverlauf, Kommandozeile und lokales MCP |
+| [DigUp](https://github.com/ARahim3/DigUp) | macOS, Linux und Windows (Linux und Windows als Beta) | Stichwörter und multimodale semantische Suche in Dokumenten, Bildern, Audio und Video. Screenshot-Texterkennung unter macOS | PDF-Seite, Codezeile oder Zeitmarke | Globales Tastenkürzel und Kommandozeile |
+| [Kensaku](https://github.com/yjid/kensaku) | Linux, macOS, Windows | Dateinamen, Volltext, semantische Textsuche und Texterkennung in Screenshots | PDF-, Bild- und Textvorschau. Sprung zur genauen Fundstelle undokumentiert | Starter, Desktopfenster, Kommandozeile und lokales MCP |
+| [Sift](https://github.com/itstheraj/sift-search) | Linux (KDE Plasma 6 für Desktopintegration) | Volltext, semantische Textsuche, Bildbeschreibungen, Texterkennung und zeitmarkierte Audio- und Videotranskripte | Medienfundstellen mit Zeitmarken | KRunner, Dolphin und Kommandozeile |
+| [FSearch](https://github.com/cboxdoerfer/fsearch) | Linux und andere Unix-artige Systeme | Dateinamen, Pfade, Platzhalter, reguläre Ausdrücke und Dateieigenschaften | Dateien und Ordner als Ergebnisse. Vorschau an der Fundstelle undokumentiert | Desktop-Suchfenster |
+| [Recoll](https://recoll.org/usermanual/usermanual.html) | Linux, macOS, Windows | Volltext einschließlich E-Mails und Anhängen. Optionale Texterkennung in PDFs und Bildern | Textauszüge und Seitenlinks für kompatible Betrachter | Desktopoberfläche, Kommandozeile und Python-API |
+| [DocFetcher](https://docfetcher.sourceforge.io/) | Linux, macOS, Windows | Indizierter Dokumenttext und ausgewählte Medienmetadaten | Textvorschau mit hervorgehobenen Treffern | Desktop-Suchfenster |
+| [Ulauncher](https://ulauncher.io/) | Linux | Unscharfe Suche nach App-Namen und Verzeichnisnavigation über Pfade | Öffnet Apps, Dateien und Verzeichnisse. Vorschau an der Fundstelle undokumentiert | Tastaturstarter, Kurzbefehle und Erweiterungen |
+| [Albert](https://albertlauncher.github.io/) | Linux, macOS | Anwendungs- und Dateisuche über Plugins | Plugin-Aktionen öffnen Einträge. Vorschau an der Fundstelle undokumentiert | Tastaturstarter, C++- und Python-Plugins |
+| [KRunner](https://userbase.kde.org/Plasma/Krunner) | Linux (KDE Plasma) | App-Namen, Dateien und indizierter Text über Baloo | Öffnet Dateien und Ordner. Vorschau an der Fundstelle undokumentiert | KDE-Befehlsleiste und Plugins |
+| [Vicinae](https://docs.vicinae.com/file-search) | Linux, macOS (Beta), Windows | Dateisuche über den eigenen Linux-Index, Spotlight, Everything oder Windows Search | Vorschau des Dateiinhalts | Tastaturstarter, Zwischenablageverlauf, Erweiterungen und Kommandozeile |
+| [Flow Launcher](https://www.flowlauncher.com/) | Windows | Apps und Dateien. Textsuche abhängig vom Suchdienst | Öffnet gefundene Dateien. Vorschau an der Fundstelle undokumentiert | Tastaturstarter, Plugins, Everything oder Windows Search |
+| [Catfish](https://docs.xfce.org/apps/catfish/start) | Linux | Dateinamen, Inhalte, Datum und Dateityp | Dateiliste | Integration in den Xfce-Desktop |
+| [JustSearch](https://github.com/justsearch-app/justsearch) | Windows, Linux | Wörter und optionale semantische Suche in Dokumenten und Scans | Indexierte Textstellen mit Quelldateien | Ordnerauswahl, Desktop-App und MCP |
+| [LocalSearch](https://github.com/neural-koala/LocalSearch) | Linux, macOS, Windows | Lexikalische und semantische Dokumentensuche | Markierte Textstellen in der Vorschau | Dateityp- und Datumsfilter |
+| [Magpie](https://github.com/newdee/magpie) | Linux, macOS, Windows | Lokale Dateien, Bilder und Lesezeichen | Passende Dateien oder gespeicherte Einträge öffnen | App-Starter und GitHub-Sterne |
+
+[MIT-Lizenz](LICENSE) · [Lizenzhinweise zu Drittanbietern](THIRD_PARTY_NOTICES.md)

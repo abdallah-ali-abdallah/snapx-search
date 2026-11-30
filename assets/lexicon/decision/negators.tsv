@@ -1,0 +1,95 @@
+# lang	id	phrase	mode
+# Function words. Arabic and Indic negators are whole words here; attaching
+# them as prefixes would match unrelated words (لماذا, নাম, لأن).
+en	negator	not
+en	negator	no
+en	negator	never
+en	negator	without
+en	negator	except
+en	negator	excluding
+en	negator	exclude
+en	negator	wasn't
+en	negator	wasn’t
+en	negator	weren't
+en	negator	weren’t
+en	negator	isn't
+en	negator	isn’t
+en	negator	aren't
+en	negator	aren’t
+en	negator	hasn't
+en	negator	hasn’t
+en	negator	haven't
+en	negator	haven’t
+en	negator	hadn't
+en	negator	hadn’t
+en	negator	didn't
+en	negator	didn’t
+en	negator	don't
+en	negator	don’t
+en	negator	doesn't
+en	negator	doesn’t
+ar	negator	غير	word
+ar	negator	بدون	word
+ar	negator	لم	word
+ar	negator	لن	word
+ar	negator	لا	word
+ar	negator	ليس	word
+ar	negator	ليست	word
+ar	negator	ليسوا	word
+ar	negator	مش	word
+ar	negator	ومش	substring
+ar	negator	موش	word
+ar	negator	ماكانش	word
+ar	negator	مافيش	word
+ar	negator	عدا	word
+ar	negator	باستثناء	word
+ar	negator	من غير	word
+zh	negator	不
+zh	negator	未
+zh	negator	没有
+zh	negator	没
+zh	negator	无
+zh	negator	除了
+zh	negator	不含
+es	negator	no
+es	negator	nunca
+es	negator	sin
+es	negator	excepto
+es	negator	excluyendo
+fr	negator	ne
+fr	negator	n'
+fr	negator	pas
+fr	negator	non
+fr	negator	jamais
+fr	negator	sans
+fr	negator	sauf
+fr	negator	excluant
+pt	negator	não
+pt	negator	nunca
+pt	negator	sem
+pt	negator	exceto
+pt	negator	excluindo
+de	negator	nicht
+de	negator	kein
+de	negator	keine
+de	negator	keinen
+de	negator	ohne
+de	negator	außer
+de	negator	ausgenommen
+ru	negator	не
+ru	negator	нет
+ru	negator	никогда
+ru	negator	без
+ru	negator	кроме
+ru	negator	исключая
+hi	negator	नहीं	word
+hi	negator	न	word
+hi	negator	कभी नहीं	word
+hi	negator	बिना	word
+hi	negator	के अलावा	word
+hi	negator	छोड़कर	word
+bn	negator	না	word
+bn	negator	নয়	word
+bn	negator	কখনো না	word
+bn	negator	ছাড়া	word
+bn	negator	ব্যতীত	word

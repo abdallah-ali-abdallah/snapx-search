@@ -1,0 +1,179 @@
+[
+  {
+    "type": "copy",
+    "text": "مرحبا $HOME; `literal`"
+  },
+  {
+    "type": "copy_snippet",
+    "text": "Nile {clipboard}"
+  },
+  {
+    "type": "copy_clipboard",
+    "text": "saved",
+    "id": 7,
+    "pinned": true
+  },
+  {
+    "type": "restore_clipboard_image",
+    "id": 7,
+    "text": "image",
+    "pinned": false
+  },
+  {
+    "type": "restore_clipboard_files",
+    "id": 7,
+    "text": "files",
+    "pinned": true
+  },
+  {
+    "type": "pin_clipboard",
+    "id": 7,
+    "pinned": false
+  },
+  {
+    "type": "set_clipboard_capture",
+    "enabled": false
+  },
+  {
+    "type": "delete_clipboard",
+    "id": 7,
+    "text": "saved"
+  },
+  {
+    "type": "clear_clipboard"
+  },
+  {
+    "type": "open_file_buffer"
+  },
+  {
+    "type": "export_backup",
+    "destination": "/tmp/نسخة backup.zip"
+  },
+  {
+    "type": "restore_backup",
+    "source": "/tmp/نسخة backup.zip"
+  },
+  {
+    "type": "edit_snippets"
+  },
+  {
+    "type": "edit_quicklinks"
+  },
+  {
+    "type": "start_timer",
+    "seconds": 300,
+    "name": "tea"
+  },
+  {
+    "type": "cancel_timer",
+    "name": "tea"
+  },
+  {
+    "type": "complete_reminder",
+    "id": "reminder"
+  },
+  {
+    "type": "create_event",
+    "date": "2026-12-01",
+    "title": "Nile",
+    "recurrence": "weekly"
+  },
+  {
+    "type": "delete_event",
+    "id": "event",
+    "date": "2026-12-01",
+    "title": "Nile"
+  },
+  {
+    "type": "create_note",
+    "text": "النيل"
+  },
+  {
+    "type": "reopen_history",
+    "query": "Nile",
+    "mode": "all",
+    "id": null
+  },
+  {
+    "type": "open_note",
+    "id": "note"
+  },
+  {
+    "type": "open_path",
+    "path": "/tmp/مسار with $;quotes",
+    "directory": false
+  },
+  {
+    "type": "open_url",
+    "url": "https://example.test/?q=مرحبا;$(literal)"
+  },
+  {
+    "type": "launch_app",
+    "id": "fixture"
+  },
+  {
+    "type": "install_app",
+    "source": "pacman",
+    "package": "fixture",
+    "remote": ""
+  },
+  {
+    "type": "container",
+    "engine": "docker",
+    "id": "abc123",
+    "operation": "logs",
+    "details": {
+      "image": "fixture",
+      "status": "running",
+      "ports": "",
+      "cpu": "",
+      "memory": "",
+      "memory_percent": ""
+    }
+  },
+  {
+    "type": "kill_app",
+    "pids": [
+      11,
+      12
+    ],
+    "name": "fixture"
+  },
+  {
+    "type": "terminate_processes",
+    "processes": [
+      [
+        11,
+        22
+      ]
+    ],
+    "name": "fixture",
+    "executable_paths": [
+      "/tmp/app"
+    ]
+  },
+  {
+    "type": "set_search",
+    "text": "next"
+  },
+  {
+    "type": "omarchy_menu",
+    "id": "system.shutdown",
+    "fingerprint": "fingerprint"
+  },
+  {
+    "type": "system",
+    "id": "shutdown"
+  },
+  {
+    "type": "shell",
+    "command": "printf \"$HOME\""
+  },
+  {
+    "type": "agent",
+    "prompt": "Explain النيل"
+  },
+  {
+    "type": "none"
+  }
+]

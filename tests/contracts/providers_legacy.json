@@ -1,0 +1,1403 @@
+[
+  {
+    "query": "",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "id": "firefox",
+            "type": "launch_app"
+          },
+          "icon": "fixture-icon",
+          "kind": "app",
+          "score": 880.0,
+          "subtitle": "",
+          "title": "Firefox"
+        },
+        {
+          "action": {
+            "id": "gimp",
+            "type": "launch_app"
+          },
+          "icon": "fixture-icon",
+          "kind": "app",
+          "score": 879.0,
+          "subtitle": "",
+          "title": "GIMP"
+        },
+        {
+          "action": {
+            "id": "nile",
+            "type": "launch_app"
+          },
+          "icon": "fixture-icon",
+          "kind": "app",
+          "score": 878.0,
+          "subtitle": "",
+          "title": "Nile"
+        },
+        {
+          "action": {
+            "id": "arabic",
+            "type": "launch_app"
+          },
+          "icon": "fixture-icon",
+          "kind": "app",
+          "score": 877.0,
+          "subtitle": "",
+          "title": "العربية"
+        }
+      ]
+    }
+  },
+  {
+    "query": "عربي",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "عربي",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "id": "arabic",
+            "type": "launch_app"
+          },
+          "icon": "fixture-icon",
+          "kind": "app",
+          "score": 880.0,
+          "subtitle": "",
+          "title": "العربية"
+        }
+      ]
+    }
+  },
+  {
+    "query": "firefox",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "firefox",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "id": "firefox",
+            "type": "launch_app"
+          },
+          "icon": "fixture-icon",
+          "kind": "app",
+          "score": 880.0,
+          "subtitle": "",
+          "title": "Firefox"
+        }
+      ]
+    }
+  },
+  {
+    "query": "open firefox",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "open firefox",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "id": "firefox",
+            "type": "launch_app"
+          },
+          "icon": "fixture-icon",
+          "kind": "app",
+          "score": 880.0,
+          "subtitle": "",
+          "title": "Firefox"
+        }
+      ]
+    }
+  },
+  {
+    "query": "gh",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "gh",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "open_url",
+            "url": "https://github.com/gh"
+          },
+          "icon": "web-browser-symbolic",
+          "kind": "alias",
+          "score": 900.0,
+          "subtitle": "https://github.com/gh",
+          "title": "gh"
+        }
+      ]
+    }
+  },
+  {
+    "query": "2*3",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "2*3",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": "6",
+            "type": "copy"
+          },
+          "icon": "accessories-calculator-symbolic",
+          "kind": "calc",
+          "score": 1000.0,
+          "subtitle": "2 * 3 = 6 · Enter copies",
+          "title": "6"
+        }
+      ]
+    }
+  },
+  {
+    "query": "10 km to miles",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "10 km to miles",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": "6.2137 miles",
+            "type": "copy"
+          },
+          "icon": "accessories-calculator-symbolic",
+          "kind": "convert",
+          "score": 1000.0,
+          "subtitle": "1 km = 0.621371 miles · exact",
+          "title": "6.2137 miles"
+        }
+      ]
+    }
+  },
+  {
+    "query": "10 USD to EUR",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "10 usd to eur",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": "9.00 EUR",
+            "type": "copy"
+          },
+          "icon": "accessories-calculator-symbolic",
+          "kind": "convert",
+          "score": 1000.0,
+          "subtitle": "Enter to copy the result",
+          "title": "9.00 EUR"
+        }
+      ]
+    }
+  },
+  {
+    "query": "base 16 255",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "base 16 255",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": []
+    }
+  },
+  {
+    "query": "docs Nile",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [
+          "pdf",
+          "doc"
+        ],
+        "live": false,
+        "media": true,
+        "possessive": false,
+        "question": false,
+        "subject": "nile",
+        "web": true,
+        "web_query": "nile"
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "open_url",
+            "url": "https://example.test/search?q=Nile"
+          },
+          "icon": "web-browser-symbolic",
+          "kind": "web",
+          "score": 1000.0,
+          "subtitle": "https://example.test/search?q=Nile",
+          "title": "Search docs for Nile"
+        }
+      ]
+    }
+  },
+  {
+    "query": "sh: printf '$HOME;مرحبا'",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "sh: printf '$home;مرحبا'",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "command": "printf '$HOME;مرحبا'",
+            "type": "shell"
+          },
+          "icon": "utilities-terminal-symbolic",
+          "kind": "shell",
+          "score": 1000.0,
+          "subtitle": "Shell command · Enter runs in a terminal",
+          "title": "printf '$HOME;مرحبا'"
+        }
+      ]
+    }
+  },
+  {
+    "query": "agent: explain Cairo",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "agent: explain cairo",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "prompt": "explain Cairo",
+            "type": "agent"
+          },
+          "icon": "utilities-terminal-symbolic",
+          "kind": "agent",
+          "score": 1000.0,
+          "subtitle": "Default agent · Enter opens a terminal",
+          "title": "explain Cairo"
+        }
+      ]
+    }
+  },
+  {
+    "query": "buffer",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "buffer",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "open_file_buffer"
+          },
+          "icon": "folder-symbolic",
+          "kind": "file-buffer",
+          "score": 1000.0,
+          "subtitle": "Review selected files",
+          "title": "File buffer"
+        }
+      ]
+    }
+  },
+  {
+    "query": "backup export /tmp/snapx-contract.zip",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [
+          "pdf",
+          "doc"
+        ],
+        "live": false,
+        "media": true,
+        "possessive": false,
+        "question": false,
+        "subject": "backup export /tmp/snapx-contract.zip",
+        "web": true,
+        "web_query": "backup export /tmp/snapx-contract.zip"
+      },
+      "rows": [
+        {
+          "action": {
+            "destination": "/tmp/snapx-contract.zip",
+            "type": "export_backup"
+          },
+          "icon": "document-save-symbolic",
+          "kind": "backup",
+          "score": 1000.0,
+          "subtitle": "Enter exports settings, notes, events and reminders · Index excluded",
+          "title": "Export backup to /tmp/snapx-contract.zip"
+        }
+      ]
+    }
+  },
+  {
+    "query": "backup restore /tmp/snapx-contract.zip",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [
+          "pdf",
+          "doc"
+        ],
+        "live": false,
+        "media": true,
+        "possessive": false,
+        "question": false,
+        "subject": "backup restore /tmp/snapx-contract.zip",
+        "web": true,
+        "web_query": "backup restore /tmp/snapx-contract.zip"
+      },
+      "rows": [
+        {
+          "action": {
+            "source": "/tmp/snapx-contract.zip",
+            "type": "restore_backup"
+          },
+          "icon": "document-open-symbolic",
+          "kind": "backup",
+          "score": 1000.0,
+          "subtitle": "Enter reviews files and conflicts before confirmation · Existing files are kept",
+          "title": "Review backup from /tmp/snapx-contract.zip"
+        }
+      ]
+    }
+  },
+  {
+    "query": "timer 5m tea",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "timer 5m tea",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "name": "tea",
+            "seconds": 300,
+            "type": "start_timer"
+          },
+          "icon": "preferences-system-time-symbolic",
+          "kind": "timer",
+          "score": 1000.0,
+          "subtitle": "Enter starts · Ends when Snapx exits",
+          "title": "Start timer tea: 300 seconds"
+        }
+      ]
+    }
+  },
+  {
+    "query": "timer status",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "timer status",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "none"
+          },
+          "icon": "preferences-system-time-symbolic",
+          "kind": "timer",
+          "score": 1000.0,
+          "subtitle": "Start one with timer 5m tea",
+          "title": "No active timers"
+        }
+      ]
+    }
+  },
+  {
+    "query": "timer cancel tea",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "timer cancel tea",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "none"
+          },
+          "icon": "preferences-system-time-symbolic",
+          "kind": "timer",
+          "score": 1000.0,
+          "subtitle": "Use timer status to list timers",
+          "title": "No active timer named tea"
+        }
+      ]
+    }
+  },
+  {
+    "query": "snippets edit",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "snippets edit",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "edit_snippets"
+          },
+          "icon": "accessories-text-editor-symbolic",
+          "kind": "snippet",
+          "score": 1000.0,
+          "subtitle": "Create, edit or delete saved snippets",
+          "title": "Edit snippets"
+        }
+      ]
+    }
+  },
+  {
+    "query": "links edit",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "links edit",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "edit_quicklinks"
+          },
+          "icon": "accessories-text-editor-symbolic",
+          "kind": "quicklink",
+          "score": 1000.0,
+          "subtitle": "Create, edit or delete quicklinks in Snapx",
+          "title": "Edit quicklinks"
+        }
+      ]
+    }
+  },
+  {
+    "query": "links Nile",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "links nile",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "open_url",
+            "url": "https://example.test/Nile?q=one"
+          },
+          "icon": "emblem-symbolic-link-symbolic",
+          "kind": "quicklink",
+          "score": 900.0,
+          "subtitle": "https://example.test/Nile?q=one",
+          "title": "Nile"
+        }
+      ]
+    }
+  },
+  {
+    "query": "note new Remember the Nile",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "note new remember the nile",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": "Remember the Nile",
+            "type": "create_note"
+          },
+          "icon": "document-new-symbolic",
+          "kind": "note",
+          "score": 1000.0,
+          "subtitle": "Create a local note · Enter saves",
+          "title": "Create note: Remember the Nile"
+        }
+      ]
+    }
+  },
+  {
+    "query": "notes Nile",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "notes nile",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": []
+    }
+  },
+  {
+    "query": "cb Nile",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "cb nile",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "id": "nile",
+            "type": "launch_app"
+          },
+          "icon": "fixture-icon",
+          "kind": "app",
+          "score": 880.0,
+          "subtitle": "",
+          "title": "Nile"
+        },
+        {
+          "action": {
+            "id": 1,
+            "pinned": false,
+            "text": "the Nile is long",
+            "type": "copy_clipboard"
+          },
+          "icon": "edit-paste-symbolic",
+          "kind": "clipboard",
+          "score": 700.0,
+          "subtitle": "Clipboard · text",
+          "title": "the Nile is long"
+        }
+      ]
+    }
+  },
+  {
+    "query": "Nile",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "nile",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "open_url",
+            "url": "https://example.test/Nile"
+          },
+          "icon": "web-browser-symbolic",
+          "kind": "alias",
+          "score": 900.0,
+          "subtitle": "https://example.test/Nile",
+          "title": "Nile"
+        },
+        {
+          "action": {
+            "id": "nile",
+            "type": "launch_app"
+          },
+          "icon": "fixture-icon",
+          "kind": "app",
+          "score": 880.0,
+          "subtitle": "",
+          "title": "Nile"
+        }
+      ]
+    }
+  },
+  {
+    "query": "citytime Invalid/Nowhere",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "citytime invalid/nowhere",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": []
+    }
+  },
+  {
+    "query": "time UTC",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "time utc",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": []
+    }
+  },
+  {
+    "query": "today",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": true,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "today",
+        "web": true,
+        "web_query": "today"
+      },
+      "rows": []
+    }
+  },
+  {
+    "query": "calendar",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "calendar",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": "January 2026\nMo Tu We Th Fr Sa Su\n          1  2  3  4\n 5  6  7  8  9 10 11\n12 13 14 15 16 17 18\n19 20 21 22 23 24 25\n26 27 28 29 30 31",
+            "type": "copy"
+          },
+          "icon": "x-office-calendar-symbolic",
+          "kind": "calendar",
+          "score": 1000.0,
+          "subtitle": "Calendar · Monday first · Enter copies",
+          "title": "January 2026"
+        }
+      ]
+    }
+  },
+  {
+    "query": ";addr",
+    "reply": {
+      "exclusive": false,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": ";addr",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": []
+    }
+  },
+  {
+    "query": "emoji laugh",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "emoji laugh",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": "😂",
+            "type": "copy"
+          },
+          "icon": "face-smile-symbolic",
+          "kind": "emoji",
+          "score": 600.0,
+          "subtitle": "face with tears of joy",
+          "title": "😂"
+        },
+        {
+          "action": {
+            "text": "😆",
+            "type": "copy"
+          },
+          "icon": "face-smile-symbolic",
+          "kind": "emoji",
+          "score": 599.0,
+          "subtitle": "grinning squinting face",
+          "title": "😆"
+        },
+        {
+          "action": {
+            "text": "🤣",
+            "type": "copy"
+          },
+          "icon": "face-smile-symbolic",
+          "kind": "emoji",
+          "score": 598.0,
+          "subtitle": "rolling on the floor laughing",
+          "title": "🤣"
+        },
+        {
+          "action": {
+            "text": "😰",
+            "type": "copy"
+          },
+          "icon": "face-smile-symbolic",
+          "kind": "emoji",
+          "score": 597.0,
+          "subtitle": "anxious face with sweat",
+          "title": "😰"
+        },
+        {
+          "action": {
+            "text": "😁",
+            "type": "copy"
+          },
+          "icon": "face-smile-symbolic",
+          "kind": "emoji",
+          "score": 596.0,
+          "subtitle": "beaming face with smiling eyes",
+          "title": "😁"
+        },
+        {
+          "action": {
+            "text": "😹",
+            "type": "copy"
+          },
+          "icon": "face-smile-symbolic",
+          "kind": "emoji",
+          "score": 595.0,
+          "subtitle": "cat with tears of joy",
+          "title": "😹"
+        },
+        {
+          "action": {
+            "text": "😼",
+            "type": "copy"
+          },
+          "icon": "face-smile-symbolic",
+          "kind": "emoji",
+          "score": 594.0,
+          "subtitle": "cat with wry smile",
+          "title": "😼"
+        },
+        {
+          "action": {
+            "text": "😿",
+            "type": "copy"
+          },
+          "icon": "face-smile-symbolic",
+          "kind": "emoji",
+          "score": 593.0,
+          "subtitle": "crying cat",
+          "title": "😿"
+        }
+      ]
+    }
+  },
+  {
+    "query": "symbol arrow",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "symbol arrow",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": "←",
+            "type": "copy"
+          },
+          "icon": "accessories-character-map-symbolic",
+          "kind": "symbol",
+          "score": 900.0,
+          "subtitle": "Left arrow",
+          "title": "←"
+        },
+        {
+          "action": {
+            "text": "→",
+            "type": "copy"
+          },
+          "icon": "accessories-character-map-symbolic",
+          "kind": "symbol",
+          "score": 900.0,
+          "subtitle": "Right arrow",
+          "title": "→"
+        },
+        {
+          "action": {
+            "text": "↑",
+            "type": "copy"
+          },
+          "icon": "accessories-character-map-symbolic",
+          "kind": "symbol",
+          "score": 900.0,
+          "subtitle": "Up arrow",
+          "title": "↑"
+        },
+        {
+          "action": {
+            "text": "↓",
+            "type": "copy"
+          },
+          "icon": "accessories-character-map-symbolic",
+          "kind": "symbol",
+          "score": 900.0,
+          "subtitle": "Down arrow",
+          "title": "↓"
+        },
+        {
+          "action": {
+            "text": "↔",
+            "type": "copy"
+          },
+          "icon": "accessories-character-map-symbolic",
+          "kind": "symbol",
+          "score": 900.0,
+          "subtitle": "Left right arrow",
+          "title": "↔"
+        },
+        {
+          "action": {
+            "text": "↵",
+            "type": "copy"
+          },
+          "icon": "accessories-character-map-symbolic",
+          "kind": "symbol",
+          "score": 900.0,
+          "subtitle": "Return arrow",
+          "title": "↵"
+        },
+        {
+          "action": {
+            "text": "⇒",
+            "type": "copy"
+          },
+          "icon": "accessories-character-map-symbolic",
+          "kind": "symbol",
+          "score": 900.0,
+          "subtitle": "Implies",
+          "title": "⇒"
+        }
+      ]
+    }
+  },
+  {
+    "query": "emoticon smile",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "emoticon smile",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": ":)",
+            "type": "copy"
+          },
+          "icon": "accessories-character-map-symbolic",
+          "kind": "emoticon",
+          "score": 900.0,
+          "subtitle": "Smile",
+          "title": ":)"
+        },
+        {
+          "action": {
+            "text": ":D",
+            "type": "copy"
+          },
+          "icon": "accessories-character-map-symbolic",
+          "kind": "emoticon",
+          "score": 900.0,
+          "subtitle": "Big smile",
+          "title": ":D"
+        }
+      ]
+    }
+  },
+  {
+    "query": "docker: web",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": true,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "docker:",
+        "web": true,
+        "web_query": "docker:"
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "none"
+          },
+          "icon": "dialog-information-symbolic",
+          "kind": "container-info",
+          "score": 900.0,
+          "subtitle": "Checking running containers",
+          "title": "Loading Docker containers…"
+        }
+      ]
+    }
+  },
+  {
+    "query": "podman: db",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "podman: db",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "none"
+          },
+          "icon": "dialog-information-symbolic",
+          "kind": "container-info",
+          "score": 900.0,
+          "subtitle": "Checking running containers",
+          "title": "Loading Podman containers…"
+        }
+      ]
+    }
+  },
+  {
+    "query": "kill",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "kill",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": "kill cpu",
+            "type": "set_search"
+          },
+          "icon": "preferences-system-performance-symbolic",
+          "kind": "kill_menu",
+          "score": 10000.0,
+          "subtitle": "Switch to CPU sorted view (kill cpu) · Enter switches",
+          "title": "Top CPU consumption"
+        }
+      ]
+    }
+  },
+  {
+    "query": "stocks: ???",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "none"
+          },
+          "icon": "dialog-error-symbolic",
+          "kind": "stock",
+          "score": 1000.0,
+          "subtitle": "Try NASDAQ:AAPL, EGX:COMI, TSE:7203, EGX30, SPX, or st: gold",
+          "title": "Unknown symbol \"???\""
+        }
+      ]
+    }
+  },
+  {
+    "query": "time: UTC",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "time: utc",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": "2026-01-15 12:00",
+            "type": "copy"
+          },
+          "icon": "preferences-system-time-symbolic",
+          "kind": "city_time",
+          "score": 1000.0,
+          "subtitle": "Time zone · UTC · UTC+00:00 · Enter copies",
+          "title": "UTC · 2026-01-15 12:00"
+        }
+      ]
+    }
+  },
+  {
+    "query": "time: Invalid/Nowhere",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "time: invalid/nowhere",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "none"
+          },
+          "icon": "preferences-system-time-symbolic",
+          "kind": "city_time",
+          "score": 1000.0,
+          "subtitle": "Try a city, region, or IANA time zone such as Europe/London",
+          "title": "No matching city or time zone"
+        }
+      ]
+    }
+  },
+  {
+    "query": "cpu:",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "cpu:",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "type": "none"
+          },
+          "icon": "utilities-system-monitor-symbolic",
+          "kind": "resource",
+          "score": 1000.0,
+          "subtitle": "Results update while this view is open",
+          "title": "Sampling resource usage…"
+        }
+      ]
+    }
+  },
+  {
+    "query": "event add 2026-12-01 every week Nile",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": true,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "event add 2026-12-01 every week nile",
+        "web": true,
+        "web_query": "event add 2026-12-01 every week nile"
+      },
+      "rows": [
+        {
+          "action": {
+            "date": "2026-12-01",
+            "recurrence": "weekly",
+            "title": "Nile",
+            "type": "create_event"
+          },
+          "icon": "x-office-calendar-symbolic",
+          "kind": "event",
+          "score": 1000.0,
+          "subtitle": "2026-12-01 · All day · Weekly · Enter saves",
+          "title": "Add event: Nile"
+        }
+      ]
+    }
+  },
+  {
+    "query": "kill cpu",
+    "reply": {
+      "exclusive": true,
+      "intent": {
+        "explicit_web": false,
+        "kinds": [],
+        "live": false,
+        "media": false,
+        "possessive": false,
+        "question": false,
+        "subject": "kill cpu",
+        "web": false,
+        "web_query": ""
+      },
+      "rows": [
+        {
+          "action": {
+            "text": "kill",
+            "type": "set_search"
+          },
+          "icon": "drive-harddisk-symbolic",
+          "kind": "kill_menu",
+          "score": 10000.0,
+          "subtitle": "Switch to RAM sorted view (kill) · Enter switches",
+          "title": "Top RAM consumption"
+        }
+      ]
+    }
+  }
+]

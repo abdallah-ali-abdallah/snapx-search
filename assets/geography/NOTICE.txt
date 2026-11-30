@@ -1,0 +1,37 @@
+GeoNames geographical database (cities500, countryInfo, admin1CodesASCII)
+Downloaded 2026-11-21 from https://download.geonames.org/export/dump/.
+Copyright GeoNames contributors. Licensed under Creative Commons Attribution 4.0:
+https://creativecommons.org/licenses/by/4.0/
+Source and documentation: https://www.geonames.org/ and https://download.geonames.org/export/dump/readme.txt
+
+SHA-256 of the bundled upstream files:
+cities500.zip: 86c76d7f3eec04b51650877da433a1dd5c384c31e99c940300c1b37cb716a649
+countryInfo.txt: 79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04
+admin1CodesASCII.txt: 2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3
+
+Natural Earth 1:10m Admin 0 – Countries, version 5.1.1:
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/
+Downloaded from https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip.
+Natural Earth data is public domain: https://www.naturalearthdata.com/about/terms-of-use/.
+Boundaries are generalized and reflect Natural Earth's published representation;
+they are not a survey or a definitive statement about disputed territories.
+SHA-256: ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6
+
+Wikidata place labels, aliases and neighborhood center coordinates are published under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/ and https://www.wikidata.org/wiki/Wikidata:Data_access.
+Snapshots retrieved 2026-11-21 via https://query.wikidata.org/, matched to bundled GeoNames IDs
+using P1566; neighborhood points use P625. They are incomplete and do not define boundaries.
+The aliases cover 14,574 unambiguous IDs in 16 language tags; the points cover 5,789 IDs.
+Regenerate with scripts/update-wikidata-place-aliases.py and scripts/update-wikidata-place-points.py.
+SHA-256 wikidata_place_aliases.tsv: 6b49137406f4c6cb2649b3098588a6dd56ee0e3bf134d40ef5da19a5f443b138
+SHA-256 wikidata_place_points.tsv: 1695e247df23871c162840d24eaf1e2afebda4de8cb2eec3213dcad0d4510613
+
+Optional regional packs are derived from OpenStreetMap data, copyright OpenStreetMap contributors,
+licensed under the Open Database License (ODbL): https://www.openstreetmap.org/copyright.
+Geofabrik extracts are available at https://download.geofabrik.de/; regional pack metadata
+records the actual source, SHA-256 and attribution. Installed extracts may be incomplete.
+
+versatiles_country_bounds.json contains the conservative download extents used by
+Settings → Maps. versatiles_country_sizes.json contains approximate per-country
+network sizes summed from the VersaTiles 2026-10-27 release block index.
+Regenerate with scripts/generate-map-sizes.py after changing the extents or release.

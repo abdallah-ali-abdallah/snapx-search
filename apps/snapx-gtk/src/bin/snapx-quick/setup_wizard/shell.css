@@ -1,0 +1,105 @@
+/* The display-wide Snapx theme supplies the window surface and native controls. */
+#snapx-setup-wizard viewport { background: transparent; }
+
+#snapx-setup-wizard .setup-header {
+    padding: 10px 20px;
+    border-bottom: 1px solid @sx_edge;
+}
+#snapx-setup-wizard .setup-brand { font-size: 1.36em; font-weight: 800; }
+#snapx-setup-wizard .setup-rail {
+    min-width: 142px;
+    padding: 25px 12px;
+    background: @sx_footer;
+}
+#snapx-setup-wizard .setup-page { padding: 24px 28px; }
+#snapx-setup-wizard .setup-title { font-size: 1.95em; font-weight: 800; }
+#snapx-setup-wizard .setup-subheading { font-size: 1.12em; font-weight: 700; }
+#snapx-setup-wizard .setup-choice-title { font-weight: 700; }
+#snapx-setup-wizard .setup-intro { font-size: 1.09em; margin-bottom: 5px; }
+#snapx-setup-wizard .setup-intro, #snapx-setup-wizard .setup-muted { color: @sx_muted; }
+#snapx-setup-wizard button { border-radius: 8px; }
+#snapx-setup-wizard button:focus-visible, #snapx-setup-wizard checkbutton:focus-visible,
+#snapx-setup-wizard entry:focus-within, #snapx-setup-wizard switch:focus-visible {
+    outline: 2px solid @sx_control_fill;
+    outline-offset: 1px;
+}
+
+#snapx-setup-wizard button.setup-stage, #snapx-setup-wizard button.setup-stage:disabled {
+    padding: 9px 10px;
+    border: 0;
+    color: @sx_muted;
+    background: transparent;
+    opacity: 1;
+}
+#snapx-setup-wizard button.setup-stage:disabled label { color: @sx_muted; }
+#snapx-setup-wizard button.setup-stage:hover { background: @sx_selection; }
+#snapx-setup-wizard button.setup-stage.current {
+    background: @sx_control_selection;
+    font-weight: 700;
+}
+#snapx-setup-wizard button.setup-stage.current label,
+#snapx-setup-wizard button.setup-stage.complete label { color: @sx_fg; }
+#snapx-setup-wizard .setup-stage-number {
+    min-width: 21px;
+    min-height: 21px;
+    border-radius: 20px;
+    border: 1px solid @sx_control_edge;
+}
+#snapx-setup-wizard .setup-stage.current .setup-stage-number,
+#snapx-setup-wizard .setup-stage.complete .setup-stage-number {
+    background: @sx_button;
+    border-color: @sx_button_edge;
+    color: @sx_button_text;
+}
+
+#snapx-setup-wizard .setup-card, #snapx-setup-wizard .setup-source-card {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid @sx_edge;
+    background: @sx_field;
+}
+#snapx-setup-wizard .setup-source-card:checked, #snapx-setup-wizard .setup-source-card.selected {
+    border-color: @sx_control_fill;
+    background: @sx_control_selection;
+}
+#snapx-setup-wizard .setup-accent-icon, #snapx-setup-wizard .setup-icon { color: @sx_accent_text; }
+#snapx-setup-wizard .setup-example {
+    padding: 14px;
+    border: 1px solid @sx_edge;
+    border-radius: 12px;
+    background: @sx_footer;
+}
+#snapx-setup-wizard .setup-example-caption { font-weight: 650; color: @sx_muted; }
+#snapx-setup-wizard .setup-example-query {
+    padding: 8px 12px;
+    border: 1px solid @sx_edge;
+    border-radius: 8px;
+    background: @sx_field;
+}
+#snapx-setup-wizard .setup-example-photo { border-radius: 8px; }
+#snapx-setup-wizard .setup-example-filename { font-weight: 700; }
+#snapx-setup-wizard .setup-privacy { color: @sx_muted; }
+
+#snapx-setup-wizard .setup-footer { padding: 12px 24px; border-top: 1px solid @sx_edge; }
+#snapx-setup-wizard .setup-footer button { padding: 6px 15px; min-height: 22px; }
+#snapx-setup-wizard .setup-footer button:disabled { opacity: 0.6; }
+#snapx-setup-wizard .setup-status {
+    margin: 0 24px 8px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: @sx_control_selection;
+    color: @sx_fg;
+}
+#snapx-setup-wizard .setup-download-card { background: @sx_control_selection; }
+#snapx-setup-wizard .setup-model-switcher button {
+    padding: 7px 14px;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid @sx_edge;
+    border-radius: 0;
+}
+#snapx-setup-wizard .setup-model-switcher button:checked {
+    color: @sx_accent_text;
+    border-bottom-color: @sx_control_fill;
+    font-weight: 700;
+}

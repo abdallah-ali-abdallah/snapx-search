@@ -1,0 +1,12 @@
+[package]
+name = "snapx-platform-api"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Portable desktop and capability contracts shared by Snapx layers."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"

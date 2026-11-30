@@ -1,0 +1,13 @@
+--- a/gtk/media/gtkgstmediafile.c
++++ b/gtk/media/gtkgstmediafile.c
+@@ -263 +263 @@
+-  g_object_unref (self->play_adapter);
++  g_clear_object (&self->play_adapter);
+@@ -265,4 +265,3 @@
+-  g_object_unref (self->play);
+-  g_object_unref (self->playbin);
+-  g_object_unref (self->src);
+-  self->play = NULL;
++  g_clear_object (&self->play);
++  g_clear_object (&self->playbin);
++  g_clear_object (&self->src);

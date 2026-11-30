@@ -1,0 +1,22 @@
+# lang	id	phrase	mode
+# Clause connectors used when removing a negated status span.
+en	connector	and
+en	connector	but
+ar	connector	و	prefix
+ar	connector	لكن	word
+zh	connector	和
+zh	connector	但是
+es	connector	y
+es	connector	pero
+fr	connector	et
+fr	connector	mais
+pt	connector	e
+pt	connector	mas
+de	connector	und
+de	connector	aber
+ru	connector	и
+ru	connector	но
+hi	connector	और
+hi	connector	लेकिन
+bn	connector	এবং
+bn	connector	কিন্তু

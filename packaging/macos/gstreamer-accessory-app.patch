@@ -1,0 +1,8 @@
+--- a/gst-libs/gst/gl/cocoa/gstglwindow_cocoa.m
++++ b/gst-libs/gst/gl/cocoa/gstglwindow_cocoa.m
+@@ -297 +297,4 @@
+-  [NSApp setActivationPolicy:NSApplicationActivationPolicyRegular];
++  /* An embedded GL context must not promote a menu-bar-only host into the
++   * Dock. Preserve its explicit accessory policy, including hidden windows. */
++  if (NSApp.activationPolicy != NSApplicationActivationPolicyAccessory)
++    [NSApp setActivationPolicy:NSApplicationActivationPolicyRegular];

@@ -1,0 +1,75 @@
+# Smart Filter and decision model optimization
+
+The first round tested five changes against the three suites in the Recall comparison. On Snapx’s own index, the selected changes raised Hit@1 from **61.25% to 62.29%** and Hit@5 from **83.96% to 88.33%**. They keep event dates out of file modification filters when the query allows a different modification date, and skip decision model calls that can’t affect retrieval.
+
+## Combined native build
+
+| Index | Hit@1 | Hit@5 | p50 | p95 | Model calls | No-answer queries with results |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Snapx | 61.25% → 62.29% | 83.96% → 88.33% | 72.3 → 64.2 ms | 89.1 → 83.0 ms | 848 → 492 | 162/168 → 162/168 |
+| Shared Recall | 58.96% → 60.00% | 83.12% → 87.71% | 71.7 → 64.3 ms | 87.5 → 83.0 ms | 848 → 492 | 161/168 → 161/168 |
+
+Model calls fell by **42.0%** on both index policies, and the final ordered paths matched the date-guard-only trial on every query. The paired Hit@1 gain was **+1.04 percentage points** on both indexes, with a 95% source-family bootstrap interval of **+0.21 to +2.05**. Hit@5 gained **+4.38 points** on Snapx’s index (**+2.79 to +5.94**) and **+4.58** on the shared index (**+3.03 to +6.20**). Each estimate uses 480 answerable queries across 100 families from the development-used benchmark. [Combined results](../target/bench/search-quality-wave1/optimized/summary.json)
+
+Media saw the largest gain on Snapx’s index, from 63.89% to 76.39% Hit@5. The documents suite reached 93.75%, up from 90.62%. The hard suite held at 93.33%. Overall precision@5 rose from 43.89% to 45.40%. Among the remaining first-result misses, 126 had a relevant file somewhere in the top ten and 55 had none in that list. The first group gives reranking room to help. The second needs better candidate retrieval.
+
+## What the existing benchmark says
+
+The published per-product index comparison puts D3 Lite with Smart Filter at **61.25% Hit@1 and 83.96% Hit@5**. Smart Filter alone reached **58.75% and 83.75%**. D3 alone reached **43.96% and 88.12%**. The priority is retaining the strong first result while recovering files the filtering path excludes. The biggest published loss in the top five is in media, where D3 with Smart Filter scored 63.89% and D3 alone scored 75.69%. [Original benchmark](recall-vs-snapx-results-ar.html)
+
+In the published per-product rankings, every one of the 403 questions with a relevant candidate in D3 with Smart Filter's top ten already had one in its top five. Across that profile, Smart Filter alone, plain Snapx and D3 alone, 426 questions had a relevant candidate in at least one top ten. That leaves 54 of 480 answerable queries outside all four top-ten lists. This is a candidate-pool diagnostic using the known judgments. Reranking can improve the order of candidates it receives, while these 54 queries require finding a candidate first.
+
+## Five individual trials
+
+Each arm changes one behavior relative to the live D3 Lite with Smart Filter control. The date guard respects phrases such as “regardless of when the file was edited” and “مش مهم الملف اتعدل إمتى”. The thin-list trial lowered the semantic cutoff from 2.0 to 1.0 when fewer than five files of the requested type qualified. The original-text trial offered one top-five slot to a second search using the original text after a rewrite. The status trial doubled the evidence depth from five to ten files.
+
+| Trial | Snapx index Hit@1 / Hit@5 | Shared index Hit@1 / Hit@5 | p95 own / shared | Calls per index | Decision |
+| --- | ---: | ---: | ---: | ---: | --- |
+| D3 Lite + Smart Filter | 61.25% / 83.96% | 58.96% / 83.12% | 89.1 / 87.5 ms | 848 | Comparison baseline. |
+| Guard event dates | 62.29% / 88.33% | 60.00% / 87.71% | 91.4 / 87.5 ms | 848 | Retain. Removed 28 unintended modification filters per index. |
+| Fill thin type-filtered lists | 62.50% / 85.62% | 60.21% / 85.00% | 88.6 / 88.9 ms | 848 | Keep experimental. A weaker semantic cutoff returned more results on no-answer queries. |
+| Also search the original text | 61.46% / 84.17% | 59.17% / 83.33% | 131.6 / 130.9 ms | 848 | Keep experimental. One extra top-five hit per index came with a higher p95. |
+| Check status through rank ten | 61.25% / 83.96% | 58.96% / 83.12% | 240.4 / 88.0 ms | 848 | Keep the current depth. Hit@1 and Hit@5 held steady. |
+| Skip model calls with no search effect | 61.25% / 83.96% | 58.96% / 83.12% | 85.5 / 85.7 ms | 542 | Retain. All 848 path rankings per index matched the control. |
+
+On Snapx’s index, the date guard added five first-place hits and 21 top-five hits with zero paired losses. All 18 media recoveries in the top five were Arabic. On the shared index, it added five first-place and 22 top-five hits with zero losses. The thin-list trial added eight and nine top-five hits respectively and increased the no-answer result count from 162 to 164 on Snapx’s index and from 161 to 164 on the shared index. The status-depth timings include a transient tail-latency spike during the own-index media block. Its quality result was the same on both indexes.
+
+[Individual trial summaries](../target/bench/search-quality-wave1/matrix/summary.json) · [Run identity](../target/bench/search-quality-wave1/matrix/protocol.json)
+
+## Fresh desktop launcher validation
+
+The fresh suite has **96 queries** across 12 bilingual families, with 48 questions per language. The 36 files include PDFs, screenshots, and text records. The corpus, file timestamps, and 72 answerable and 24 no-answer judgments were frozen before running either build. Both release builds searched copies of the same native index with D3 Lite and Smart Filter in an isolated GTK session.
+
+The harness sent each query through the launcher and read the rendered rows through AT-SPI after the semantic reply. The full panel metric counts file, folder, and other result rows in display order. The file metric uses just the file rows. Section headings and placeholders do not occupy result positions.
+
+| Rendered ranking | Hit@1 before → after | Hit@5 before → after |
+| --- | ---: | ---: |
+| Full panel | 56.94% → 59.72% | 68.06% → 77.78% |
+| File rows, both languages | 58.33% → 61.11% | 68.06% → 79.17% |
+| File rows, Arabic | 58.33% → 61.11% | 69.44% → 77.78% |
+| File rows, English | 58.33% → 61.11% | 66.67% → 80.56% |
+
+The full panel gained two first-place and seven top-five hits with zero paired losses. File rows gained two first-place and eight top-five hits. The paired 95% family-bootstrap intervals for the file-row gains are 0.00 to +6.94 points at rank one and +4.17 to +18.06 at rank five. D3 calls fell from 96 to 44, with zero fallbacks. Both builds returned files for 22 of the 24 no-answer queries.
+
+In the run that counted full panel positions, median launcher-to-semantic-reply time fell from 282.5 to 263.6 ms and p95 rose from 300.9 to 311.1 ms. Median keyword-reply time was 94.9 and 94.7 ms respectively. These timings include the desktop command dispatch and IPC. GTK reading happened after the reply. The synthetic cases validate the interaction and ranking on this fixture. Natural user queries remain the next source of quality evidence. [Fresh desktop results](../target/bench/launcher-quality-v1/panel-summary.json) · [Frozen case definitions](../scripts/bench/fixtures/launcher_quality_v1.json)
+
+## Measurement and rollout plan
+
+1. Use the combined build as the rollout candidate. Preserve explicit filters and file scope. Interpret date intent locally and call the configured decision model when its route can affect retrieval.
+2. Repeat the frozen desktop validation with natural Arabic and English queries and independent relevance judgments. Include dates inside files, requested media types, correct versions, and missing facts. Measure the search host and the first five rendered panel results. Time the keyword response and settled semantic response separately.
+3. Require positive paired changes in Hit@1 and Hit@5, check the gains within each language and corpus slice, and use the no-answer false-positive count and precision@5 as guardrails. Track model calls, errors, p50 and p95 alongside quality. Inspect the files missing from the candidate pool before spending another round on reranking.
+
+## Reproduction
+
+The five trials and the control ran 10,176 first-pass search requests across both index policies. The combined build ran 1,696 more. Each policy used the same 848 requests, including 480 answerable, 168 no-answer and 200 ambiguous. The harness exercised the desktop’s async decision path with isolated SQLite backups, a warm D3 Lite Q8 server using the published b12207 runtime, and CPU EmbeddingGemma 2. Latency measures warm search through the JSONL host. The corpora were used for development. Timings are single-pass observations on a shared workstation.
+
+The matrix directory contains a raw query report for each policy, cohort and arm. The trial binary and source patch preserve the experiment switches. To reproduce the five trials using the isolated D3 alias and its port, run the harness from the repository root. [Harness](../scripts/bench/search_quality.py) · [Trial patch](../target/bench/search-quality-wave1/trials.patch) · [Model command](../target/bench/search-quality-wave1/model-command.json)
+
+```bash
+python -m scripts.bench.search_quality \
+  --binary target/bench/search-quality-wave1/snapx-trials \
+  --out target/bench/search-quality-wave1/rerun \
+  --endpoint "http://127.0.0.1:$TRIAL_PORT"
+```
+
+Generate a fresh launcher fixture with `python -m scripts.bench.launcher_quality_suite OUTPUT`. Build an isolated index over its `assets` directory with the native engine and reuse that index with each release build. The runner exposes its inputs through `python -m scripts.bench.launcher_quality run --help`. Run each arm under `dbus-run-session` with Xvfb, PyGObject, and AT-SPI available, then use the runner's `compare` subcommand. [Desktop runner](../scripts/bench/launcher_quality.py)

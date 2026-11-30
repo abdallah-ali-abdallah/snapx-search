@@ -1,0 +1,61 @@
+# macOS benchmark results
+
+Date: 2026-11-23
+Host: Apple M3 Ultra, 512 GiB, macOS 26.7.3 (25G342), arm64.
+Engine: `snapx` release, llama.cpp `b11461` built for `Darwin arm64 cpu metal 13.0`.
+Suite: `en-ar-v1`, synthetic bilingual text/screenshot/audio/video corpus. This is a controlled fixture, not a real-world representative corpus.
+
+## Commands
+
+```bash
+export SNAPX_MODELS="$HOME/Library/Application Support/Snapx/Models"
+export DYLD_LIBRARY_PATH="$PWD/Vendor/llama/lib"
+
+# Metal smoke
+SNAPX_DEVICE=metal python3 -m scripts.bench.current \
+  --binary target-conda/release/snapx \
+  --settings /tmp/snapx-bench-settings.json \
+  --profile smoke --output benchmark-output/macos-smoke-metal
+
+# Metal full
+SNAPX_DEVICE=metal python3 -m scripts.bench.current \
+  --binary target-conda/release/snapx \
+  --settings /tmp/snapx-bench-settings.json \
+  --profile full --output benchmark-output/macos-full-metal
+
+# Snapshot search while indexing
+cargo +1.97.1 test --release --locked --lib \
+  searcher::tests::search_while_indexing_bench -- --ignored --nocapture
+```
+
+`/tmp/snapx-bench-settings.json`:
+
+```json
+{"embedding_source":"local","decision":{"enabled":false},"search_profile":"balanced"}
+```
+
+## Results
+
+| Run | Profile | Backend | Searches | Hit@1 | Hit@5 | Latency p50 | Latency p95 | Indexing |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Smoke | 40 queries | CPU | 40/40 | 93.33% | 96.67% | 37.48 ms | 49.13 ms | 55.59 s (48 files) |
+| Smoke | 40 queries | Metal | 40/40 | 93.33% | 96.67% | 10.70 ms | 11.45 ms | 7.81 s (48 files) |
+| Full | 480 queries | Metal | 480/480 | 90.18% | 93.38% | 10.65 ms | 11.57 ms | 40.25 s (576 files) |
+| Snapshot | 28k vectors while indexing | CPU | — | — | — | 29.26 ms | 42.44 ms | 6 rebuilds |
+
+The Metal full run indexed 576 assets into 1,152 segments and 576 vectors. Search completed with zero errors.
+
+Reports:
+
+- `benchmark-output/macos-smoke/run-e63d2_9f/results/report.html`
+- `benchmark-output/macos-smoke-metal/run-of533l7o/results/report.html`
+- `benchmark-output/macos-full-metal/run-ayde854b/results/report.html`
+
+## Notes
+
+- Both profiles report **100% no-answer false positives**. The suite’s no-answer samples are therefore not a pass; this is a search-quality result independent of macOS and should be investigated separately.
+- The full CPU profile was not run; the smoke CPU run already shows the Metal advantage on this host.
+- Metal is now a registered backend (`SNAPX_DEVICE=metal`); llama.cpp names the plugin `MTL`, so the shim maps `metal` to `mtl`. Reference-vector parity against CPU is still a release gate.
+- A `make benchmark` Metal smoke run (`benchmark-output/macos-make-smoke/run-s4e19o6s`) measured p50 10.45 ms, p95 11.66 ms and 7.66 s indexing for 48 files. Do not set a separate `CARGO_TARGET_DIR` without also passing `--binary` to `scripts.bench.current`; the default runner uses `target/release/snapx`.
+- The benchmark harness previously required Pillow with RAQM for Arabic fixture text. Use a Pillow build with `features.check("raqm") == True`; the macOS wheel does not include RAQM.
+- `make benchmark` now builds the engine with Rust 1.97.1 and exports both `DYLD_LIBRARY_PATH` (macOS) and `LD_LIBRARY_PATH` (Linux). A local settings file with `"embedding_source":"local"` is still required when the desktop settings are absent.

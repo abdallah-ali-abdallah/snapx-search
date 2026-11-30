@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "original_repository": "abdallah-ali-abdallah/Snapx",
+  "snapshot_commit": "f4c5c8d0e79bb7e9f375f664032247c9bd948202",
+  "note": "Archive snapshot, not a common engine build. Measurements were not rerun. SHA-256 values identify source and published bytes; Git blobs identify original full files. Human-written summaries cite these records.",
+  "files": [
+    {
+      "destination": "natural-v1/hybrid-results.json",
+      "original_path": "docs/benchmarks/natural-v1/hybrid-results.json",
+      "original_git_blob": "461afa7c33a377bc88f84c07742130c76197b129",
+      "original_sha256": "2866a9bc8c1f53bb2119597cd7edd7c21887c9be67d58f8049e22f2d07020142",
+      "published_sha256": "2866a9bc8c1f53bb2119597cd7edd7c21887c9be67d58f8049e22f2d07020142",
+      "transformation": "Exact copy"
+    },
+    {
+      "destination": "natural-v1/lexical-results.json",
+      "original_path": "docs/benchmarks/natural-v1/lexical-results.json",
+      "original_git_blob": "5ef35a65b707d821803161dcd48f71d0c9d97ba7",
+      "original_sha256": "c48bd011b9b31746dbbaa086b9ef8b1ca1a79228d08bb0b6cbe2fb20821f82eb",
+      "published_sha256": "c48bd011b9b31746dbbaa086b9ef8b1ca1a79228d08bb0b6cbe2fb20821f82eb",
+      "transformation": "Exact copy"
+    },
+    {
+      "destination": "natural-v1/gtk-results.json",
+      "original_path": "docs/benchmarks/natural-v1/gtk-results.json",
+      "original_git_blob": "e4f22ae24f598bb364153de5b4a2e213ab62f519",
+      "original_sha256": "8d25a360363bd7f34618c1115be8a7d1ff0af79ec2c3868bd681d2e632d95c8c",
+      "published_sha256": "8d25a360363bd7f34618c1115be8a7d1ff0af79ec2c3868bd681d2e632d95c8c",
+      "transformation": "Exact copy"
+    },
+    {
+      "destination": "natural-v1/schema-upgrade.json",
+      "original_path": "docs/benchmarks/natural-v1/schema-upgrade.json",
+      "original_git_blob": "90e32284896ba8780538e7c99d565cfdaa87f9ee",
+      "original_sha256": "d128415f2342423195a084a83a21aec040609765b8b65e56cccaaf2f292dae4c",
+      "published_sha256": "d128415f2342423195a084a83a21aec040609765b8b65e56cccaaf2f292dae4c",
+      "transformation": "Exact copy"
+    },
+    {
+      "destination": "natural-v1/README.md",
+      "original_path": "docs/benchmarks/natural-v1/README.md",
+      "original_git_blob": "7c4f54a67afe504a1ea6b700d835aba6a36dca77",
+      "original_sha256": "0f239cf2ee0011a6fc22f199a58b65b1fd3f55801b8e9d437d50637eb4884974",
+      "published_sha256": "13adff06489b879d2d7e13fb3c3435e3d3a1c614095ea59d4d5f8f2683143e43",
+      "transformation": "Original report with archive notice and links updated; figures unchanged"
+    },
+    {
+      "destination": "sources/decision-filter-comparison.txt",
+      "original_path": "docs/recall-vs-snapx-results-ar.md",
+      "original_git_blob": "b8540e68ed2bda1b98c3939bdfb5fb05da7232c9",
+      "original_sha256": "8d627d3bec5c05c0a05ff738052fa83203e40bf4b95394094513f949b9146b60",
+      "published_sha256": "c112e2e864c3465c0a02fdd9e434364d3fb859a1c77df902a84f31a5c89fe89c",
+      "transformation": "Exact excerpt: original lines 1-29"
+    },
+    {
+      "destination": "sources/pipeline-optimization.txt",
+      "original_path": "docs/search-quality-optimization.md",
+      "original_git_blob": "30b5ecfc4a6a2b8a25e913d12d720984181ecb77",
+      "original_sha256": "e53ba58aede58a1fb6ef18f8dff224846c16b9f895be8d35cd5a0bd9e8537d84",
+      "published_sha256": "e53ba58aede58a1fb6ef18f8dff224846c16b9f895be8d35cd5a0bd9e8537d84",
+      "transformation": "Exact copy"
+    },
+    {
+      "destination": "sources/macos-benchmark.txt",
+      "original_path": "docs/macos-benchmarks.md",
+      "original_git_blob": "8d90d7a9bc2d0a6f2d5e049396a0ced66b0e51af",
+      "original_sha256": "9345502b3fd26e9d74fcf055fed572506fc73b56945ebff5f35828d8fa5a38a4",
+      "published_sha256": "9345502b3fd26e9d74fcf055fed572506fc73b56945ebff5f35828d8fa5a38a4",
+      "transformation": "Exact copy"
+    },
+    {
+      "destination": "sources/content-classification.txt",
+      "original_path": "docs/benchmarks/content-classification-2026-11-17/README.ar.md",
+      "original_git_blob": "77270a7d60c4870d54bb91a34f541606c8172523",
+      "original_sha256": "ce7dcef28760310ca18ee081c9d854756435760aea4254e79b40f21af55aeeab",
+      "published_sha256": "ce7dcef28760310ca18ee081c9d854756435760aea4254e79b40f21af55aeeab",
+      "transformation": "Exact copy"
+    },
+    {
+      "destination": "sources/book-metadata.txt",
+      "original_path": "docs/benchmarks/book-metadata-2026-11-17/execution-wave-1/wave-summary.md",
+      "original_git_blob": "c78e1a2a4871ebb746b3327e8b8337168337a496",
+      "original_sha256": "103737f4eba3ec2f97a0a3e630020d015a65472b65790f091dde9d744bc1bdeb",
+      "published_sha256": "103737f4eba3ec2f97a0a3e630020d015a65472b65790f091dde9d744bc1bdeb",
+      "transformation": "Exact copy"
+    },
+    {
+      "destination": "experiments/content-classification.json",
+      "original_path": "docs/benchmarks/content-classification-2026-11-17/summary.json",
+      "original_git_blob": "db6fca73fca569a2b40edb22cf809e36ca22773e",
+      "original_sha256": "73395e87abc869deeeff742baaea951ecfd0d836933d8acc79c6cbab38d2e1a0",
+      "published_sha256": "2f7a974276e39e264208e3480740a0176215021a01b91969efbcd1a10d785f94",
+      "transformation": "Selected top-level fields and overall aggregates for all index/profile/policy combinations; omitted repeated slices, cohort details and expanded-pool rows"
+    },
+    {
+      "destination": "experiments/metadata-enrichment.json",
+      "original_path": "docs/benchmarks/metadata-enrichment-2026-11-17/summary.json",
+      "original_git_blob": "bce35752e00a9b96d7f99b394199d2b3658bb4cf",
+      "original_sha256": "b71ef4944c67f64a75ce8af0e95969d1af2c3422e2d004c38ed6e0c2b8ab01da",
+      "published_sha256": "1521a3c9cb02edc737930665c90c5dd50b69f8471787925934e541adb1042f6c",
+      "transformation": "Selected summary metadata, limitations and aggregate metrics for all 32 runs; omitted per-query slices, model-progress and operations logs"
+    },
+    {
+      "destination": "experiments/book-retrieval.json",
+      "original_path": "docs/benchmarks/book-metadata-2026-11-17/execution-wave-1/retrieval.json",
+      "original_git_blob": "bad4cab51090cac1f44d3652d4c523bdd369a43c",
+      "original_sha256": "089ed1fa4e0e8dca99c91956cc75de93cd14d9b98dd599ea34f0c9856a8ee49a",
+      "published_sha256": "2dd68e20a27d8edc07f392144ce6b3b7feeb3a3da1cedb9cff2ced272673bbe5",
+      "transformation": "All aggregate arms, paired intervals, latency and limitations; omitted per-query results and filter diagnostic rows"
+    },
+    {
+      "destination": "experiments/retrieval-protocol.json",
+      "original_path": "docs/benchmarks/book-metadata-2026-11-17/execution-wave-1/retrieval-protocol.json",
+      "original_git_blob": "aa7b8e439e94153788cd5bd546bdab4d9135723f",
+      "original_sha256": "7ff76939a13eab81e5dc0a994149aa8a1dcc0a07de638010ec4bc9b63c5466f9",
+      "published_sha256": "7ff76939a13eab81e5dc0a994149aa8a1dcc0a07de638010ec4bc9b63c5466f9",
+      "transformation": "Exact copy"
+    },
+    {
+      "destination": "experiments/classification-d3-protocol.json",
+      "original_path": "docs/benchmarks/content-classification-2026-11-17/classification-d3-protocol.json",
+      "original_git_blob": "db87733df1837cbf4947632b4b125330eddbbd61",
+      "original_sha256": "8be5c1f1310e116c9b12ae67338bc2f679b948137363752274dc69bd8e07c843",
+      "published_sha256": "8be5c1f1310e116c9b12ae67338bc2f679b948137363752274dc69bd8e07c843",
+      "transformation": "Exact copy"
+    }
+  ]
+}

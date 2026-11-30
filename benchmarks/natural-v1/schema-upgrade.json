@@ -1,0 +1,65 @@
+{
+  "scope": "private copy of existing SQLite index plus five synthetic probes",
+  "build": "optimized, no-default-features library",
+  "migration": {
+    "old_schema": 6,
+    "new_schema": 7,
+    "fts_segments": 48916,
+    "indexed_lexical_rows": 30546,
+    "seconds": 7.491,
+    "before_bytes": 346427392,
+    "before_checkpoint_bytes": 387351464,
+    "after_checkpoint_bytes": 366804992
+  },
+  "retrieval": {
+    "samples_per_language": 300,
+    "warmup_cycles": 50,
+    "meaning": false,
+    "baseline_schema_6": {
+      "p50_ms": {
+        "en": 2.033,
+        "ar": 8.698,
+        "zh": 0.13,
+        "de": 0.108,
+        "fr": 1.099
+      },
+      "p95_ms": {
+        "en": 2.206,
+        "ar": 9.651,
+        "zh": 0.186,
+        "de": 0.136,
+        "fr": 1.308
+      },
+      "fixture_rank": {
+        "en": 1,
+        "ar": null,
+        "zh": null,
+        "de": null,
+        "fr": null
+      }
+    },
+    "candidate_schema_7": {
+      "p50_ms": {
+        "en": 2.09,
+        "ar": 12.235,
+        "zh": 0.469,
+        "de": 0.379,
+        "fr": 0.784
+      },
+      "p95_ms": {
+        "en": 2.227,
+        "ar": 13.16,
+        "zh": 0.542,
+        "de": 0.428,
+        "fr": 0.855
+      },
+      "fixture_rank": {
+        "en": 1,
+        "ar": 4,
+        "zh": 1,
+        "de": 1,
+        "fr": 3
+      }
+    }
+  }
+}

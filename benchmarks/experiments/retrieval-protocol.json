@@ -1,0 +1,22 @@
+{
+  "definition": "Frozen before collection of retrieval results; development set, provisional title/bibliographic qrels, paired bilingual intents, pre-parsed typed constraints; no query understanding test.",
+  "index": "B0-S: private bounded adaptive250 TXT sample index, not full production PDF/EPUB index; 62 done, 3 skipped, 107 vectors.",
+  "native": "Unchanged original query, meaning true, limit 1000, prefix_last false; default z_gate=2 control and z_gate=0 fixed pool (clamped 0..2 and may exclude below-mean candidates); first hit per file, preserving order.",
+  "ranking": "All enriched arms share native pool and bibliography; score 1/(60+native file rank) + 0.002 per matching typed facet + 0.002 entity mention + 0.002 creator/author match; bibliography title match +0.002 using fixed aliases. Ties native rank. Soft predictions use all labels; 0.7 is filter diagnostic only. Generic person is bounded mention bonus, not author truth. Rust mention is not a hard subject filter.",
+  "arms": {
+    "B0S_pool": "native pool",
+    "B1": "bibliography",
+    "B2": "bibliography+decision",
+    "B3": "bibliography+Otter",
+    "B4": "bibliography+GLiNER",
+    "B5": "bibliography+decision+Otter",
+    "B6": "bibliography+decision+GLiNER",
+    "B7": "bibliography+decision+edition language routed NER (exploratory: ar OPF -> GLiNER; otherwise Otter)",
+    "B8": "bibliography+decision+NER union",
+    "B9": "bibliography+gold facets and qrel-derived gold entity/author upper bound, fixed pool only"
+  },
+  "alias": "Manifest aliases curated before predictions. Compare script-matched query-language aliases against all known aliases; diagnostic, not learned entity linking. Native query never changes.",
+  "filter": "Facet-only queries: naive predicted label hard exclusion; confidence >=0.7 hard exclusion including unknown; confidence >=0.7 with unknown included; oracle provisional gold. Map document IDs to private parent folders in filters.version=1 before engine caps. Empty list is deliberate empty scope. Assert returned files in configured root and eligible set. Prototype external mapping, not native metadata feature.",
+  "metrics": "Binary nDCG@10, MRR, Hit@1/5, Recall@20 on answerable queries; false positive rate on no-answer queries. Bootstrap paired arm deltas by bilingual intent, 2000 replicates seed 1761, exploratory small development set.",
+  "latency": "Three sequential native repeated queries; first and subsequent separately; overlay Python measured independently. Shared desktop, model workload may overlap; no hardware isolation or controlled load causal claim."
+}

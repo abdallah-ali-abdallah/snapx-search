@@ -1,0 +1,340 @@
+{
+  "protocol": "retrieval-protocol.json",
+  "manifest_identity": "d505c2b7ef005378680d810f6649f0dd735fe0e1f7f8fc8bf52e76178ee40acd",
+  "query_count": 42,
+  "answerable": 38,
+  "noanswer": 4,
+  "arms": {
+    "B0S_default": {
+      "ndcg10": 0.6597318241245763,
+      "mrr": 0.881578947368421,
+      "hit1": 0.8157894736842105,
+      "hit5": 0.9473684210526315,
+      "recall20": 0.581441184307964,
+      "noanswer_false_positive_rate": 1
+    },
+    "B0S_pool": {
+      "ndcg10": 0.8458257165171748,
+      "mrr": 0.8906015037593985,
+      "hit1": 0.8157894736842105,
+      "hit5": 0.9736842105263158,
+      "recall20": 0.8611361218716161,
+      "noanswer_false_positive_rate": 1
+    },
+    "B1_literal": {
+      "ndcg10": 0.847687710220361,
+      "mrr": 0.8906015037593985,
+      "hit1": 0.8157894736842105,
+      "hit5": 0.9736842105263158,
+      "recall20": 0.8611361218716161,
+      "noanswer_false_positive_rate": 1
+    },
+    "B2_literal": {
+      "ndcg10": 0.9220408951003336,
+      "mrr": 0.9657894736842105,
+      "hit1": 0.9473684210526315,
+      "hit5": 1,
+      "recall20": 0.8679333666315892,
+      "noanswer_false_positive_rate": 1
+    },
+    "B3_literal": {
+      "ndcg10": 0.847687710220361,
+      "mrr": 0.8906015037593985,
+      "hit1": 0.8157894736842105,
+      "hit5": 0.9736842105263158,
+      "recall20": 0.8611361218716161,
+      "noanswer_false_positive_rate": 1
+    },
+    "B4_literal": {
+      "ndcg10": 0.8476137007518666,
+      "mrr": 0.8906015037593985,
+      "hit1": 0.8157894736842105,
+      "hit5": 0.9736842105263158,
+      "recall20": 0.8611361218716161,
+      "noanswer_false_positive_rate": 1
+    },
+    "B5_literal": {
+      "ndcg10": 0.9220408951003336,
+      "mrr": 0.9657894736842105,
+      "hit1": 0.9473684210526315,
+      "hit5": 1,
+      "recall20": 0.8679333666315892,
+      "noanswer_false_positive_rate": 1
+    },
+    "B6_literal": {
+      "ndcg10": 0.921966885631839,
+      "mrr": 0.9657894736842105,
+      "hit1": 0.9473684210526315,
+      "hit5": 1,
+      "recall20": 0.8679333666315892,
+      "noanswer_false_positive_rate": 1
+    },
+    "B7_literal": {
+      "ndcg10": 0.921966885631839,
+      "mrr": 0.9657894736842105,
+      "hit1": 0.9473684210526315,
+      "hit5": 1,
+      "recall20": 0.8679333666315892,
+      "noanswer_false_positive_rate": 1
+    },
+    "B8_literal": {
+      "ndcg10": 0.9220408951003336,
+      "mrr": 0.9657894736842105,
+      "hit1": 0.9473684210526315,
+      "hit5": 1,
+      "recall20": 0.8679333666315892,
+      "noanswer_false_positive_rate": 1
+    },
+    "B9_literal": {
+      "ndcg10": 0.9636580663861635,
+      "mrr": 1.0,
+      "hit1": 1,
+      "hit5": 1,
+      "recall20": 0.8844014670296431,
+      "noanswer_false_positive_rate": 1
+    },
+    "B1_aliases": {
+      "ndcg10": 0.8735355375675716,
+      "mrr": 0.924812030075188,
+      "hit1": 0.868421052631579,
+      "hit5": 0.9736842105263158,
+      "recall20": 0.8611361218716161,
+      "noanswer_false_positive_rate": 1
+    },
+    "B2_aliases": {
+      "ndcg10": 0.9478887224475441,
+      "mrr": 1.0,
+      "hit1": 1,
+      "hit5": 1,
+      "recall20": 0.8679333666315892,
+      "noanswer_false_positive_rate": 1
+    },
+    "B3_aliases": {
+      "ndcg10": 0.8735355375675716,
+      "mrr": 0.924812030075188,
+      "hit1": 0.868421052631579,
+      "hit5": 0.9736842105263158,
+      "recall20": 0.8611361218716161,
+      "noanswer_false_positive_rate": 1
+    },
+    "B4_aliases": {
+      "ndcg10": 0.8735355375675716,
+      "mrr": 0.924812030075188,
+      "hit1": 0.868421052631579,
+      "hit5": 0.9736842105263158,
+      "recall20": 0.8611361218716161,
+      "noanswer_false_positive_rate": 1
+    },
+    "B5_aliases": {
+      "ndcg10": 0.9478887224475441,
+      "mrr": 1.0,
+      "hit1": 1,
+      "hit5": 1,
+      "recall20": 0.8679333666315892,
+      "noanswer_false_positive_rate": 1
+    },
+    "B6_aliases": {
+      "ndcg10": 0.9478887224475441,
+      "mrr": 1.0,
+      "hit1": 1,
+      "hit5": 1,
+      "recall20": 0.8679333666315892,
+      "noanswer_false_positive_rate": 1
+    },
+    "B7_aliases": {
+      "ndcg10": 0.9478887224475441,
+      "mrr": 1.0,
+      "hit1": 1,
+      "hit5": 1,
+      "recall20": 0.8679333666315892,
+      "noanswer_false_positive_rate": 1
+    },
+    "B8_aliases": {
+      "ndcg10": 0.9478887224475441,
+      "mrr": 1.0,
+      "hit1": 1,
+      "hit5": 1,
+      "recall20": 0.8679333666315892,
+      "noanswer_false_positive_rate": 1
+    },
+    "B9_aliases": {
+      "ndcg10": 0.9636580663861635,
+      "mrr": 1.0,
+      "hit1": 1,
+      "hit5": 1,
+      "recall20": 0.8844014670296431,
+      "noanswer_false_positive_rate": 1
+    }
+  },
+  "paired_bootstrap": {
+    "B1_literal": {
+      "mean_delta_ndcg10": 0.0018619937031863283,
+      "ci95_percentile": [
+        0.0,
+        0.0055859811095589846
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B2_literal": {
+      "mean_delta_ndcg10": 0.07621517858315881,
+      "ci95_percentile": [
+        0.03835769874474013,
+        0.11698519188509844
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B3_literal": {
+      "mean_delta_ndcg10": 0.0018619937031863283,
+      "ci95_percentile": [
+        0.0,
+        0.0055859811095589846
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B4_literal": {
+      "mean_delta_ndcg10": 0.0017879842346918621,
+      "ci95_percentile": [
+        0.0,
+        0.005363952704075587
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B5_literal": {
+      "mean_delta_ndcg10": 0.07621517858315881,
+      "ci95_percentile": [
+        0.03697698574952381,
+        0.11722290319005621
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B6_literal": {
+      "mean_delta_ndcg10": 0.07614116911466434,
+      "ci95_percentile": [
+        0.03890373269796253,
+        0.11481769520733526
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B7_literal": {
+      "mean_delta_ndcg10": 0.07614116911466434,
+      "ci95_percentile": [
+        0.038370213973809165,
+        0.11885078001328876
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B8_literal": {
+      "mean_delta_ndcg10": 0.07621517858315881,
+      "ci95_percentile": [
+        0.040500570314285125,
+        0.11999047359241737
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B9_literal": {
+      "mean_delta_ndcg10": 0.11783234986898874,
+      "ci95_percentile": [
+        0.06924117582466989,
+        0.17215009629550634
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B1_aliases": {
+      "mean_delta_ndcg10": 0.027709821050396877,
+      "ci95_percentile": [
+        0.0,
+        0.06783110713561737
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B2_aliases": {
+      "mean_delta_ndcg10": 0.10206300593036936,
+      "ci95_percentile": [
+        0.0625433365364824,
+        0.147535008807565
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B3_aliases": {
+      "mean_delta_ndcg10": 0.027709821050396877,
+      "ci95_percentile": [
+        0.0,
+        0.06783110713561737
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B4_aliases": {
+      "mean_delta_ndcg10": 0.027709821050396877,
+      "ci95_percentile": [
+        0.0,
+        0.06640380346797142
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B5_aliases": {
+      "mean_delta_ndcg10": 0.10206300593036936,
+      "ci95_percentile": [
+        0.05731783593443192,
+        0.14735049714589954
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B6_aliases": {
+      "mean_delta_ndcg10": 0.10206300593036936,
+      "ci95_percentile": [
+        0.058764464894941,
+        0.1499064801771309
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B7_aliases": {
+      "mean_delta_ndcg10": 0.10206300593036936,
+      "ci95_percentile": [
+        0.05745679268609804,
+        0.14636157836055222
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B8_aliases": {
+      "mean_delta_ndcg10": 0.10206300593036936,
+      "ci95_percentile": [
+        0.05846815908268629,
+        0.14828226085835008
+      ],
+      "unit": "intent, bilingual queries grouped"
+    },
+    "B9_aliases": {
+      "mean_delta_ndcg10": 0.11783234986898874,
+      "ci95_percentile": [
+        0.06931086918630451,
+        0.16981670617683237
+      ],
+      "unit": "intent, bilingual queries grouped"
+    }
+  },
+  "latencies": {
+    "first": {
+      "count": 42,
+      "p50_ms": 38.331056995957624,
+      "p95_ms": 893.5303869948257
+    },
+    "warm": {
+      "count": 84,
+      "p50_ms": 3.296675997262355,
+      "p95_ms": 6.518611000501551
+    },
+    "overlay": {
+      "count": 756,
+      "p50_ms": 0.06525199569296092,
+      "p95_ms": 5.184695997741073
+    }
+  },
+  "limitations": [
+    "Single bounded development corpus and provisional judgments; no independent held-out set.",
+    "Native pool excludes some index documents; reranking and oracle cannot recover outside pool.",
+    "Three skipped documents remain in relevance denominators.",
+    "T12 controlled CPU-load comparison not performed; shared desktop and concurrent workloads may affect timings.",
+    "Alias and router are exploratory; folder mapping is external prototype.",
+    "This is a limited text prototype, not an all-media evaluation. Future all-media extension must preserve sample ID, modality, and evidence source; image or voice entities require explicit OCR or speech transcription evidence."
+  ]
+}

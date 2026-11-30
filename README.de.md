@@ -12,9 +12,15 @@
   <a href="README.fr.md">Français</a>
 </p>
 
-Snapx ist eine quelloffene Desktop-Suche mit tastaturgesteuertem App-Starter für Linux und macOS. Die schnelle Stichwortsuche und vorberechnete Embeddings von **EmbeddingGemma 2** finden bereits beim Tippen passende Textstellen, Fotos, Audioclips und Videoszenen. Ist das Standard-Entscheidungsmodell **D3 Lite Q8_0** aktiviert, hilft es, deine Anfrage zu verstehen und die Treffer einzuordnen. Bei aktivierter Gesichtsindexierung erkennt **YuNet** Gesichter. **SFace** kodiert sie für den Abgleich in einem separaten lokalen Index. So gelangst du direkt zum Foto, zur Seite oder zum Videobild, auf dem eine Person zu sehen ist.
+**Aus deiner Suchabsicht wird ein gezielter Suchablauf.**
 
-[Anwendungsbeispiele](#example-use-cases) · [Installieren](#install) · [So funktioniert die Suche](#architecture) · [Launcher-Befehle](#commands) · [Werkzeuge vergleichen](#compare)
+Snapx verbindet **durch Entscheidungsmodelle gesteuerte Filterung** mit der **Vektorsuche von EmbeddingGemma 2**, um unter Linux und macOS Dateien, Seiten und Stellen in Medien zu finden. Bei aktivierter Entscheidungsunterstützung hilft **D3 Lite Q8_0**, die Anfrage zu verstehen und Treffer einzuordnen. **Smart Filters** können unterstützte Vorgaben wie Dateityp und Änderungsdatum anwenden; Stichwort- und Vektortreffer bestimmen die Reihenfolge der passenden Inhalte.
+
+Beispiel: `budget report PDF modified last week` → PDF-Dateien + Filter für das Änderungsdatum + semantische Suche nach dem Budgetbericht. Aktiviere **Apply semantic filters**, um abgeleitete Vorgaben anzuwenden; im Modus Balanced bleiben sie Vorschläge.
+
+**Suche auch mit einem Bild.** Füge ein Bild in das Suchfeld ein und wähle **Similar images** für die umgekehrte Bildsuche mit EmbeddingGemma 2. Bei aktivierter Gesichtsindexierung sucht **People** nach passenden Gesichtern; **Both** zeigt beide Ergebnisarten. Die Gesichtserkennung verwendet **YuNet + SFace** in einem separaten lokalen Index.
+
+[Anwendungsbeispiele](#example-use-cases) · [Benchmarks](#benchmarks) · [Installieren](#install) · [So funktioniert die Suche](#architecture) · [Launcher-Befehle](#commands) · [Werkzeuge vergleichen](#compare)
 
 <a id="example-use-cases"></a>
 
@@ -111,6 +117,28 @@ Mit `kill:` findest du laufende Apps und wechselst zwischen der Sortierung nach 
 </p>
 
 *Die Screenshots zeigen fiktive Apps und Beispielwerte für Prozesse.*
+
+<a id="benchmarks"></a>
+
+## Suchbenchmarks
+
+Historische Ergebnisse aus dem ursprünglichen Snapx-Repository. Der Modell-/Filtervergleich verwendete dieselbe englisch-arabische Entwicklungssuite mit 848 Anfragen, davon **480 beantwortbar**. Hit@1 und Hit@5 messen, ob eine relevante Datei an erster Stelle oder unter den ersten fünf Ergebnissen erscheint.
+
+| Konfiguration | Hit@1 | Hit@5 |
+| --- | ---: | ---: |
+| Snapx Balanced: Entscheidungsmodell und Smart Filters aus | 39.79% | 87.71% |
+| Nur D3 Lite (Balanced) | 43.96% | 88.12% |
+| Nur Smart Filters (First Hit) | 58.75% | 83.75% |
+| D3 Lite + Smart Filters (First Hit) | 61.25% | 83.96% |
+| D3 + Smart Filters nach Optimierung des Suchablaufs | 62.29% | 88.33% |
+
+D3 mit Smart Filters erhöhte Hit@1 von **39,79 % auf 61,25 %**, bei geringerer Abdeckung unter den ersten fünf Treffern. Die spätere Optimierung erreichte **62,29 % / 88,33 %**. Anfragen ohne passende Antwort blieben schwierig: Der optimierte Lauf lieferte für 162 von 168 solchen Anfragen Ergebnisse.
+
+**Separater macOS-Benchmark:** Die synthetische Suite `en-ar-v1` mit 480 Anfragen erreichte **90,18 % Hit@1 / 93,38 % Hit@5** mit lokalen Embeddings auf Metal, Balanced-Modus und **deaktivierter Entscheidungsunterstützung**. Jede Anfrage ohne passende Antwort lieferte dennoch ein Ergebnis. Diese andere Suite belegt keinen Anstieg von 40 % auf 90 % durch Entscheidungsmodelle. Die Suchmetriken messen keine Genauigkeit der Gesichtserkennung.
+
+**Dateisuche in fünf Sprachen:** Eine separate Entwicklungssuite mit 1.000 Anfragen (890 beantwortbar) verbesserte sich nach Änderungen an Anfrageplanung und Suche von **51,12 % auf 68,54 % Hit@1** und von **67,87 % auf 80,67 % Hit@5**. Das Archiv enthält Engine- und GTK-Messungen sowie die ursprünglichen JSON-Zusammenfassungen.
+
+[Benchmark-Archiv](benchmarks/README.md) · [Einstellungen und Quellberichte](benchmarks/search-quality.md) · [Benchmark ausführen](benchmarks/running.md)
 
 <a id="install"></a>
 

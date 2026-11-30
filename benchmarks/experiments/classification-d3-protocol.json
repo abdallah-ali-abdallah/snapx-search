@@ -1,0 +1,59 @@
+{
+  "version": "classification-d3-v2",
+  "status": "preregistered",
+  "intended_scope": "888 reused queries over 356 frozen sources; all are development, including the already-used real-media set.",
+  "pool": "Primary: rerank exact first-pass top-10 rows from current fresh D3 leaderboard reports for each index mode, same 848 queries, with fixed rank base 1/(60+rank). Repeat as diagnostic for all seven current leaderboard profiles; preserve rows, no new candidates, original untouched. Secondary: same native and ASR wave-2 expanded pools and query-modality routing for 888 queries; ASR-off native reciprocal rank, ASR-on sum native and eligible ASR reciprocal ranks.",
+  "explicitness": "The separate query requested-flag choice must be explicit_requested, with its own raw confidence and top-two gap satisfying the same policy thresholds as the query/file category choices.",
+  "file_evidence": "Identical full available evidence for classification regardless of ASR search mode; record OCR and ASR lineage; avoids varying classifier evidence across modes.",
+  "controls": [
+    "current leaderboard fresh D3 limit-10 per-product",
+    "current leaderboard fresh D3 limit-10 shared",
+    "six other current leaderboard profiles diagnostic",
+    "wave-2 expanded-pool native, D3, D3+GLiNER secondary"
+  ],
+  "policies": {
+    "guarded_soft": {
+      "bonuses": {
+        "content_kind": 0.001,
+        "subject": 0.0005,
+        "purpose": 0.0005,
+        "language": 0.0005
+      },
+      "confidence_min": 0.7,
+      "top_two_gap_min": 0.15,
+      "require_explicit_query_axis": true,
+      "unknown_effect": "none",
+      "entity_bonus": false
+    },
+    "strong_soft": {
+      "bonuses": {
+        "content_kind": 0.002,
+        "subject": 0.002,
+        "purpose": 0.002,
+        "language": 0.002
+      },
+      "confidence_min": 0.7,
+      "top_two_gap_min": 0.15,
+      "require_explicit_query_axis": true,
+      "unknown_effect": "none",
+      "entity_bonus": false
+    },
+    "filter_diagnostic": {
+      "baseline": "guarded_soft",
+      "confidence_min": 0.85,
+      "top_two_gap_min": 0.2,
+      "require_explicit_query_axis": true,
+      "exclude": "only confident non-unknown query/file mismatch",
+      "unknown_effect": "retain",
+      "production_policy": false
+    }
+  },
+  "ties": "Native rank, then stable source ID. ASR-only sources use native candidate count plus their ASR rank.",
+  "metrics": "Binary strict Hit@1/5, graded nDCG@10, Recall@10, no-answer false positive, paired family bootstrap and gains/losses/false exclusions; labels read only after rankings saved.",
+  "limits": [
+    "No threshold fitting or weight selection on qrels.",
+    "Existing real-media data are reused, not independent holdout.",
+    "Historical limit-10 comparison is distinct from the expanded pool.",
+    "Precomputed model inference and shared resource load must be described separately from overlay query latency."
+  ]
+}

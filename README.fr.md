@@ -12,9 +12,15 @@
   <a href="README.fr.md">Français</a>
 </p>
 
-Snapx est un outil libre de recherche sur le bureau et un lanceur au clavier pour Linux et macOS. Il combine une recherche rapide par mots-clés et des représentations vectorielles précalculées par **EmbeddingGemma 2** pour retrouver des passages, des photos, des extraits audio et des scènes vidéo dès la saisie. Lorsqu’il est activé, **D3 Lite Q8_0**, le modèle de décision par défaut, aide à interpréter la requête et à affiner les résultats. Lorsque l’indexation des visages est activée, **YuNet** les détecte et **SFace** les encode pour les comparer dans un index local distinct pour retrouver la photo, la page ou l’image vidéo où apparaît une personne.
+**Transformez votre intention en un parcours de recherche ciblé.**
 
-[Exemples d’utilisation](#example-use-cases) · [Installer](#install) · [Fonctionnement](#architecture) · [Commandes du lanceur](#commands) · [Comparer les outils](#compare)
+Snapx associe **le filtrage guidé par des modèles de décision** à **la recherche vectorielle d’EmbeddingGemma 2** pour retrouver des fichiers, des pages et des passages multimédias sur Linux et macOS. Lorsque l’assistance est activée, **D3 Lite Q8_0** aide à interpréter la demande et à affiner les résultats. Les **Smart Filters** peuvent appliquer les critères pris en charge, comme le type de fichier et la date de modification, tandis que les correspondances lexicales et vectorielles classent le contenu pertinent.
+
+Exemple : `budget report PDF modified last week` → fichiers PDF + filtre de date de modification + recherche sémantique du rapport budgétaire. Activez **Apply semantic filters** pour appliquer les critères déduits ; le mode Balanced les conserve comme suggestions.
+
+**Recherchez aussi avec une image.** Collez une image dans le champ de recherche et choisissez **Similar images** pour la recherche inversée avec EmbeddingGemma 2. Si l’indexation des visages est activée, choisissez **People** pour retrouver des visages ou **Both** pour afficher les deux types de résultats. La reconnaissance faciale utilise **YuNet + SFace** dans un index local séparé.
+
+[Exemples d’utilisation](#example-use-cases) · [Mesures](#benchmarks) · [Installer](#install) · [Fonctionnement](#architecture) · [Commandes du lanceur](#commands) · [Comparer les outils](#compare)
 
 <a id="example-use-cases"></a>
 
@@ -111,6 +117,28 @@ Utilisez `kill:` pour retrouver les applications actives et basculer entre le cl
 </p>
 
 *Les captures montrent des applications fictives et des données de processus d’exemple.*
+
+<a id="benchmarks"></a>
+
+## Mesures de qualité de recherche
+
+Résultats historiques du dépôt Snapx d’origine. La comparaison des modèles et filtres utilise la même suite de développement anglais/arabe : 848 requêtes, dont **480 avec une réponse pertinente**. Hit@1 et Hit@5 mesurent la présence d’un fichier pertinent en première position ou parmi les cinq premiers résultats.
+
+| Configuration | Hit@1 | Hit@5 |
+| --- | ---: | ---: |
+| Snapx Balanced : modèle de décision et Smart Filters désactivés | 39.79% | 87.71% |
+| D3 Lite seul (Balanced) | 43.96% | 88.12% |
+| Smart Filters seuls (First Hit) | 58.75% | 83.75% |
+| D3 Lite + Smart Filters (First Hit) | 61.25% | 83.96% |
+| D3 + Smart Filters après optimisation du parcours de recherche | 62.29% | 88.33% |
+
+D3 avec les Smart Filters a fait passer Hit@1 de **39,79 % à 61,25 %**, avec une baisse de Hit@5. L’optimisation ultérieure a atteint **62,29 % / 88,33 %**. La gestion des requêtes sans réponse reste faible : le test optimisé renvoyait des résultats pour 162 des 168 requêtes sans réponse.
+
+**Mesure macOS distincte :** la suite synthétique `en-ar-v1` de 480 requêtes a atteint **90,18 % Hit@1 / 93,38 % Hit@5** avec des vecteurs locaux sur Metal, le mode Balanced et **l’assistance de décision désactivée**. Chaque requête sans réponse renvoyait encore un résultat. Cette autre suite ne démontre donc pas un passage de 40 % à 90 % grâce aux modèles de décision. Ces scores de recherche ne mesurent pas la précision de la reconnaissance faciale.
+
+**Recherche de fichiers en cinq langues :** une suite de développement distincte de 1 000 requêtes (890 avec une réponse) est passée de **51,12 % à 68,54 % Hit@1** et de **67,87 % à 80,67 % Hit@5** après des améliorations de la planification des requêtes et de la recherche. L’archive contient les mesures du moteur et de GTK ainsi que les résumés JSON d’origine.
+
+[Parcourir les benchmarks](benchmarks/README.md) · [Configuration et rapports sources](benchmarks/search-quality.md) · [Exécuter un benchmark](benchmarks/running.md)
 
 <a id="install"></a>
 

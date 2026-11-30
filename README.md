@@ -12,9 +12,15 @@
   <a href="README.fr.md">Français</a>
 </p>
 
-Snapx is an open-source desktop search tool and keyboard launcher for Linux and macOS. It combines fast keyword lookup with precomputed **EmbeddingGemma 2** embeddings to find relevant passages, photos, audio clips, and video scenes as you type. When enabled, **D3 Lite Q8_0**, the default decision model, helps interpret your request and refine candidate results. With face indexing enabled, **YuNet** detects faces and **SFace** encodes them for matching in a separate local index, so you can jump to the photo, page, or frame where someone appears.
+**Turn your intent into a search pipeline.**
 
-[Example Use Cases](#example-use-cases) · [Install](#install) · [Inside the search engine](#architecture) · [Launcher commands](#commands) · [Compare tools](#compare)
+Snapx combines **decision-model-guided filtering** with **EmbeddingGemma 2 vector search** to find files, pages and media moments on Linux and macOS. With decision assistance enabled, **D3 Lite Q8_0** helps interpret your request and refine candidates. **Smart Filters** can apply supported constraints such as file type and modification date, while keyword and embedding matches rank the relevant content.
+
+For example: `budget report PDF modified last week` → PDF files + modification-date filter + semantic search for the budget report. Enable **Apply semantic filters** to apply inferred constraints; Balanced mode keeps them as suggestions.
+
+**Search with an image, too.** Paste a picture into the search box and choose **Similar images** for reverse image search with EmbeddingGemma 2. With face indexing enabled, choose **People** for face matching or **Both** for both kinds of results. Face recognition uses **YuNet + SFace** in a separate local index.
+
+[Example Use Cases](#example-use-cases) · [Benchmarks](#benchmarks) · [Install](#install) · [Inside the search engine](#architecture) · [Launcher commands](#commands) · [Compare tools](#compare)
 
 <a id="example-use-cases"></a>
 
@@ -111,6 +117,28 @@ Use `kill:` to find running apps and switch between RAM and CPU rankings. Use `r
 </p>
 
 *These screenshots use fictional apps and sample process data.*
+
+<a id="benchmarks"></a>
+
+## Search benchmarks
+
+Historical results from the original Snapx repository. The decision/filter comparison used the same 848-query English/Arabic development suite, including **480 answerable queries**. Hit@1 and Hit@5 measure whether a relevant file appears first or within the first five results.
+
+| Configuration | Hit@1 | Hit@5 |
+| --- | ---: | ---: |
+| Snapx Balanced: decision model and Smart Filters off | 39.79% | 87.71% |
+| D3 Lite only (Balanced) | 43.96% | 88.12% |
+| Smart Filters only (First Hit) | 58.75% | 83.75% |
+| D3 Lite + Smart Filters (First Hit) | 61.25% | 83.96% |
+| D3 + Smart Filters, after pipeline optimization | 62.29% | 88.33% |
+
+D3 plus Smart Filters raised Hit@1 from **39.79% to 61.25%**, with a Hit@5 tradeoff. The later pipeline optimization reached **62.29% / 88.33%**. Missing-answer handling remained weak: the optimized run returned results for 162 of 168 no-answer queries.
+
+**Separate macOS benchmark:** the 480-query `en-ar-v1` synthetic suite reached **90.18% Hit@1 / 93.38% Hit@5** with local embeddings on Metal, Balanced mode and **decision assistance disabled**. Every no-answer query still returned a result. This is a different suite, so it does not establish a 40% → 90% gain from decision models. These retrieval scores do not measure face-recognition accuracy.
+
+**Five-language file search:** a separate 1,000-query development suite (890 answerable queries) improved from **51.12% to 68.54% Hit@1** and **67.87% to 80.67% Hit@5** after natural-query planning and retrieval changes. The archive includes engine and GTK measurements plus the original JSON summaries.
+
+[Browse the benchmark archive](benchmarks/README.md) · [Settings and source reports](benchmarks/search-quality.md) · [Run a benchmark](benchmarks/running.md)
 
 <a id="install"></a>
 

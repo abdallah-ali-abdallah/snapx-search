@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "suite_id": "snapx-natural-v1",
+  "judgment_revision": "2026-11-25.2",
+  "manifest_sha256": "abff3fb9120e30845cf50485152a444922b65595039443620aac68db6f6b5fe7",
+  "profile": "full",
+  "queries": 1000,
+  "workspace_families": 51,
+  "human_participants": 0,
+  "development_use": "This public synthetic suite informed development. Its splits are unsealed, and these outcomes describe regression performance on this corpus.",
+  "mode": "lexical",
+  "search_profile": "first_hit",
+  "decision_model": "disabled",
+  "index_ingestion": "Native asset extraction with a private loopback service providing one fixed 768-dimensional vector per input. Both arms opened independent copies of the same frozen SQLite index. Lexical queries used no embedding inference.",
+  "index_snapshot_sha256": "5fd6222004b9edd2934bbbfa95f744f0d1a8849461754f41852fb65296f3a4ea",
+  "index_coverage": {
+    "assets": 726,
+    "done": 675,
+    "missing": 51
+  },
+  "latency_method": "Host request latency including JSONL IPC and requested candidate diagnostics. One pass per arm with OS caches left in place.",
+  "baseline": {
+    "binary_sha256": "e5543a43189f21d7a7732c411345ac0b09c2420211ee1f4830ff8457afc298e5",
+    "completed": 1000,
+    "errors": 0,
+    "all": {
+      "answerable": 890,
+      "hit_at_1": 172,
+      "hit_at_5": 195,
+      "p50_ms": 0.891,
+      "p95_ms": 2.438
+    },
+    "languages": {
+      "en": {
+        "answerable": 178,
+        "hit_at_1": 35,
+        "hit_at_5": 43,
+        "p50_ms": 0.743,
+        "p95_ms": 2.212
+      },
+      "ar": {
+        "answerable": 178,
+        "hit_at_1": 34,
+        "hit_at_5": 37,
+        "p50_ms": 1.393,
+        "p95_ms": 2.551
+      },
+      "zh": {
+        "answerable": 178,
+        "hit_at_1": 32,
+        "hit_at_5": 34,
+        "p50_ms": 0.737,
+        "p95_ms": 2.032
+      },
+      "de": {
+        "answerable": 178,
+        "hit_at_1": 33,
+        "hit_at_5": 37,
+        "p50_ms": 0.706,
+        "p95_ms": 2.335
+      },
+      "fr": {
+        "answerable": 178,
+        "hit_at_1": 38,
+        "hit_at_5": 44,
+        "p50_ms": 1.026,
+        "p95_ms": 2.666
+      }
+    },
+    "wrong_extension_hits": 147,
+    "scope_escape_hits": 0,
+    "manual_constraint_violations": 0,
+    "manual_cases": 75,
+    "manual_effective_plan_observed": 0,
+    "no_match_cases": 60,
+    "no_match_cases_returning_hits": 31,
+    "no_match_cases_returning_leads": 0,
+    "no_match_cases_returning_confident_hits": 31,
+    "lease_extension_plans_correct": 0,
+    "lease_hit_at_5": 2
+  },
+  "candidate": {
+    "binary_sha256": "05b3637d9ab312c5f64559b8fce2ae7f117842deded9f7147e53c5a9abcb7276",
+    "completed": 1000,
+    "errors": 0,
+    "all": {
+      "answerable": 890,
+      "hit_at_1": 318,
+      "hit_at_5": 338,
+      "p50_ms": 1.154,
+      "p95_ms": 4.122
+    },
+    "languages": {
+      "en": {
+        "answerable": 178,
+        "hit_at_1": 66,
+        "hit_at_5": 71,
+        "p50_ms": 0.891,
+        "p95_ms": 3.915
+      },
+      "ar": {
+        "answerable": 178,
+        "hit_at_1": 53,
+        "hit_at_5": 55,
+        "p50_ms": 1.636,
+        "p95_ms": 4.525
+      },
+      "zh": {
+        "answerable": 178,
+        "hit_at_1": 67,
+        "hit_at_5": 70,
+        "p50_ms": 1.071,
+        "p95_ms": 3.981
+      },
+      "de": {
+        "answerable": 178,
+        "hit_at_1": 63,
+        "hit_at_5": 67,
+        "p50_ms": 0.902,
+        "p95_ms": 3.845
+      },
+      "fr": {
+        "answerable": 178,
+        "hit_at_1": 69,
+        "hit_at_5": 75,
+        "p50_ms": 1.166,
+        "p95_ms": 4.103
+      }
+    },
+    "wrong_extension_hits": 0,
+    "scope_escape_hits": 0,
+    "manual_constraint_violations": 0,
+    "manual_cases": 75,
+    "manual_effective_plan_observed": 75,
+    "no_match_cases": 60,
+    "no_match_cases_returning_hits": 25,
+    "no_match_cases_returning_leads": 0,
+    "no_match_cases_returning_confident_hits": 25,
+    "lease_extension_plans_correct": 15,
+    "lease_hit_at_5": 3
+  },
+  "paired_family_bootstrap": {
+    "confidence_level": 0.95,
+    "draws": 2000,
+    "seed": 42,
+    "all": {
+      "hit_at_1": {
+        "difference_pp": 16.404,
+        "low_pp": 14.917,
+        "high_pp": 18.11,
+        "families": 51,
+        "answerable": 890
+      },
+      "hit_at_5": {
+        "difference_pp": 16.067,
+        "low_pp": 14.365,
+        "high_pp": 17.943,
+        "families": 51,
+        "answerable": 890
+      }
+    },
+    "languages": {
+      "en": {
+        "hit_at_1": {
+          "difference_pp": 17.416,
+          "low_pp": 14.201,
+          "high_pp": 21.387,
+          "families": 11,
+          "answerable": 178
+        },
+        "hit_at_5": {
+          "difference_pp": 15.73,
+          "low_pp": 13.26,
+          "high_pp": 18.634,
+          "families": 11,
+          "answerable": 178
+        }
+      },
+      "ar": {
+        "hit_at_1": {
+          "difference_pp": 10.674,
+          "low_pp": 9.146,
+          "high_pp": 11.834,
+          "families": 11,
+          "answerable": 178
+        },
+        "hit_at_5": {
+          "difference_pp": 10.112,
+          "low_pp": 7.735,
+          "high_pp": 12.698,
+          "families": 11,
+          "answerable": 178
+        }
+      },
+      "zh": {
+        "hit_at_1": {
+          "difference_pp": 19.663,
+          "low_pp": 15.686,
+          "high_pp": 24.713,
+          "families": 11,
+          "answerable": 178
+        },
+        "hit_at_5": {
+          "difference_pp": 20.225,
+          "low_pp": 16.556,
+          "high_pp": 24.852,
+          "families": 11,
+          "answerable": 178
+        }
+      },
+      "de": {
+        "hit_at_1": {
+          "difference_pp": 16.854,
+          "low_pp": 14.835,
+          "high_pp": 18.857,
+          "families": 11,
+          "answerable": 178
+        },
+        "hit_at_5": {
+          "difference_pp": 16.854,
+          "low_pp": 13.978,
+          "high_pp": 20.321,
+          "families": 11,
+          "answerable": 178
+        }
+      },
+      "fr": {
+        "hit_at_1": {
+          "difference_pp": 17.416,
+          "low_pp": 15.385,
+          "high_pp": 20.0,
+          "families": 11,
+          "answerable": 178
+        },
+        "hit_at_5": {
+          "difference_pp": 17.416,
+          "low_pp": 14.365,
+          "high_pp": 21.605,
+          "families": 11,
+          "answerable": 178
+        }
+      }
+    }
+  },
+  "pilot": {
+    "manifest_sha256": "d26212eded343ea8b70b23b4de7178202003a9d3297af5881dc5c54a09bd4b2c",
+    "queries": 100,
+    "baseline": {
+      "completed": 100,
+      "errors": 0,
+      "all": {
+        "answerable": 90,
+        "hit_at_1": 36,
+        "hit_at_5": 41,
+        "p50_ms": 0.857,
+        "p95_ms": 1.632
+      },
+      "wrong_extension_hits": 41,
+      "scope_escape_hits": 0,
+      "manual_constraint_violations": 0,
+      "manual_cases": 5,
+      "manual_effective_plan_observed": 0,
+      "no_match_cases": 5,
+      "no_match_cases_returning_hits": 3,
+      "no_match_cases_returning_leads": 0,
+      "no_match_cases_returning_confident_hits": 3,
+      "lease_extension_plans_correct": 0,
+      "lease_hit_at_5": 2
+    },
+    "candidate": {
+      "completed": 100,
+      "errors": 0,
+      "all": {
+        "answerable": 90,
+        "hit_at_1": 54,
+        "hit_at_5": 59,
+        "p50_ms": 1.2,
+        "p95_ms": 3.693
+      },
+      "wrong_extension_hits": 0,
+      "scope_escape_hits": 0,
+      "manual_constraint_violations": 0,
+      "manual_cases": 5,
+      "manual_effective_plan_observed": 5,
+      "no_match_cases": 5,
+      "no_match_cases_returning_hits": 0,
+      "no_match_cases_returning_leads": 0,
+      "no_match_cases_returning_confident_hits": 0,
+      "lease_extension_plans_correct": 15,
+      "lease_hit_at_5": 3
+    },
+    "paired_family_bootstrap": {
+      "hit_at_1": {
+        "difference_pp": 20.0,
+        "low_pp": 12.222,
+        "high_pp": 28.889,
+        "families": 6,
+        "answerable": 90
+      },
+      "hit_at_5": {
+        "difference_pp": 20.0,
+        "low_pp": 13.333,
+        "high_pp": 28.889,
+        "families": 6,
+        "answerable": 90
+      }
+    }
+  }
+}

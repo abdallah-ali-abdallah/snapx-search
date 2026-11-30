@@ -1,8 +1,16 @@
 # Snapx — trouvez vos fichiers en un clin d’œil
 
-<img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+<p align="center">
+  <img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+</p>
 
-[English](README.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.fr.md">Français</a>
+</p>
 
 Snapx est un outil libre de recherche sur le bureau et un lanceur au clavier pour Linux et macOS. Il combine une recherche rapide par mots-clés et des représentations vectorielles précalculées par **EmbeddingGemma 2** pour retrouver des passages, des photos, des extraits audio et des scènes vidéo dès la saisie. Lorsqu’il est activé, **D3 Lite Q8_0**, le modèle de décision par défaut, aide à interpréter la requête et à affiner les résultats. Lorsque l’indexation des visages est activée, **YuNet** les détecte et **SFace** les encode pour les comparer dans un index local distinct pour retrouver la photo, la page ou l’image vidéo où apparaît une personne.
 

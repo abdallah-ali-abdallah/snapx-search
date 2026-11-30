@@ -1,8 +1,16 @@
 # Snapx — im Handumdrehen finden
 
-<img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+<p align="center">
+  <img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+</p>
 
-[English](README.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.fr.md">Français</a>
+</p>
 
 Snapx ist eine quelloffene Desktop-Suche mit tastaturgesteuertem App-Starter für Linux und macOS. Die schnelle Stichwortsuche und vorberechnete Embeddings von **EmbeddingGemma 2** finden bereits beim Tippen passende Textstellen, Fotos, Audioclips und Videoszenen. Ist das Standard-Entscheidungsmodell **D3 Lite Q8_0** aktiviert, hilft es, deine Anfrage zu verstehen und die Treffer einzuordnen. Bei aktivierter Gesichtsindexierung erkennt **YuNet** Gesichter. **SFace** kodiert sie für den Abgleich in einem separaten lokalen Index. So gelangst du direkt zum Foto, zur Seite oder zum Videobild, auf dem eine Person zu sehen ist.
 

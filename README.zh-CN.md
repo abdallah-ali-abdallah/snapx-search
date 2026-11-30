@@ -1,8 +1,16 @@
 # Snapx — 一搜即得
 
-<img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+<p align="center">
+  <img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+</p>
 
-[English](README.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.fr.md">Français</a>
+</p>
 
 Snapx 是适用于 Linux 和 macOS 的开源桌面搜索工具和键盘启动器。它将快速关键词检索与预先计算的 **EmbeddingGemma 2** 向量结合，让你在输入时就能找到相关段落、照片、音频片段和视频场景。启用后，默认决策模型 **D3 Lite Q8_0** 会帮助理解搜索意图并细化候选结果。开启人脸索引后，**YuNet** 检测人脸，**SFace** 对人脸进行编码，供独立的本地索引匹配，让你直接跳到某人出现的照片、页面或视频帧。
 

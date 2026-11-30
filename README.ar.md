@@ -1,8 +1,16 @@
 # Snapx — اعثر على ملفاتك في لمح البصر
 
-<img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+<p align="center">
+  <img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+</p>
 
-[English](README.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.fr.md">Français</a>
+</p>
 
 Snapx أداة مفتوحة المصدر للبحث على سطح المكتب وتشغيل التطبيقات بلوحة المفاتيح على Linux وmacOS. تجمع بين البحث السريع بالكلمات المفتاحية والتمثيلات المتجهية التي يحسبها **EmbeddingGemma 2** مسبقًا، لتجد الفقرات والصور والمقاطع الصوتية ومشاهد الفيديو ذات الصلة أثناء الكتابة. يساعد نموذج القرار الافتراضي **D3 Lite Q8_0**، عند تفعيله، على فهم طلبك وتحسين النتائج المرشّحة. عند تفعيل فهرسة الوجوه، يكتشف **YuNet** الوجوه ويرمّزها **SFace** لمطابقتها في فهرس محلي منفصل، لتنتقل إلى الصورة أو الصفحة أو إطار الفيديو الذي يظهر فيه الشخص.
 

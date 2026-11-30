@@ -1,8 +1,16 @@
 # Snapx — find it in a snap
 
-<img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+<p align="center">
+  <img src="app/data/snapx-logo.png" width="96" alt="Snapx">
+</p>
 
-[English](README.md) · [العربية](README.ar.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.fr.md">Français</a>
+</p>
 
 Snapx is an open-source desktop search tool and keyboard launcher for Linux and macOS. It combines fast keyword lookup with precomputed **EmbeddingGemma 2** embeddings to find relevant passages, photos, audio clips, and video scenes as you type. When enabled, **D3 Lite Q8_0**, the default decision model, helps interpret your request and refine candidate results. With face indexing enabled, **YuNet** detects faces and **SFace** encodes them for matching in a separate local index, so you can jump to the photo, page, or frame where someone appears.
 

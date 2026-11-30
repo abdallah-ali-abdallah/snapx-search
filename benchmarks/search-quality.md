@@ -14,16 +14,18 @@ These are file-retrieval measurements. They do not measure face-recognition accu
 
 The report dated **17 November 2026** uses three frozen English/Arabic development suites: media, documents and hard scenarios. Together they contain 848 queries: **480 answerable**, 168 with no answer and 200 ambiguous. Hit@k uses only the 480 answerable queries and the first pass. These fixtures had already been used during development; they are not a fresh holdout or a representative sample of personal files.
 
-The table uses the policy where each product builds its own index. All Snapx rows use hybrid keyword/vector search with **EmbeddingGemma 2 Q8** locally on CPU and llama.cpp **b11461**. The enabled decision model is **D3 Lite Q8**, served through llama-swap with `systemone_typed`, a 0.7 threshold and a 250 ms deadline. Smart Filters use the First Hit profile; the unfiltered rows use Balanced. The source identifies the frozen Snapx build as `a7421c0`.
+All rows use Snapx’s own index and the same hybrid search with **EmbeddingGemma 2 Q8 vectors plus keyword search**. The vector runtime was local CPU with llama.cpp **b11461**, and the frozen Snapx build was `a7421c0`. The baseline has both D3 Lite and Smart Filters off. When enabled, D3 Lite Q8 ran through llama-swap with `systemone_typed`, a 0.7 threshold and a 250 ms deadline.
 
-| Configuration | Hit@1 | Hit@5 | No-answer false positives |
-| --- | ---: | ---: | ---: |
-| Snapx Balanced: decision model and Smart Filters off | 39.79% | 87.71% | 95.83% |
-| D3 Lite only (Balanced) | 43.96% | 88.12% | 95.83% |
-| Smart Filters only (First Hit) | 58.75% | 83.75% | 97.02% |
-| D3 Lite + Smart Filters (First Hit) | 61.25% | 83.96% | 96.43% |
+| D3 Lite | Smart Filters | Hit@1 | Hit@5 | Search p95 | No-answer false positives |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Off (baseline) | Off (Balanced) | 39.79% | 87.71% | 46.12 ms | 95.83% |
+| On | Off (Balanced) | 43.96% | **88.12%** | 90.07 ms | 95.83% |
+| Off | On (First Hit) | 58.75% | 83.75% | 43.60 ms | 97.02% |
+| On | On (First Hit) | **61.25%** | 83.96% | 84.49 ms | 96.43% |
 
-Relative to plain Snapx, D3 plus Smart Filters adds **21.46 percentage points** to Hit@1 and loses **3.75 points** at Hit@5. Smart Filters account for much of the first-result improvement; adding D3 on top of filters adds **2.50 points** at Hit@1 and **0.21 points** at Hit@5. The result supports a first-result improvement on these fixtures, with a coverage tradeoff. It does not support attributing the whole gain to the decision model alone.
+With Smart Filters off, enabling D3 Lite returns a relevant file first for **20 more** queries (191 → 211 out of 480) and in the top five for **2 more** queries. With Smart Filters on, enabling D3 Lite adds **12** first-place hits and **1** top-five hit. Search p95 rises from 43.60 ms to 84.49 ms in that filtered comparison.
+
+Enabling Smart Filters with D3 Lite off adds **91** first-place hits and lowers Hit@5 from 87.71% to 83.75%. Enabling both features gives the highest Hit@1 in this comparison. Its Hit@5 is 3.75 percentage points below the hybrid baseline.
 
 [Archived original comparison excerpt, in Arabic](sources/decision-filter-comparison.txt).
 
@@ -42,7 +44,7 @@ Both arms used 480 answerable queries across 100 families. The paired 95% family
 
 ## Separate macOS run: above 90% retrieval
 
-The report dated **23 November 2026** describes the full synthetic **`en-ar-v1`** suite on an Apple M3 Ultra with 512 GiB of memory and macOS 26.7.3. It completed **480 queries**, indexed **576 assets**, and recorded zero search errors. Embeddings ran locally on **Metal**; the search profile was **Balanced** and **decision assistance was disabled**:
+The report dated **23 November 2026** describes the full synthetic **`en-ar-v1`** suite on an Apple M3 Ultra with 512 GiB of memory and macOS 26.7.3. It completed **480 queries**, indexed **576 assets**, and recorded zero search errors. The source gives the total query count. The answerable query count is unspecified. Embeddings ran locally on **Metal**; the search profile was **Balanced** and **decision assistance was disabled**:
 
 ```json
 {"embedding_source":"local","decision":{"enabled":false},"search_profile":"balanced"}

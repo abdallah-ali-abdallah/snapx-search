@@ -122,17 +122,18 @@ Utilisez `kill:` pour retrouver les applications actives et basculer entre le cl
 
 ## Mesures de qualité de recherche
 
-Résultats historiques du dépôt Snapx d’origine. La comparaison des modèles et filtres utilise la même suite de développement anglais/arabe : 848 requêtes, dont **480 avec une réponse pertinente**. Hit@1 et Hit@5 mesurent la présence d’un fichier pertinent en première position ou parmi les cinq premiers résultats.
+Toutes les lignes utilisent **les vecteurs EmbeddingGemma 2 Q8 et la recherche par mots-clés**, avec le même moteur et le même index. D3 Lite et Smart Filters sont désactivés dans la configuration de référence. Hit@1 et Hit@5 mesurent la proportion de requêtes qui trouvent un fichier pertinent en tête ou dans les cinq premiers résultats, sur les **480 requêtes avec une réponse** de la suite de développement anglais/arabe de 848 requêtes.
 
-| Configuration | Hit@1 | Hit@5 |
-| --- | ---: | ---: |
-| Snapx Balanced : modèle de décision et Smart Filters désactivés | 39.79% | 87.71% |
-| D3 Lite seul (Balanced) | 43.96% | 88.12% |
-| Smart Filters seuls (First Hit) | 58.75% | 83.75% |
-| D3 Lite + Smart Filters (First Hit) | 61.25% | 83.96% |
-| D3 + Smart Filters après optimisation du parcours de recherche | 62.29% | 88.33% |
+| Modèle de décision D3 Lite | Smart Filters | Hit@1 | Hit@5 |
+| --- | --- | ---: | ---: |
+| Désactivé (référence) | Désactivé | 39.79% | 87.71% |
+| Activé | Désactivé | 43.96% | **88.12%** |
+| Désactivé | Activé | 58.75% | 83.75% |
+| Activé | Activé | **61.25%** | 83.96% |
 
-D3 avec les Smart Filters a fait passer Hit@1 de **39,79 % à 61,25 %**, avec une baisse de Hit@5. L’optimisation ultérieure a atteint **62,29 % / 88,33 %**. La gestion des requêtes sans réponse reste faible : le test optimisé renvoyait des résultats pour 162 des 168 requêtes sans réponse.
+**D3 Lite seul** a fait passer Hit@1 de 39,79 % à 43,96 %. **Les Smart Filters seuls** ont porté Hit@1 à 58,75 %, avec une baisse de Hit@5. Le meilleur Hit@1 de cette comparaison, 61,25 %, a été obtenu avec les deux fonctions activées.
+
+**Optimisation ultérieure du parcours de recherche.** Avec D3 Lite et Smart Filters activés dans les deux versions, Hit@1 est passé de **61,25 % à 62,29 %** et Hit@5 de **83,96 % à 88,33 %**. Les deux versions ont renvoyé des résultats pour 162 des 168 requêtes sans réponse pertinente.
 
 **Mesure macOS distincte :** la suite synthétique `en-ar-v1` de 480 requêtes a atteint **90,18 % Hit@1 / 93,38 % Hit@5** avec des vecteurs locaux sur Metal, le mode Balanced et **l’assistance de décision désactivée**. Chaque requête sans réponse renvoyait encore un résultat. Cette autre suite ne démontre donc pas un passage de 40 % à 90 % grâce aux modèles de décision. Ces scores de recherche ne mesurent pas la précision de la reconnaissance faciale.
 

@@ -1,19 +1,32 @@
 # Snapx benchmarks
 
-Search-quality results from the original Snapx repository, organized by experiment. These are **historical measurements**, not a fresh evaluation of the current release. Each study keeps its own corpus, settings and limitations.
+Historical search results from the original Snapx repository. **Hit@1** and **Hit@5** measure how often a relevant file appears first or within the first five results on queries with an answer.
 
-## Results at a glance
+## What D3 Lite and Smart Filters change
 
-| Study | Answerable queries | Hit@1 | Hit@5 | What was compared |
-| --- | ---: | ---: | ---: | --- |
-| [Decision models + Smart Filters](search-quality.md#decision-models-and-smart-filters-controlled-comparison) | 480 | 39.79% → 61.25% | 87.71% → 83.96% | Balanced, model/filters off → D3 Lite + First Hit filters |
-| [Pipeline optimization](search-quality.md#later-pipeline-optimization-on-the-same-development-suites) | 480 | 61.25% → 62.29% | 83.96% → 88.33% | Two D3 + Smart Filters builds on the same development suites |
-| [Five-language file search](natural-v1/README.md) | 890 | 51.12% → 68.54% | 67.87% → 80.67% | Before/after natural-query planning and retrieval changes, hybrid First Hit |
-| [macOS / Metal](search-quality.md#separate-macos-run-above-90-retrieval) | See source report¹ | 90.18% | 93.38% | Standalone `en-ar-v1` run, Balanced, decision assistance off |
+Every row uses **EmbeddingGemma 2 Q8 vectors plus keyword search** on the same Snapx build and index. The first row is the baseline, with D3 Lite and Smart Filters both off. The English/Arabic development suite contained 848 queries, and the scores below use its **480 answerable queries**. A score for vectors alone would require a separate run.
 
-¹ The macOS report records 480 total queries but does not give the answerable-query count. The displayed Hit@k values are preserved as reported.
+| D3 Lite decision model | Smart Filters | Hit@1 | Hit@5 |
+| --- | --- | ---: | ---: |
+| Off (baseline) | Off | 39.79% | 87.71% |
+| On | Off | 43.96% | **88.12%** |
+| Off | On | 58.75% | 83.75% |
+| On | On | **61.25%** | 83.96% |
 
-Hit@1/Hit@5 measure whether an answerable query finds a relevant file first/within five results. Different suites are not interchangeable: the macOS result does **not** establish a 40% → 90% gain from decision models. These studies do not measure face-recognition accuracy or isolate pasted-image search quality. No-answer handling remains a limitation; the individual reports include false-positive counts or rates.
+- **Enable D3 Lite with filters off.** Hit@1 rises from 39.79% to 43.96%, and Hit@5 rises from 87.71% to 88.12%.
+- **Enable Smart Filters with D3 Lite off.** Hit@1 rises to 58.75%, and Hit@5 drops to 83.75%. The benchmark uses Balanced with filters off and First Hit with filters on.
+- **Enable D3 Lite with filters already on.** Hit@1 rises from 58.75% to 61.25%, and Hit@5 rises from 83.75% to 83.96%.
+
+[Full comparison with model settings, latency and false positives](search-quality.md#decision-models-and-smart-filters-controlled-comparison)
+
+## Later pipeline optimization
+
+With D3 Lite and Smart Filters enabled in both builds, the later optimization raised Hit@1 from **61.25% to 62.29%** and Hit@5 from **83.96% to 88.33%** on the same development suites. D3 calls fell from 848 to 492. Both builds returned results for 162 of 168 queries without a relevant answer. [Pipeline optimization report](search-quality.md#later-pipeline-optimization-on-the-same-development-suites)
+
+## Results on other suites
+
+- **Five-language file search.** Changes to query planning and retrieval raised Hit@1 from **51.12% to 68.54%** and Hit@5 from **67.87% to 80.67%** across 890 answerable queries using hybrid First Hit. [Five-language results](natural-v1/README.md)
+- **macOS Metal.** The 480-query synthetic `en-ar-v1` run reached **90.18% Hit@1** and **93.38% Hit@5** using local embeddings in Balanced with D3 Lite off. Every query without a relevant answer still returned a result. [macOS benchmark details](search-quality.md#separate-macos-run-above-90-retrieval)
 
 ## Browse the archive
 

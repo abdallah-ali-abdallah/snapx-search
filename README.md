@@ -122,17 +122,18 @@ Use `kill:` to find running apps and switch between RAM and CPU rankings. Use `r
 
 ## Search benchmarks
 
-Historical results from the original Snapx repository. The decision/filter comparison used the same 848-query English/Arabic development suite, including **480 answerable queries**. Hit@1 and Hit@5 measure whether a relevant file appears first or within the first five results.
+Every row uses **EmbeddingGemma 2 Q8 vectors plus keyword search** on the same build and index. The baseline has both D3 Lite and Smart Filters off. Hit@1 and Hit@5 measure how often a relevant file appears first or in the top five, using the **480 answerable queries** in the 848-query English/Arabic development suite.
 
-| Configuration | Hit@1 | Hit@5 |
-| --- | ---: | ---: |
-| Snapx Balanced: decision model and Smart Filters off | 39.79% | 87.71% |
-| D3 Lite only (Balanced) | 43.96% | 88.12% |
-| Smart Filters only (First Hit) | 58.75% | 83.75% |
-| D3 Lite + Smart Filters (First Hit) | 61.25% | 83.96% |
-| D3 + Smart Filters, after pipeline optimization | 62.29% | 88.33% |
+| D3 Lite decision model | Smart Filters | Hit@1 | Hit@5 |
+| --- | --- | ---: | ---: |
+| Off (baseline) | Off | 39.79% | 87.71% |
+| On | Off | 43.96% | **88.12%** |
+| Off | On | 58.75% | 83.75% |
+| On | On | **61.25%** | 83.96% |
 
-D3 plus Smart Filters raised Hit@1 from **39.79% to 61.25%**, with a Hit@5 tradeoff. The later pipeline optimization reached **62.29% / 88.33%**. Missing-answer handling remained weak: the optimized run returned results for 162 of 168 no-answer queries.
+**D3 Lite with filters off** raised Hit@1 from 39.79% to 43.96%. **Smart Filters with D3 Lite off** raised it to 58.75%, with a lower Hit@5. Turning on both gave the highest Hit@1 in this comparison at 61.25%.
+
+**Later pipeline optimization.** With D3 Lite and Smart Filters enabled in both builds, Hit@1 rose from **61.25% to 62.29%** and Hit@5 from **83.96% to 88.33%**. Both builds returned results for 162 of 168 queries without a relevant answer.
 
 **Separate macOS benchmark:** the 480-query `en-ar-v1` synthetic suite reached **90.18% Hit@1 / 93.38% Hit@5** with local embeddings on Metal, Balanced mode and **decision assistance disabled**. Every no-answer query still returned a result. This is a different suite, so it does not establish a 40% → 90% gain from decision models. These retrieval scores do not measure face-recognition accuracy.
 

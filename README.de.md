@@ -122,17 +122,18 @@ Mit `kill:` findest du laufende Apps und wechselst zwischen der Sortierung nach 
 
 ## Suchbenchmarks
 
-Historische Ergebnisse aus dem ursprünglichen Snapx-Repository. Der Modell-/Filtervergleich verwendete dieselbe englisch-arabische Entwicklungssuite mit 848 Anfragen, davon **480 beantwortbar**. Hit@1 und Hit@5 messen, ob eine relevante Datei an erster Stelle oder unter den ersten fünf Ergebnissen erscheint.
+Alle Zeilen verwenden **EmbeddingGemma-2-Q8-Vektoren und Stichwortsuche** mit demselben Build und Suchindex. In der Ausgangskonfiguration sind D3 Lite und Smart Filters deaktiviert. Hit@1 und Hit@5 geben an, wie häufig eine relevante Datei auf Platz eins oder unter den ersten fünf Treffern erscheint. Gemessen wurden die **480 beantwortbaren Anfragen** der englisch-arabischen Entwicklungssuite mit 848 Anfragen.
 
-| Konfiguration | Hit@1 | Hit@5 |
-| --- | ---: | ---: |
-| Snapx Balanced: Entscheidungsmodell und Smart Filters aus | 39.79% | 87.71% |
-| Nur D3 Lite (Balanced) | 43.96% | 88.12% |
-| Nur Smart Filters (First Hit) | 58.75% | 83.75% |
-| D3 Lite + Smart Filters (First Hit) | 61.25% | 83.96% |
-| D3 + Smart Filters nach Optimierung des Suchablaufs | 62.29% | 88.33% |
+| Entscheidungsmodell D3 Lite | Smart Filters | Hit@1 | Hit@5 |
+| --- | --- | ---: | ---: |
+| Aus (Basis) | Aus | 39.79% | 87.71% |
+| An | Aus | 43.96% | **88.12%** |
+| Aus | An | 58.75% | 83.75% |
+| An | An | **61.25%** | 83.96% |
 
-D3 mit Smart Filters erhöhte Hit@1 von **39,79 % auf 61,25 %**, bei geringerer Abdeckung unter den ersten fünf Treffern. Die spätere Optimierung erreichte **62,29 % / 88,33 %**. Anfragen ohne passende Antwort blieben schwierig: Der optimierte Lauf lieferte für 162 von 168 solchen Anfragen Ergebnisse.
+**D3 Lite ohne Smart Filters** erhöhte Hit@1 von 39,79 % auf 43,96 %. **Smart Filters ohne D3 Lite** erhöhten Hit@1 auf 58,75 %, während Hit@5 sank. Mit beiden Funktionen erreichte Hit@1 in diesem Vergleich den höchsten Wert von 61,25 %.
+
+**Spätere Optimierung des Suchablaufs.** Mit D3 Lite und Smart Filters in beiden Builds stieg Hit@1 von **61,25 % auf 62,29 %** und Hit@5 von **83,96 % auf 88,33 %**. Beide Builds lieferten bei 162 von 168 Anfragen ohne passende Antwort Ergebnisse.
 
 **Separater macOS-Benchmark:** Die synthetische Suite `en-ar-v1` mit 480 Anfragen erreichte **90,18 % Hit@1 / 93,38 % Hit@5** mit lokalen Embeddings auf Metal, Balanced-Modus und **deaktivierter Entscheidungsunterstützung**. Jede Anfrage ohne passende Antwort lieferte dennoch ein Ergebnis. Diese andere Suite belegt keinen Anstieg von 40 % auf 90 % durch Entscheidungsmodelle. Die Suchmetriken messen keine Genauigkeit der Gesichtserkennung.
 
